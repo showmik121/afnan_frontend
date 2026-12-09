@@ -113,7 +113,7 @@ export default function Product() {
       <section className="section">
         <div className="wrap">
           <SectionHead eyebrow="You may also like" title="More from Affan" link={['Shop all', '/shop']} />
-          <div className="grid g4">
+          <div className="pill-grid">
             {PRODUCTS.filter((x) => x !== p).slice(0, 4).map((o) => <ProductCard key={o.id} p={o} s={o.sizes[0]} />)}
           </div>
         </div>

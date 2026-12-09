@@ -36,7 +36,7 @@ export default function Wholesale() {
       <section className="section alt">
         <div className="wrap">
           <SectionHead eyebrow="For shops" title="Wholesale packs" link={['All products', '/shop']} />
-          <div className="grid g4">
+          <div className="pill-grid">
             {SKUS.filter((x) => x.s.bulk).map((x) => <ProductCard key={x.key} p={x.p} s={x.s} />)}
           </div>
         </div>

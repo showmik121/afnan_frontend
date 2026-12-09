@@ -24,7 +24,7 @@ export default function Shop() {
             </div>
             <span style={{ color: 'var(--muted)', fontSize: 14 }}>Showing {list.length} products</span>
           </div>
-          <div className="grid g4">
+          <div className="pill-grid">
             {list.map((x) => <ProductCard key={x.key} p={x.p} s={x.s} />)}
           </div>
         </div>

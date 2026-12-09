@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import Logo from './Logo.jsx';
 import { Chat, Clock, Facebook, Mail, Phone, Pin, Youtube } from './Icons.jsx';
 import { COMPANY, PRODUCTS } from '../data/products.js';
 
@@ -8,7 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap footer-top">
         <div>
-          <Logo light className="flogo-wrap" />
+          <Link to="/" aria-label="Affan Food & Beverage, home"><img className="flogo" src="/brand/logo-horizontal.webp" alt="Affan Food & Beverage" /></Link>
           <p>Makers of Tension Kulfi Tea, Kara Milk Tea, Fu Coffee 3 in 1 and C drink premixes. Fresh &amp; delicious, made in Gazipur.</p>
           <div className="social">
             <a href="#" aria-label="Facebook"><Facebook /></a>
@@ -47,11 +46,12 @@ export default function Footer() {
       <div className="wrap footer-bot">
         <span>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</span>
         <div className="pay" aria-label="Payment methods">
-          <span style={{ background: '#2B4560' }}>Cash on delivery</span>
+          <span style={{ background: '#1B2430' }}>Cash on delivery</span>
           <span style={{ background: '#D12053' }}>bKash</span>
           <span style={{ background: '#E8541E' }}>Nagad</span>
         </div>
       </div>
+      <div className="footer-giant" aria-hidden="true">AFFAN</div>
     </footer>
   );
 }
