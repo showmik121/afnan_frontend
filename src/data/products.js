@@ -1,0 +1,102 @@
+// Product catalogue for Affan Food & Beverage.
+// Ingredients and directions are taken from the printed pack artwork.
+// PRICES ARE SAMPLE VALUES — replace them with the client's real prices.
+
+export const COMPANY = {
+  name: 'Affan Food & Beverage',
+  nameBn: 'আফফান ফুড এন্ড বেভারেজ',
+  address: 'Tengra, Sreepur, Gazipur, Bangladesh',
+  addressBn: 'টেংরা, শ্রীপুর, গাজীপুর',
+  phone: '[Phone number]',
+  whatsapp: '[WhatsApp number]',
+  email: '[Email address]',
+  hours: '[Office hours]',
+  merchantNumber: '[01XXXXXXXXX]',
+};
+
+export const DELIVERY = {
+  in: { label: 'Inside Dhaka', fee: 60, eta: '1–2 days' },
+  out: { label: 'Outside Dhaka', fee: 120, eta: '2–4 days' },
+};
+export const FREE_DELIVERY_AT = 500;
+
+export const PAYMENTS = {
+  cod: { label: 'Cash on delivery', sub: 'Pay when it arrives', mark: '৳', color: '#141A15' },
+  bkash: { label: 'bKash', sub: 'Send money first', mark: 'b', color: '#D12053' },
+  nagad: { label: 'Nagad', sub: 'Send money first', mark: 'N', color: '#E8541E' },
+};
+
+export const PRODUCTS = [
+  {
+    id: 'tension', brand: 'Tension', bnBrand: 'টেনশন', name: 'Tension Kulfi Tea', bn: 'টেনশন কুলফি টি প্রিমিক্স',
+    cat: 'tea', word: 'TENSION', collection: 'Kulfi tea collection', type: 'Kulfi-flavoured milk tea premix',
+    bg: '#DDEBCB', deep: '#1E5B2A', accent: '#2E8B3A', img: 'tension', decor: 'tea',
+    desc: 'The taste of kulfi in a hot cup of tea. Rich, creamy and refreshing, with a hint of cardamom.',
+    about: 'Tension brings the taste of kulfi into a cup of milk tea. Full-cream milk powder gives it body, instant tea gives it strength and cardamom gives it the classic kulfi aroma. Every sachet makes one cup with just water.',
+    chips: ['Full-cream milk', 'Instant tea', 'Cardamom'],
+    ing: 'Sugar, full-cream milk powder, skimmed milk powder, non-dairy creamer, instant tea powder, cardamom extract powder.',
+    bnIng: 'চিনি, ফুল ক্রিম মিল্ক পাউডার, স্কিম মিল্ক পাউডার, নন ডেইরি ক্রিমার, ইন্সট্যান্ট টি পাউডার এবং এলাচ এক্সট্র্যাক্ট পাউডার।',
+    bnHow: 'টেনশন কুলফি টি প্রিমিক্স একটি কাপে ঢালুন, ১২ গ্রামের সাথে ৮০ মিলি পানি, ১৪ গ্রামের সাথে ৯০ মিলি পানি এবং ২০ গ্রামের সাথে ১৫০ মিলি পানি যোগ করে ভালোভাবে নাড়ুন এবং পান করুন।',
+    sizes: [{ g: 12, ml: 80, price: 10 }, { g: 14, ml: 90, price: 12 }, { g: 20, ml: 150, price: 15 }],
+  },
+  {
+    id: 'kara', brand: 'KARA', bnBrand: 'কড়া', name: 'Kara Milk Tea', bn: 'কড়া মিল্ক টি প্রিমিক্স',
+    cat: 'tea', word: 'KARA', collection: 'Milk tea collection', type: 'Milk tea premix',
+    bg: '#ECEAE4', deep: '#2B2F33', accent: '#6B6F73', img: 'kara', decor: 'milk',
+    desc: 'Strong, milky, tong-stall style tea. The cup that starts every Bangladeshi morning.',
+    about: 'Kara is everyday milk tea, made strong and creamy the way it is served at the tong stall. It comes in single-cup sachets for home and office, and in a 1 kg pack for shops and tea stalls.',
+    chips: ['Skimmed milk', 'Instant tea', 'Creamy'],
+    ing: 'Sugar, non-dairy creamer, skimmed milk powder, instant tea powder.',
+    bnIng: 'চিনি, নন ডেইরি ক্রিমার, স্কিমড মিল্ক পাউডার, ইন্সট্যান্ট টি।',
+    bnHow: 'কড়া মিল্ক টি প্রিমিক্স একটি কাপে ঢালুন, ১২ গ্রামের সাথে ৮০ মিলি পানি, ১৪ গ্রামের সাথে ৯০ মিলি পানি এবং ২০ গ্রামের সাথে ১৫০ মিলি পানি যোগ করে ভালোভাবে নাড়ুন এবং পান করুন।',
+    sizes: [{ g: 12, ml: 80, price: 10 }, { g: 14, ml: 90, price: 12 }, { g: 20, ml: 150, price: 15 }, { g: 1000, price: 650, bulk: true }],
+  },
+  {
+    id: 'fu', brand: 'FU', bnBrand: 'ফু', name: 'Fu Coffee 3 in 1', bn: 'ফু কফি প্রিমিক্স',
+    cat: 'coffee', word: 'COFFEE', collection: 'Coffee collection', type: '3-in-1 coffee premix',
+    bg: '#F3D9D3', deep: '#8E1520', accent: '#C3242F', img: 'fu', decor: 'coffee',
+    desc: 'Coffee, creamer and sugar, perfectly balanced. “Three in one”, ready in seconds.',
+    about: 'Fu is a 3-in-1 coffee: instant coffee, creamer and sugar mixed in the right balance, so every cup tastes the same. As the pack says, একের ভিতরে তিন. Available in sachets and a 1 kg pack.',
+    chips: ['Instant coffee', 'Creamer', '3 in 1'],
+    ing: 'Sugar, non-dairy creamer, instant coffee.',
+    bnIng: 'চিনি, নন-ডেইরি ক্রিমার ও ইন্সট্যান্ট কফি।',
+    bnHow: 'ফু কফি ৩ ইন ১ একটি কাপে ঢালুন, ১২ গ্রামের সাথে ৮০ মিলি পানি, ১৪ গ্রামের সাথে ৯০ মিলি পানি এবং ২০ গ্রামের সাথে ১৫০ মিলি পানি যোগ করে ভালোভাবে নাড়ুন এবং পান করুন।',
+    sizes: [{ g: 12, ml: 80, price: 12 }, { g: 14, ml: 90, price: 14 }, { g: 20, ml: 150, price: 18 }, { g: 1000, price: 850, bulk: true }],
+  },
+  {
+    id: 'c-orange', brand: 'C', bnBrand: 'সি', name: 'C Orange Drink', bn: 'সি প্রিমিক্স পাউডার · অরেঞ্জ',
+    cat: 'drink', word: 'ORANGE', collection: 'Flavoured drinks', type: 'Orange-flavoured drink powder',
+    bg: '#FFE2BF', deep: '#A44A00', accent: '#F28C1C', img: 'c-orange', decor: 'orange',
+    desc: 'A bright orange drink with chia seeds and isabgol. Stir into warm water and refresh.',
+    about: 'C Orange is a fruit drink powder with chia seeds and isabgol (psyllium husk), plus ascorbic acid (vitamin C). One 10 g sachet makes a 200 ml cup with hot water.',
+    chips: ['Chia seeds', 'Isabgol', 'Vitamin C'],
+    ing: 'Sugar, citric acid, ascorbic acid, non-dairy creamer, sodium citrate, silicon dioxide, isabgol, chia seeds, permitted orange-red colour, permitted clouding agent, permitted orange flavour and permitted stabiliser.',
+    bnIng: 'চিনি, সাইট্রিক এসিড, এসকরবিক এসিড, নন ডেইরি ক্রিমার, সোডিয়াম সাইট্রেট, সিলিকন ডাই অক্সাইড, ইসবগুল, চিয়া সীড, অনুমোদিত অরেঞ্জ রেড কালার, অনুমোদিত ক্লাউডি এজেন্ট, অনুমোদিত অরেঞ্জ ফ্লেভার এবং অনুমোদিত স্ট্যাবিলাইজার।',
+    bnHow: 'সি টি প্রিমিক্স পাউডার অরেঞ্জ ফ্লেভার একটি কাপে ঢালুন, ২০০ মিলি গরম পানির সাথে মিশিয়ে ভালভাবে নাড়ুন এবং পান করুন।',
+    sizes: [{ g: 10, ml: 200, price: 10, hot: true }],
+  },
+  {
+    id: 'c-mango', brand: 'C', bnBrand: 'সি', name: 'C Mango Drink', bn: 'সি প্রিমিক্স পাউডার · ম্যাঙ্গো',
+    cat: 'drink', word: 'MANGO', collection: 'Flavoured drinks', type: 'Mango-flavoured drink powder',
+    bg: '#FFEDB0', deep: '#7A5000', accent: '#F2B705', img: 'c-mango', decor: 'mango',
+    desc: 'Sweet mango flavour with chia seeds and isabgol, ready in one stir.',
+    about: 'C Mango is a sweet mango drink powder with chia seeds and isabgol (psyllium husk), plus ascorbic acid (vitamin C). One 10 g sachet makes a 200 ml cup with hot water.',
+    chips: ['Chia seeds', 'Isabgol', 'Vitamin C'],
+    ing: 'Sugar, citric acid, ascorbic acid, non-dairy creamer, sodium citrate, silicon dioxide, isabgol, chia seeds, permitted orange-red colour, permitted clouding agent, permitted mango flavour and permitted stabiliser.',
+    bnIng: 'চিনি, সাইট্রিক এসিড, এসকরবিক এসিড, নন ডেইরি ক্রিমার, সোডিয়াম সাইট্রেট, সিলিকন ডাই অক্সাইড, ইসবগুল, চিয়া সীড, অনুমোদিত অরেঞ্জ রেড কালার, অনুমোদিত ক্লাউডি এজেন্ট, অনুমোদিত ম্যাঙ্গো ফ্লেভার এবং অনুমোদিত স্ট্যাবিলাইজার।',
+    bnHow: 'সি টি প্রিমিক্স পাউডার ম্যাঙ্গো ফ্লেভার একটি কাপে ঢালুন, ২০০ মিলি গরম পানির সাথে মিশিয়ে ভালভাবে নাড়ুন এবং পান করুন।',
+    sizes: [{ g: 10, ml: 200, price: 10, hot: true }],
+  },
+];
+
+export const byId = (id) => PRODUCTS.find((p) => p.id === id);
+export const isMulti = (p) => p.sizes.filter((s) => !s.bulk).length > 1;
+export const imgFor = (p, s) =>
+  '/img/' + (s && s.bulk ? `${p.img}-1kg` : isMulti(p) ? `${p.img}-${s ? s.g : 20}` : p.img) + '.webp';
+export const sizeLabel = (s) => (s.bulk ? '1 kg pack' : `${s.g} g sachet`);
+export const tk = (n) => '৳' + Number(n).toLocaleString('en-IN');
+
+export const SKUS = PRODUCTS.flatMap((p) => p.sizes.map((s) => ({ p, s, key: `${p.id}-${s.g}` })));
+export const skuOf = (key) => SKUS.find((x) => x.key === key);
+
+export const CATEGORY_LABEL = { tea: 'Tea', coffee: 'Coffee', drink: 'Flavoured drink' };
