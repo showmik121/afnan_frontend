@@ -5,10 +5,21 @@ import CartLine from './CartLine.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { FREE_DELIVERY_AT, tk } from '../data/products.js';
 
+export function FreeDeliveryBar({ subtotal }) {
+  const left = FREE_DELIVERY_AT - subtotal;
+  return (
+    <div>
+      <div style={{ fontSize: 13, color: 'var(--muted)' }}>
+        {left > 0 ? <>Add <b style={{ color: 'var(--navy)' }}>{tk(left)}</b> more for free delivery</> : <b style={{ color: 'var(--teal)' }}>You've unlocked free delivery</b>}
+      </div>
+      <div className="bar"><i style={{ width: `${Math.min(100, (subtotal / FREE_DELIVERY_AT) * 100)}%` }} /></div>
+    </div>
+  );
+}
+
 export default function CartDrawer() {
   const { lines, subtotal, drawerOpen, closeDrawer } = useCart();
   const closeRef = useRef(null);
-  const left = FREE_DELIVERY_AT - subtotal;
 
   useEffect(() => {
     if (drawerOpen) closeRef.current?.focus();
@@ -23,7 +34,7 @@ export default function CartDrawer() {
       <aside className={`drawer${drawerOpen ? ' on' : ''}`} aria-label="Cart" aria-hidden={!drawerOpen}>
         <div className="drawer-h">
           <h2>Your cart</h2>
-          <button ref={closeRef} className="icon-btn" onClick={closeDrawer} aria-label="Close cart" style={{ background: '#EFEBE1' }}><Close /></button>
+          <button ref={closeRef} className="icon-btn" onClick={closeDrawer} aria-label="Close cart"><Close /></button>
         </div>
         <div className="drawer-b">
           {lines.length ? lines.map((l) => <CartLine key={l.key} line={l} />) : (
@@ -32,15 +43,10 @@ export default function CartDrawer() {
         </div>
         {lines.length > 0 && (
           <div className="drawer-f">
-            <div>
-              <div className="free">
-                {left > 0 ? <>Add <b>{tk(left)}</b> more for free delivery</> : <b style={{ color: '#2E8B3A' }}>You've unlocked free delivery</b>}
-              </div>
-              <div className="bar"><i style={{ width: `${Math.min(100, (subtotal / FREE_DELIVERY_AT) * 100)}%` }} /></div>
-            </div>
-            <div className="row"><span>Subtotal</span><b>{tk(subtotal)}</b></div>
-            <Link to="/checkout" className="btn btn-accent" onClick={closeDrawer} style={{ width: '100%' }}>Checkout</Link>
-            <button className="btn btn-ghost" onClick={closeDrawer} style={{ width: '100%' }}>Keep shopping</button>
+            <FreeDeliveryBar subtotal={subtotal} />
+            <div className="row" style={{ fontWeight: 700, color: 'var(--navy)' }}><span>Subtotal</span><span>{tk(subtotal)}</span></div>
+            <Link to="/checkout" className="btn btn-primary btn-block" onClick={closeDrawer}>Checkout</Link>
+            <Link to="/cart" className="btn btn-outline btn-block" onClick={closeDrawer}>View cart</Link>
           </div>
         )}
       </aside>

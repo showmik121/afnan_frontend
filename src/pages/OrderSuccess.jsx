@@ -12,14 +12,14 @@ export default function OrderSuccess() {
   const o = state || lastOrder() || { orderNo };
 
   return (
-    <div className="wrap page-top">
-      <div className="ok">
-        <div className="ok-ic"><Check size={54} stroke="#fff" strokeWidth={2.6} /></div>
-        <h1>Order placed!</h1>
-        <p className="bn" style={{ fontSize: 21, fontWeight: 600, color: '#1E5B2A', margin: 0 }}>ধন্যবাদ! আপনার অর্ডার আমরা পেয়েছি।</p>
-        <p style={{ color: 'var(--muted)', lineHeight: 1.6, maxWidth: 520, margin: '12px auto 36px' }}>
-          Order <b style={{ color: 'var(--ink)' }}>#{o.orderNo}</b>.
-          {o.phone && <> Our team will call <b style={{ color: 'var(--ink)' }}>{o.phone}</b> to confirm before shipping.</>}
+    <section className="section">
+      <div className="wrap" style={{ maxWidth: 860, textAlign: 'center' }}>
+        <div className="ok-ic"><Check size={50} strokeWidth={2.6} /></div>
+        <h1 style={{ fontSize: 'clamp(32px,5vw,48px)', margin: '24px 0 8px' }}>Thank you! Your order is placed.</h1>
+        <p className="bn" style={{ fontSize: 20, fontWeight: 600, color: 'var(--teal)' }}>ধন্যবাদ! আপনার অর্ডার আমরা পেয়েছি।</p>
+        <p style={{ color: 'var(--muted)', maxWidth: 540, margin: '12px auto 32px' }}>
+          Order <b style={{ color: 'var(--navy)' }}>#{o.orderNo}</b>.
+          {o.phone && <> Our team will call <b style={{ color: 'var(--navy)' }}>{o.phone}</b> to confirm before shipping.</>}
         </p>
         <div className="panel" style={{ textAlign: 'left' }}>
           <div className="track">
@@ -29,19 +29,18 @@ export default function OrderSuccess() {
             <div><i /><b>Delivered</b><span>{o.eta || '2–4 days'}</span></div>
           </div>
           {o.items && (
-            <div className="ok-grid">
-              <div><small>Deliver to</small><b>{o.name}</b><div>{o.address}</div></div>
-              <div><small>Payment</small><b>{o.payment}</b><div>Total <b>{tk(o.total)}</b></div></div>
-              <div><small>Items</small>{o.items.map((t) => <div key={t}>{t}</div>)}</div>
+            <div className="grid g3" style={{ marginTop: 24, paddingTop: 20, borderTop: '1px solid var(--line)', fontSize: 14 }}>
+              <div><div style={{ color: 'var(--muted)' }}>Deliver to</div><b style={{ color: 'var(--navy)' }}>{o.name}</b><div>{o.address}</div></div>
+              <div><div style={{ color: 'var(--muted)' }}>Payment</div><b style={{ color: 'var(--navy)' }}>{o.payment}</b><div>Total <b>{tk(o.total)}</b></div></div>
+              <div><div style={{ color: 'var(--muted)' }}>Items</div>{o.items.map((t) => <div key={t}>{t}</div>)}</div>
             </div>
           )}
         </div>
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginTop: 30 }}>
-          <Link to="/shop" className="btn btn-dark">Continue shopping</Link>
-          <Link to="/" className="btn btn-ghost">Back to home</Link>
+        <div className="cta-row" style={{ justifyContent: 'center', marginTop: 28 }}>
+          <Link to="/shop" className="btn btn-primary">Continue shopping</Link>
+          <Link to="/" className="btn btn-outline">Back to home</Link>
         </div>
       </div>
-      <div style={{ height: 100 }} />
-    </div>
+    </section>
   );
 }

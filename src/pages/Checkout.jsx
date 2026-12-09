@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
-import { COMPANY, DELIVERY, PAYMENTS, PRODUCTS, imgFor, sizeLabel, tk } from '../data/products.js';
-import useTheme from '../hooks/useTheme.js';
+import { COMPANY, DELIVERY, PAYMENTS, imgFor, sizeLabel, tk } from '../data/products.js';
+import PageHero from '../components/PageHero.jsx';
 
 const DIVISIONS = ['Dhaka', 'Chattogram', 'Rajshahi', 'Khulna', 'Barishal', 'Sylhet', 'Rangpur', 'Mymensingh'];
 const PHONE_RE = /^01[3-9]\d{8}$/;
@@ -26,7 +26,6 @@ export default function Checkout() {
   const [pay, setPay] = useState('cod');
   const [errors, setErrors] = useState({});
   const formRef = useRef(null);
-  useTheme(PRODUCTS[0]);
 
   const del = deliveryFee(zone);
   const total = subtotal + del;
@@ -67,12 +66,9 @@ export default function Checkout() {
   };
 
   return (
-    <div className="wrap page-top">
-      <div className="co-head">
-        <div><div className="eyebrow">Secure checkout</div><h1 className="disp">Checkout</h1></div>
-        <div className="steps-mini"><span style={{ color: '#2E8B3A' }}>Cart ✓</span><i className="on" /><span>Details</span><i /><span style={{ color: 'var(--muted)' }}>Done</span></div>
-      </div>
-
+    <>
+    <PageHero title="Checkout" sub="Fill in your details — we'll call to confirm before we ship." crumbs={[['Cart', '/cart'], ['Checkout']]} />
+    <div className="wrap section" style={{ paddingTop: 40 }}>
       <form className="co" onSubmit={submit} noValidate ref={formRef}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div className="panel">
@@ -114,7 +110,7 @@ export default function Checkout() {
               ))}
             </div>
             {mobile && (
-              <div className="mfs on">
+              <div className="notice">
                 <p>Send <b>{tk(total)}</b> to our <b>{PAYMENTS[pay].label}</b> merchant number <b>{COMPANY.merchantNumber}</b> using “Payment”, then enter the details below.</p>
                 <div className="fgrid">
                   <Field id="co-mfsNo" label={`Your ${PAYMENTS[pay].label} number`} error={errors.mfsNo}><input id="co-mfsNo" type="tel" inputMode="numeric" placeholder="01XXXXXXXXX" value={f.mfsNo} onChange={set('mfsNo')} /></Field>
@@ -125,27 +121,27 @@ export default function Checkout() {
           </div>
         </div>
 
-        <aside className="panel sum">
+        <aside className="panel sticky">
           <h2>Order summary</h2>
-          <div className="sum-lines">
+          <div>
             {lines.length ? lines.map((l) => (
-              <div className="sum-line" key={l.key}>
+              <div className="line" key={l.key}>
                 <div className="line-img" style={{ background: l.p.bg }}><img src={imgFor(l.p, l.s)} alt="" /></div>
-                <div><b>{l.p.name}</b><small>{sizeLabel(l.s)} × {l.q}</small></div>
+                <div className="line-meta"><b>{l.p.name}</b><span>{sizeLabel(l.s)} × {l.q}</span></div>
                 <b>{tk(l.s.price * l.q)}</b>
               </div>
             )) : <p style={{ color: 'var(--muted)' }}>Your cart is empty. <Link to="/shop" className="link-u">Shop now</Link></p>}
           </div>
-          <div className="stack">
+          <div style={{ borderTop: '1px solid var(--line)', marginTop: 8, paddingTop: 8 }}>
             <div className="row"><span>Subtotal</span><span>{tk(subtotal)}</span></div>
             <div className="row"><span>Delivery <span style={{ color: 'var(--muted)' }}>· {DELIVERY[zone].label}</span></span><span>{del ? tk(del) : 'Free'}</span></div>
           </div>
-          <div className="row total" style={{ padding: '16px 0', borderTop: '1px solid var(--line)' }}><span>Total</span><span>{tk(total)}</span></div>
-          <button className="btn btn-accent" type="submit" style={{ width: '100%', minHeight: 58, fontSize: 16 }}>Place order</button>
+          <div className="row total"><span>Total</span><span>{tk(total)}</span></div>
+          <button className="btn btn-primary btn-block" type="submit" style={{ marginTop: 16, minHeight: 54, fontSize: 16 }}>Place order</button>
           <p style={{ margin: '14px 0 0', fontSize: 12, color: 'var(--muted)', textAlign: 'center', lineHeight: 1.5 }}>We'll call you to confirm before we ship.</p>
         </aside>
       </form>
-      <div style={{ height: 100 }} />
     </div>
+    </>
   );
 }

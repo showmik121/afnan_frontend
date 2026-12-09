@@ -2,14 +2,17 @@ import { Link } from 'react-router-dom';
 
 export default function NotFound() {
   return (
-    <div className="wrap page-top" style={{ textAlign: 'center', paddingBottom: 120 }}>
-      <div className="disp" style={{ fontSize: 'clamp(90px,18vw,200px)', fontWeight: 900, lineHeight: 1, color: 'var(--deep)', letterSpacing: '-.05em' }}>404</div>
-      <h1 className="disp" style={{ fontSize: 32, margin: '10px 0' }}>This cup is empty.</h1>
-      <p style={{ color: 'var(--muted)', margin: '0 0 28px' }}>The page you're looking for doesn't exist.</p>
-      <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-        <Link to="/" className="btn btn-dark">Back to home</Link>
-        <Link to="/shop" className="btn btn-ghost">Shop premixes</Link>
+    <section className="section">
+      <div className="wrap" style={{ textAlign: 'center', maxWidth: 640 }}>
+        <img src="/brand/logo-badge.webp" alt="" style={{ width: 120, margin: '0 auto 16px' }} />
+        <div style={{ fontFamily: 'var(--head)', fontWeight: 700, fontSize: 'clamp(72px,14vw,140px)', lineHeight: 1, color: 'var(--red)' }}>404</div>
+        <h1 style={{ fontSize: 30, margin: '8px 0' }}>This cup is empty.</h1>
+        <p style={{ color: 'var(--muted)', marginBottom: 24 }}>The page you're looking for doesn't exist or has moved.</p>
+        <div className="cta-row" style={{ justifyContent: 'center' }}>
+          <Link to="/" className="btn btn-primary">Back to home</Link>
+          <Link to="/shop" className="btn btn-outline">Shop premixes</Link>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
