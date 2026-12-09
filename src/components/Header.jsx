@@ -32,7 +32,7 @@ export default function Header() {
     return () => clearTimeout(t);
   }, [count]);
 
-  const solid = scrolled || pathname !== '/';
+  const solid = true; void scrolled;
 
   return (
     <>
