@@ -446,15 +446,15 @@ p{margin:0}
 .dk-head a{color:var(--flame);font-weight:700}
 .pill-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
 @media(max-width:1000px){.pill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.pill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}}
+@media(max-width:860px){.pill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}}
 .pill{display:flex;flex-direction:column;align-items:center;text-align:center}
-.pill-shape{position:relative;width:100%;aspect-ratio:.66;border-radius:999px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(80% 60% at 50% 55%,#fff 0%,rgba(255,255,255,.65) 35%,var(--tone) 100%);transition:transform .5s var(--ease),box-shadow .5s}
+.pill-shape{position:relative;width:100%;aspect-ratio:.9;border-radius:28px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--tone) 22%,#fff) 0%,color-mix(in srgb,var(--tone) 38%,#fff) 100%);transition:transform .5s var(--ease),box-shadow .5s}
 .pill-shape::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
-.pill-shape img{position:absolute;top:54%;left:50%;height:76%;width:auto;max-width:none;translate:-50% -50%;transform:rotate(-4deg);filter:drop-shadow(0 22px 18px rgba(0,0,0,.25));transition:transform .5s var(--ease)}
-.pill-shape img.kg{height:64%}
+.pill-shape img{position:absolute;top:56%;left:50%;height:84%;width:auto;max-width:none;translate:-50% -50%;transform:rotate(-4deg);filter:drop-shadow(0 22px 18px rgba(0,0,0,.25));transition:transform .5s var(--ease)}
+.pill-shape img.kg{height:72%}
 .pill:hover .pill-shape{transform:translateY(-6px);box-shadow:0 30px 40px -26px rgba(0,0,0,.4)}
 .pill:hover .pill-shape img{transform:rotate(0) scale(1.05)}
-.pill-tag{position:absolute;top:9%;left:50%;transform:translateX(-50%);z-index:2;background:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:#1B2430;box-shadow:0 6px 14px -6px rgba(0,0,0,.25)}
+.pill-tag{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:2;background:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:#1B2430;box-shadow:0 6px 14px -6px rgba(0,0,0,.25)}
 .pill-tag.dark{background:#1B2430;color:#fff}
 .pill-name{margin-top:14px;font-family:var(--head);font-weight:600;font-size:15px;color:#1B2430}
 .pill-bn{font-family:var(--bn);font-size:13px;color:var(--muted)}
