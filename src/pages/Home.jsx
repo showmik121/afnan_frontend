@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import EnquiryForm from '../components/EnquiryForm.jsx';
-import CardDecor from '../components/CardDecor.jsx';
 import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck } from '../components/Icons.jsx';
 import { COMPANY, PRODUCTS, SKUS, imgFor, sizeLabel, tk } from '../data/products.js';
 import { PHOTOS, photo } from '../data/photos.js';
@@ -104,7 +103,7 @@ function Products() {
     <Sec id="products" no="02" label="Our products" tone="white" title="Five premixes. Every detail on the label."
       sub="Choose a product to see what is inside, how to make it and the pack sizes.">
       <div className="pr">
-        <div className="pr-tabs reveal" role="tablist" aria-label="Products">
+        <div className="pr-tabs" role="tablist" aria-label="Products">
           {PRODUCTS.map((x) => (
             <button key={x.id} role="tab" aria-selected={x.id === pid} className={x.id === pid ? 'on' : ''} onClick={() => pick(x.id)}>
               <img src={imgFor(x)} alt="" />
@@ -114,16 +113,14 @@ function Products() {
         </div>
 
         <div className="pr-grid" key={p.id}>
-          <div className="pr-stage" style={{ '--photo': `url(${photo(p.id, 1000)})`, '--accent': p.accent }}>
-            <div className="pr-veil" style={{ background: `linear-gradient(160deg, ${p.deep}E6, ${p.deep}99 60%, ${p.accent}66)` }} />
-            <CardDecor kind={p.decor} color="#ffffff" />
+          <div className="pr-stage" style={{ '--bg': p.bg, '--accent': p.accent, '--deep': p.deep }}>
+            <div className="pr-disc" aria-hidden="true" />
             <img className={`pr-pack${s.bulk ? ' kg' : ''}`} src={imgFor(p, s)} alt={`${p.name} ${sizeLabel(s)}`} />
             <div className="pr-sizes" role="group" aria-label="Pack size">
               {p.sizes.map((z, i) => (
                 <button key={z.g} className={i === si ? 'on' : ''} onClick={() => setSi(i)}>{z.bulk ? '1 kg' : `${z.g} g`}</button>
               ))}
             </div>
-            <span className="pr-credit">Photo: {PHOTOS[p.id].by} / Unsplash</span>
           </div>
 
           <div className="pr-info">
