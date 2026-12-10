@@ -378,7 +378,7 @@ p{margin:0}
   
   .dk-cluster{height:340px;margin-top:48px}
   .dk-copy{position:relative;left:auto;bottom:auto;max-width:none;margin-top:8px}
-  .dk-sticker{width:104px;height:104px;right:12px;bottom:auto;top:250px}
+  .dk-sticker{display:none}
   .dk-sticker b{font-size:15px}.dk-sticker b small{font-size:10px}
 }
 
