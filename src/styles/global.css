@@ -991,3 +991,20 @@ html{scroll-padding-top:72px}
 .zh-pack{filter:drop-shadow(0 2px 2px rgba(20,12,4,.35)) drop-shadow(8px 18px 16px rgba(20,12,4,.28))!important}
 /* soft tabletop under the product stage when there is no photo scene */
 .pr-stage:not(.scene)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.38) 100%);pointer-events:none}
+
+/* Compact mobile footer */
+@media(max-width:640px){
+  .f-cta{margin-top:24px;padding:20px 18px}
+  .footer-top{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 14px!important;padding-top:28px!important;padding-bottom:20px!important}
+  .footer-top nav[aria-label=Company]{order:1}
+  .footer-top nav[aria-label=Brands]{order:2;grid-column:auto!important;display:block!important}
+  .footer-top>div:last-child{order:3}
+  .footer .flogo{height:46px;width:auto}
+  .footer-top>div:first-child p{font-size:13.5px;line-height:1.5;margin-top:10px}
+  .footer .social{margin-top:12px}
+  .footer-top h4{margin-bottom:8px}
+  .footer-top nav a{display:block;padding:4px 0;font-size:14px;line-height:1.3}
+  .f-line{margin:0 0 8px;font-size:14px;gap:10px}
+  .footer-bot{padding-top:14px!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;gap:4px!important}
+  .f-credit,.footer-giant{display:none!important}
+}
