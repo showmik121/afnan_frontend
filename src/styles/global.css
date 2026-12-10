@@ -937,3 +937,21 @@ html{scroll-padding-top:72px}
 .pr-item img{height:66cqw}
 .pr-line.has-kg .pr-item img{height:52cqw}
 .pr-line.has-kg .pr-item.kg img{height:60cqw}
+
+/* ===== Mobile hero v3: left-aligned, ordered text → CTAs → framed visual → trust ===== */
+@media(max-width:860px){
+  .zh{padding:0 0 24px!important;background:#FEF8EA}
+  .zh-card{padding:0 18px}
+  .zh-in{align-items:stretch;text-align:left;padding:18px 0 0}
+  .zh-pill{align-self:flex-start;margin-bottom:12px;font-size:11px;padding:6px 12px}
+  .zh h1{font-size:clamp(36px,10.4vw,46px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+  .zh-copy p{max-width:34ch;margin:0 0 20px;font-size:15px;line-height:1.55;text-align:left}
+  .zh-ctas{order:4;justify-content:flex-start;gap:10px;margin:0 0 18px}
+  .zh-ctas .zh-btn{flex:1 1 0;max-width:none;min-height:48px;font-size:14px;padding:0 12px}
+  .zh-btn.ghost{background:transparent;color:#14382B;border:1.5px solid rgba(20,56,43,.28)}
+  .zh-stage{order:5;width:100%;margin:0;aspect-ratio:1/.98;border-radius:26px;overflow:hidden;background:#F8EBC8;border:1px solid #EFE2BC}
+  .zh-ring{width:100%;height:100%;object-fit:cover;object-position:50% 50%;scale:1.12;-webkit-mask-image:none;mask-image:none}
+  .zh-pack{scale:.9}
+  .zh-trust{order:6;margin:16px 0 0;padding:14px 0;border-radius:18px}
+}
+@media(max-width:860px){.zh{padding:78px 0 24px!important}.zh-in{padding-top:16px}}
