@@ -758,3 +758,32 @@ html{scroll-padding-top:72px}
 @media(max-width:860px){.zh-blur{width:130px}.zh-blur-l{left:-40px}.zh-blur-r{right:-40px}}
 .zh-blur-l{width:180px;left:-70px;bottom:-50px}
 @media(max-width:860px){.zh-blur-l{display:none}}
+/* ===== Hero v3: Canva background art + real packs ===== */
+.zh{background:linear-gradient(180deg,#FEF8EA 0%,#FBF2DF 100%);overflow:hidden}
+.zh-blur,.zh-c,.zh-deco{display:none}
+.zh-leaf{position:absolute;left:0;bottom:0;width:clamp(140px,16vw,240px);height:auto;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(45deg,#000 60%,transparent 100%);mask-image:linear-gradient(45deg,#000 60%,transparent 100%)}
+.zh-in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.zh-stage{aspect-ratio:1140/1152;margin-right:-40px}
+.zh-ring{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent 100%);mask-image:radial-gradient(ellipse 60% 60% at 52% 50%,#000 85%,transparent 100%)}
+.zh-pack{top:49%;bottom:auto;transform:translate(-50%,-50%);transform-origin:50% 50%;filter:drop-shadow(0 16px 16px rgba(60,40,10,.3))}
+@media(max-width:860px){.zh-stage{margin:0 -20px 0 -20px}.zh-leaf{width:120px;opacity:.8}}
+/* Desktop: full Canva art as the hero background, packs pinned to the ring centre */
+@media(min-width:861px){
+  .zh{aspect-ratio:2720/1536;min-height:560px;background:#FDF6E6 url(/img/hero-bg.webp) right center/cover no-repeat;container-type:inline-size;padding:0}
+  .zh-leaf,.zh-ring{display:none}
+  .zh-card,.zh-in{height:100%}
+  .zh-in{grid-template-columns:minmax(0,1fr);min-height:0;padding:0}
+  .zh-copy{max-width:44cqw}
+  .zh h1{font-size:clamp(46px,5.8cqw,90px)}
+  .zh-stage{position:absolute;left:70.8%;top:48%;width:36cqw;aspect-ratio:1;transform:translate(-50%,-50%);margin:0}
+}
+@media(max-width:860px){
+  .zh-in{grid-template-columns:minmax(0,1fr)}
+  .zh-ring{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
+  .zh-leaf{display:none}
+}
+@media(max-width:860px){
+  .zh-stage{margin:10px -20px 0;width:calc(100% + 40px)}
+  .zh-ring{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+  .zh-pack{scale:.8}
+}
