@@ -86,7 +86,7 @@ export default function Home() {
         <div className="wrap">
           <div className="dk-head reveal">
             <div><h2 className="dk-title">Shop by Flavor</h2><p style={{ color: 'var(--muted)', marginTop: 8 }}>Find your perfect sip</p></div>
-            <Link to="/brands">View all →</Link>
+            <Link to="/shop">View all →</Link>
           </div>
           <FlavorCards />
         </div>
@@ -132,7 +132,7 @@ export default function Home() {
         <div className="wrap">
           <div className="dk-head reveal">
             <h2 className="dk-title">Our mission &amp; vision</h2>
-            <Link to="/about/mission-vision">Read more →</Link>
+            <Link to="/about#mission">Read more →</Link>
           </div>
           <MissionVisionCards />
           <div style={{ textAlign: 'center', marginTop: 36 }}>

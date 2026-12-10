@@ -1,14 +1,11 @@
 import { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import CartDrawer from './components/CartDrawer.jsx';
 import Toast from './components/Toast.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
-import MissionVision from './pages/MissionVision.jsx';
-import Quality from './pages/Quality.jsx';
-import Brands from './pages/Brands.jsx';
 import Shop from './pages/Shop.jsx';
 import Product from './pages/Product.jsx';
 import Cart from './pages/Cart.jsx';
@@ -38,9 +35,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="/about/mission-vision" element={<MissionVision />} />
-          <Route path="/about/quality" element={<Quality />} />
-          <Route path="/brands" element={<Brands />} />
+          <Route path="/about/*" element={<Navigate to="/about" replace />} />
+          <Route path="/brands" element={<Navigate to="/shop" replace />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/shop/:filter" element={<Shop />} />
           <Route path="/product/:id" element={<Product />} />

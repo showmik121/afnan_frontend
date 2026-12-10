@@ -47,7 +47,7 @@ export default function Product() {
       <section style={{ background: 'var(--cream)', borderBottom: '1px solid var(--line)' }}>
         <div className="wrap" style={{ paddingTop: 16, paddingBottom: 16 }}>
           <nav className="crumbs" aria-label="Breadcrumb" style={{ margin: 0 }}>
-            <Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/brands">Our brands</Link><span aria-hidden="true">/</span><span aria-current="page">{p.name}</span>
+            <Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/shop">Shop</Link><span aria-hidden="true">/</span><span aria-current="page">{p.name}</span>
           </nav>
         </div>
       </section>

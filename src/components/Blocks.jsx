@@ -1,7 +1,6 @@
 // Reusable page sections shared by several pages.
 import { Link } from 'react-router-dom';
 import { ArrowRight, Eye, Target } from './Icons.jsx';
-import { PRODUCTS, imgFor } from '../data/products.js';
 
 export function SectionHead({ eyebrow, title, sub, link, center }) {
   return (
@@ -12,24 +11,6 @@ export function SectionHead({ eyebrow, title, sub, link, center }) {
         {sub && <p>{sub}</p>}
       </div>
       {link && <Link to={link[1]} className="link-arrow">{link[0]} <ArrowRight size={16} /></Link>}
-    </div>
-  );
-}
-
-export function BrandGrid() {
-  return (
-    <div className="grid g5">
-      {PRODUCTS.map((p) => (
-        <Link to={`/product/${p.id}`} className="brand-card reveal" key={p.id}>
-          <div className="img" style={{ background: p.bg }}><img src={imgFor(p)} alt={`${p.name} sachet`} loading="lazy" /></div>
-          <div className="body">
-            <h3>{p.name}</h3>
-            <div className="bn">{p.bn}</div>
-            <p>{p.desc}</p>
-            <span className="link-arrow">View product <ArrowRight size={16} /></span>
-          </div>
-        </Link>
-      ))}
     </div>
   );
 }

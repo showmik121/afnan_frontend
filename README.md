@@ -9,11 +9,8 @@ Built with **React 18 + Vite 5 + React Router 6**. No UI framework — hand-writ
 
 | Route | Page |
 | --- | --- |
-| `/` | Home — hero carousel, brands, why Affan, how to make, dealer banner, mission & vision, FAQ |
-| `/about` | Our company |
-| `/about/mission-vision` | Mission & vision |
-| `/about/quality` | Quality & safety |
-| `/brands` | All brands |
+| `/` | Home — hero, shop by flavor, best sellers, features, dealer banner, mission & vision |
+| `/about` (also `#mission`) | Our company |
 | `/product/:id(/:size)` | Product details (EN + BN ingredients, size guide) |
 | `/shop`, `/shop/:filter` | Shop with filters (tea, coffee, drink, bulk) |
 | `/cart` | Cart |

@@ -33,7 +33,7 @@ export default function About() {
               <p>{COMPANY.name} ({COMPANY.nameBn}) manufactures, packs and markets tea, coffee and drink premixes from {COMPANY.address}. We blend milk, tea, coffee and flavour into one sachet, so anyone can make a creamy, consistent cup with just water.</p>
               <p>From home-style <b>Kara</b> milk tea to <b>Tension</b> kulfi tea, <b>Fu</b> 3-in-1 coffee and <b>C</b> fruit drinks, every product is made for real life — the morning rush, the office break and the tong stall by the road.</p>
             </div>
-            <Link to="/brands" className="btn btn-navy">See our brands <ArrowRight size={16} /></Link>
+            <Link to="/shop" className="btn btn-navy">Shop our range <ArrowRight size={16} /></Link>
           </div>
           <div className="reveal" style={{ position: 'relative', background: 'var(--cream)', borderRadius: 'var(--radius-lg)', height: 420, overflow: 'hidden' }} aria-hidden="true">
             {PRODUCTS.map((p, k) => (
@@ -63,9 +63,9 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section alt">
+      <section className="section alt" id="mission">
         <div className="wrap">
-          <SectionHead eyebrow="What drives us" title="Mission & vision" link={['Read more', '/about/mission-vision']} />
+          <SectionHead eyebrow="What drives us" title="Mission & vision" />
           <MissionVisionCards />
         </div>
       </section>

@@ -30,8 +30,6 @@ export default function Footer() {
         <nav aria-label="Company">
           <h4>Company</h4>
           <Link to="/about">About us</Link>
-          <Link to="/about/mission-vision">Mission &amp; vision</Link>
-          <Link to="/about/quality">Quality &amp; safety</Link>
           <Link to="/wholesale">Wholesale &amp; dealers</Link>
           <Link to="/contact">Contact us</Link>
         </nav>
