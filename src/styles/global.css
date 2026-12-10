@@ -1038,3 +1038,17 @@ html{scroll-padding-top:72px}
   .mv-art img:nth-child(3){height:268px}
   .mv-photo{width:34%}
 }
+
+/* Review fixes */
+.f-cta{background:#1F4A39}
+.f-status{margin:12px 0 0;font-size:14px;line-height:1.5;min-height:0}
+.f-status.sent{color:#1F6B47;font-weight:600}
+.f-status.failed{color:#B42318;font-weight:600}
+.btn[disabled]{opacity:.7;cursor:wait}
+@media(min-width:901px){
+  .mv-c p{max-width:54%;font-size:clamp(22px,2vw,27px);line-height:1.35}
+  .mv-art{width:34%;right:2%}
+  .mv-art img{height:250px}
+  .mv-art img:nth-child(3){height:266px}
+  .mv-photo{width:32%}
+}

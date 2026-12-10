@@ -260,7 +260,7 @@ const ART = [
     <ellipse cx="125" cy="71" rx="6" ry="3" fill="#9AA5AD" />
   </svg>,
 ];
-const TINT = ['#FBF0C6', '#F7F7F9', '#F7F7F9', '#F7F7F9'];
+const TINT = ['#F7F7F9', '#F7F7F9', '#F7F7F9', '#F7F7F9'];
 function HowTo() {
   return (
     <Sec id="how" no="04" label="How to make" tone="sage" center title="Four steps. Thirty seconds.">
