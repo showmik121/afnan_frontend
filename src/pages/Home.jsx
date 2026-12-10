@@ -217,14 +217,14 @@ const STEPS = [
   ['Add water', 'Hot water: 80 ml for 12 g, 90 ml for 14 g, 150 ml for 20 g.'],
   ['Stir & enjoy', 'Stir well and your cup is ready in about 30 seconds.'],
 ];
-const INK = '#B3243A';
+const INK = '#C33F4B';
 const ART = [
   /* Tear */
   <svg key="a" viewBox="0 0 240 170" role="img" aria-label="A sachet with a tear line near the top">
     <image href="/img/tension-12.webp" x="84" y="12" width="40" height="154" transform="rotate(-12 104 89)" />
     <path d="M70 40 L146 26" stroke={INK} strokeWidth="2.5" strokeDasharray="5 4" strokeLinecap="round" />
     <rect x="150" y="14" width="74" height="26" rx="13" fill={INK} />
-    <text x="187" y="31.5" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FFF4EA" fontFamily="Poppins, sans-serif">Tear here</text>
+    <text x="187" y="31.5" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FEF7EC" fontFamily="Poppins, sans-serif">Tear here</text>
   </svg>,
   /* Pour */
   <svg key="b" viewBox="0 0 240 170" role="img" aria-label="Powder pouring from a sachet into a cup">
@@ -238,7 +238,7 @@ const ART = [
     <path d="M196 14 Q168 40 130 66" fill="none" stroke="#7DC0DA" strokeWidth="6" strokeLinecap="round" />
     {[[126, 64], [138, 68], [116, 69]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="2.4" fill="#7DC0DA" />)}
     <rect x="10" y="136" width="58" height="24" rx="12" fill={INK} />
-    <text x="39" y="152" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FFF4EA" fontFamily="Poppins, sans-serif">80 ml</text>
+    <text x="39" y="152" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FEF7EC" fontFamily="Poppins, sans-serif">80 ml</text>
   </svg>,
   /* Stir & enjoy */
   <svg key="d" viewBox="0 0 240 170" role="img" aria-label="A steaming cup of tea being stirred">
