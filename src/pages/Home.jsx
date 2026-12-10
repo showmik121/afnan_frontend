@@ -119,12 +119,24 @@ function Products() {
         <div className="pr-grid" key={p.id}>
           <div className={`pr-stage${p.scene ? ' scene' : ''}`} style={{ '--bg': p.bg, '--accent': p.accent, '--deep': p.deep, ...(p.scene ? { '--scene': `url(${p.scene})` } : {}) }}>
             <div className="pr-disc" aria-hidden="true" />
-            <img className={`pr-pack${s.bulk ? ' kg' : ''}`} src={imgFor(p, s)} alt={`${p.name} ${sizeLabel(s)}`} />
-            <div className="pr-sizes" role="group" aria-label="Pack size">
-              {p.sizes.map((z, i) => (
-                <button key={z.g} className={i === si ? 'on' : ''} onClick={() => setSi(i)}>{z.bulk ? '1 kg' : `${z.g} g`}</button>
-              ))}
-            </div>
+            {(() => {
+              const small = p.sizes.filter((z) => !z.bulk);
+              const hasKg = p.sizes.some((z) => z.bulk);
+              return (
+                <div className={`pr-line${hasKg ? ' has-kg' : ''}${p.sizes.length === 1 ? ' single' : ''}`} role="group" aria-label="Pack sizes">
+                  {p.sizes.map((z, i) => {
+                    const j = small.indexOf(z);
+                    const rot = z.bulk ? 5 : (j - (small.length - 1) / 2) * 6;
+                    return (
+                      <button key={z.g} className={`pr-item${i === si ? ' on' : ''}${z.bulk ? ' kg' : ''}`} onClick={() => setSi(i)} aria-pressed={i === si}>
+                        <img src={imgFor(p, z)} alt={`${p.name} ${sizeLabel(z)}`} style={{ rotate: `${rot}deg` }} />
+                        <span>{z.bulk ? '1 kg' : `${z.g} g`}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              );
+            })()}
           </div>
 
           <div className="pr-info">
