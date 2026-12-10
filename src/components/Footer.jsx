@@ -4,6 +4,7 @@ import { COMPANY, PRODUCTS } from '../data/products.js';
 export default function Footer() {
   return (
     <footer className="footer">
+      <div className="f-band" aria-hidden="true">Fresh tea. <i>Brighter days.</i></div>
       <div className="wrap">
         <div className="f-cta">
           <div>
