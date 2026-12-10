@@ -78,11 +78,7 @@ function Story() {
     <Sec id="story" no="01" label="Our story" title="A good cup should be easy. We make it easy.">
       <div className="st">
         <figure className="st-visual">
-          <div className="st-disc" aria-hidden="true" />
-          <img className="st-p st-kg1" src="/img/kara-1kg.webp" alt="Kara Milk Tea 1 kg pack" loading="lazy" />
-          <img className="st-p st-kg2" src="/img/fu-1kg.webp" alt="Fu Coffee 3 in 1 1 kg pack" loading="lazy" />
-          <img className="st-p st-s1" src="/img/tension.webp" alt="Tension Kulfi Tea sachet" loading="lazy" />
-          <img className="st-p st-s2" src="/img/c-orange.webp" alt="C Orange Drink sachet" loading="lazy" />
+          <img className="st-img" src="/img/story-tea.webp" alt="A cup of creamy milk tea with tea leaves, cardamom, coffee beans and orange" loading="lazy" />
           <span className="st-badge"><Pin size={16} /> Made in Gazipur</span>
           <figcaption>Tea · coffee · fruit — blended into one sachet</figcaption>
         </figure>
