@@ -5,63 +5,41 @@ import { COMPANY, PRODUCTS, SKUS, imgFor, sizeLabel, tk } from '../data/products
 import useReveal from '../hooks/useReveal.js';
 
 /* ---------------- Hero ---------------- */
-// Flavour backdrop: one soft colour disc behind each pack + matching ingredients. [colour, x %, y %, diameter cqw]
-const DISCS = [
-  ['#F1E0BF', 18, 45, 42],   // Kara milk tea: warm cream
-  ['#C9E4B2', 39, 58, 44],   // Tension kulfi tea: green
-  ['#F4C6B8', 61, 44, 42],   // Fu coffee: rose / coffee cream
-  ['#FBCB75', 82, 60, 44],   // C orange: orange
-];
+// Big-headline hero: packs overlap the headline, garnish scattered around them.
 // [image, x %, y %, width cqw, rotation]
 const GARNISH = [
-  ['leaf-a', 7, 20, 11, -25], ['leaf-b', 31, 24, 14, 15], ['leaf-c', 8, 74, 14, 170],
-  ['mint', 26, 84, 17, -12], ['leaf-d', 52, 82, 13, 35],
-  ['bean-3a', 52, 18, 11, 10], ['bean-2', 73, 27, 8, -40], ['bean-1', 49, 64, 5, 20], ['bean-3b', 71, 79, 9, 160],
-  ['orange-a', 93, 34, 25, 0], ['orange-b', 74, 90, 19, 0], ['leaf-e', 92, 78, 14, 200],
+  ['leaf-a', 8, 30, 9, -25], ['leaf-b', 22, 6, 11, 15], ['leaf-c', 14, 80, 12, 170],
+  ['mint', 28, 90, 13, -12], ['leaf-d', 70, 92, 10, 35],
+  ['bean-3a', 60, 6, 7, 10], ['bean-2', 80, 34, 6, -40], ['bean-1', 54, 70, 4, 20], ['bean-3b', 76, 86, 6, 160],
+  ['orange-a', 90, 46, 18, 0], ['orange-b', 86, 90, 13, 0], ['leaf-e', 95, 78, 10, 200],
 ];
-// Product lineup: spaced apart, staggered heights, small different tilts. [id, name, x %, y %, rotation]
+// [id, name, centre x %, top %, width cqw, rotation]
 const PACKS = [
-  ['kara', 'Kara milk tea', 18, 40, -9],
-  ['tension', 'Tension kulfi tea', 39, 56, 5],
-  ['fu', 'Fu coffee 3 in 1', 61, 42, -5],
-  ['c-orange', 'C orange drink', 82, 58, 8],
+  ['kara', 'Kara milk tea', 31, 2, 15, -8],
+  ['tension', 'Tension kulfi tea', 43.5, 14, 15, 4],
+  ['fu', 'Fu coffee 3 in 1', 57, 0, 15, -4],
+  ['c-orange', 'C orange drink', 69.5, 12, 15, 7],
 ];
 
 function Hero() {
   return (
-    <section className="zh" id="home">
-      <img className="zh-leaf" src="/img/hero-leaf.webp" alt="" aria-hidden="true" />
-      <div className="zh-card">
-        <div className="zh-in">
-          <div className="zh-copy">
-            <h1>Fresh Tea,<br /> Brighter<br className="zh-dk" /> Days</h1>
-            <p>Tea, coffee and fruit drinks in a sachet.<br className="zh-dk" /> Tear, pour, stir — a better cup every day.</p>
-            <div className="zh-ctas">
-              <a href="#products" className="zh-btn">Explore Products <ArrowRight size={16} /></a>
-              <a href="#story" className="zh-btn ghost zh-m">Our story</a>
-            </div>
-            <ul className="zh-trust">
-              <li><span><Cup size={18} /></span>Just add<br />water</li>
-              <li><span><Pin size={18} /></span>Made in<br />Gazipur</li>
-              <li><span><Clock size={18} /></span>Batch &amp; dates<br />on every pack</li>
-            </ul>
-          </div>
-          <div className="zh-stage">
-            
-            {DISCS.map(([c, x, y, d], i) => (
-              <span key={i} className="zh-disc" style={{ background: c, left: `${x}%`, top: `${y}%`, width: `${d}cqw` }} />
-            ))}
-            {GARNISH.map(([f, x, y, w, r], i) => (
-              <img key={i} className="zh-g" src={`/img/g-${f}.webp`} alt="" aria-hidden="true"
-                style={{ left: `${x}%`, top: `${y}%`, width: `${w}cqw`, rotate: `${r}deg` }} />
-            ))}
-            {PACKS.map(([id, name, x, y, r]) => (
-              <img key={id} className="zh-pk" src={`/img/pk-${id}.webp`} alt={`${name} sachet`}
-                style={{ left: `${x}%`, top: `${y}%`, rotate: `${r}deg` }} />
-            ))}
-          </div>
+    <section className="zs" id="home">
+      <div className="zs-in">
+        <h1 className="zs-h1">Fresh Tea</h1>
+        <p className="zs-sub">Tea, coffee and fruit drinks in a sachet. Tear, pour, stir — a better cup every day.</p>
+        <a href="#products" className="zs-shop">Shop now</a>
+        <div className="zs-stage">
+          {GARNISH.map(([f, x, y, w, r], i) => (
+            <img key={i} className="zs-g" src={`/img/g-${f}.webp`} alt="" aria-hidden="true"
+              style={{ left: `${x}%`, top: `${y}%`, width: `${w}cqw`, rotate: `${r}deg` }} />
+          ))}
+          {PACKS.map(([id, name, x, y, w, r]) => (
+            <img key={id} className="zs-pk" src={`/img/pk-${id}.webp`} alt={`${name} sachet`}
+              style={{ left: `${x}%`, top: `${y}%`, width: `calc(${w}cqw * var(--k))`, rotate: `${r}deg` }} />
+          ))}
         </div>
       </div>
+      <div className="zs-scallop" aria-hidden="true" />
     </section>
   );
 }
