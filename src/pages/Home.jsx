@@ -29,7 +29,7 @@ function Hero() {
               <a href="#story" className="zh-btn ghost zh-m">Our story</a>
             </div>
             <ul className="zh-trust">
-              <li><span><MugArt size={18} /></span>Just add<br />water</li>
+              <li><span><Cup size={18} /></span>Just add<br />water</li>
               <li><span><Pin size={18} /></span>Made in<br />Gazipur</li>
               <li><span><Clock size={18} /></span>Batch &amp; dates<br />on every pack</li>
             </ul>
@@ -228,17 +228,6 @@ const STEPS = [
   ['Stir & enjoy', 'Stir well and your cup is ready in about 30 seconds.'],
 ];
 const INK = '#14382B';
-function MugArt({ liquid = '#fff', x = 0, y = 0, children }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <ellipse cx="120" cy="148" rx="62" ry="8" fill="#fff" opacity=".85" />
-      <path d="M72 92 L168 92 L161 122 Q157 146 120 146 Q83 146 79 122 Z" fill="#fff" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-      <path d="M167 100 q24 0 24 17 q0 17 -24 17" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
-      <ellipse cx="120" cy="92" rx="48" ry="8" fill={liquid} stroke={INK} strokeWidth="3" />
-      {children}
-    </g>
-  );
-}
 const ART = [
   /* Tear */
   <svg key="a" viewBox="0 0 240 170" role="img" aria-label="A sachet with a tear line near the top">
@@ -249,28 +238,29 @@ const ART = [
   </svg>,
   /* Pour */
   <svg key="b" viewBox="0 0 240 170" role="img" aria-label="Powder pouring from a sachet into a cup">
-    <MugArt x={-20}><path d="M82 92 Q100 80 118 92 Z" fill="#B8793E" /></MugArt>
-    <image href="/img/tension-12.webp" x="116.5" y="-21" width="29" height="110" transform="rotate(-150 131 34)" />
-    {[[106, 76], [102, 82], [108, 84], [100, 88], [104, 70]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="2.4" fill="#B8793E" />)}
+    <image href="/img/how-pour.webp" x="0" y="0" width="240" height="170" preserveAspectRatio="xMidYMid slice" />
   </svg>,
   /* Add water */
   <svg key="c" viewBox="0 0 240 170" role="img" aria-label="Hot water being poured into a cup">
-    <MugArt liquid="#BFE3EE" />
-    <path d="M178 8 Q160 52 124 86" fill="none" stroke="#6FB6D0" strokeWidth="7" strokeLinecap="round" />
-    {[[112, 78], [136, 80], [124, 74]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="3" fill="#6FB6D0" />)}
+    <image href="/img/how-cup.webp" x="0" y="0" width="240" height="170" />
+    <ellipse cx="122" cy="71" rx="49" ry="6.4" fill="#D8B88A" />
+    <ellipse cx="122" cy="70" rx="42" ry="4" fill="#E7CFA8" opacity=".7" />
+    <path d="M196 14 Q168 40 130 66" fill="none" stroke="#7DC0DA" strokeWidth="6" strokeLinecap="round" />
+    {[[126, 64], [138, 68], [116, 69]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="2.4" fill="#7DC0DA" />)}
     <rect x="10" y="136" width="58" height="24" rx="12" fill={INK} />
     <text x="39" y="152" textAnchor="middle" fontSize="12" fontWeight="700" fill="#E3F35A" fontFamily="Poppins, sans-serif">80 ml</text>
   </svg>,
   /* Stir & enjoy */
   <svg key="d" viewBox="0 0 240 170" role="img" aria-label="A steaming cup of tea being stirred">
-    <MugArt liquid="#C98B4F"><ellipse cx="112" cy="91" rx="26" ry="3.5" fill="#F1D9B0" /></MugArt>
-    {[96, 120, 144].map((x, i) => <path key={x} d={`M${x} ${70 - i * 4} q-7 -9 0 -18 q7 -9 0 -18`} fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" opacity=".32" />)}
-    <path d="M178 34 L126 90" stroke="#8B97A0" strokeWidth="4.5" strokeLinecap="round" />
-    <ellipse cx="124" cy="92" rx="8" ry="4.5" fill="#8B97A0" />
-    <path d="M92 98 q28 12 56 0" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity=".85" />
+    <image href="/img/how-cup.webp" x="0" y="0" width="240" height="170" />
+    <ellipse cx="122" cy="71" rx="49" ry="6.4" fill="#B98552" />
+    <ellipse cx="122" cy="70" rx="36" ry="3.4" fill="#F1D9B0" opacity=".85" />
+    {[100, 122, 144].map((x, i) => <path key={x} d={`M${x} ${58 - i * 3} q-6 -8 0 -16 q6 -8 0 -16`} fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" opacity=".3" />)}
+    <path d="M186 18 L126 70" stroke="#9AA5AD" strokeWidth="4" strokeLinecap="round" />
+    <ellipse cx="125" cy="71" rx="6" ry="3" fill="#9AA5AD" />
   </svg>,
 ];
-const TINT = ['#FBF0C6', '#FADFC9', '#D9EBF1', '#E1EFD2'];
+const TINT = ['#FBF0C6', '#F7F7F9', '#F7F7F9', '#F7F7F9'];
 function HowTo() {
   return (
     <Sec id="how" no="04" label="How to make" tone="sage" center title="Four steps. Thirty seconds.">
