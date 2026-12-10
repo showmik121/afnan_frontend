@@ -6,12 +6,12 @@ import useReveal from '../hooks/useReveal.js';
 
 /* ---------------- Hero ---------------- */
 // Background art: Canva-generated ring of tea leaves, oranges and coffee beans.
-// Real product packs sit inside the ring. [id, left %, height (cqw), rotation, z]
+// Real product packs sit inside the ring. [id, left %, height (cqw), rotation, z] - upright, equal height, even spacing
 const PACKS = [
-  ['kara', 28, 60, -10, 2],
-  ['tension', 42, 70, -3, 4],
-  ['fu', 57, 64, 6, 3],
-  ['c-orange', 71, 55, 12, 2],
+  ['kara', 23, 53, 0, 2],
+  ['tension', 40, 53, 0, 2],
+  ['fu', 57, 53, 0, 2],
+  ['c-orange', 74, 53, 0, 2],
 ];
 
 function Hero() {
