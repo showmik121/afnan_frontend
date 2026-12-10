@@ -488,21 +488,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
 .pd-stage .card-decor{z-index:0}
 .pd-stage .bqw,.pd-stage img.kg{position:relative;z-index:1}
 
-/* ---------- Shop by flavor cards ---------- */
-.dk-title{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
-.flv-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.flv{position:relative;display:block;min-height:390px;border-radius:26px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
-.flv:hover{transform:translateY(-6px);box-shadow:0 28px 44px -28px rgba(0,0,0,.45)}
-.flv .card-decor{opacity:.9}
-.flv-tx{position:relative;z-index:2;padding:22px 20px}
-.flv-tx h3{font-size:22px;line-height:1.15;color:var(--forest)}
-.flv-link{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;color:var(--forest);border-bottom:1.5px solid currentColor;padding-bottom:1px}
-.flv-link i{font-style:normal;display:inline-block;transition:transform .3s}
-.flv:hover .flv-link i{transform:translateX(4px)}
-.flv>img{position:absolute;z-index:1;right:22%;bottom:-3%;height:70%;width:auto;max-width:none;transform:rotate(9deg);transform-origin:bottom center;filter:drop-shadow(0 20px 16px rgba(0,0,0,.28));transition:transform .5s var(--ease)}
-.flv:hover>img{transform:rotate(4deg) scale(1.06)}
-@media(max-width:1100px){.flv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.flv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.flv{min-height:310px;border-radius:22px}.flv-tx{padding:16px 14px}.flv-tx h3{font-size:18px}.flv>img{height:64%;right:20%}}
 
 /* ---------- mobile polish ---------- */
 html{-webkit-text-size-adjust:100%}
@@ -526,3 +511,4 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .buy-row .btn{padding:0 8px;height:46px;font-size:14px;white-space:nowrap}
   .crumbs a{padding:4px 2px!important}
 }
+.dk-title{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}

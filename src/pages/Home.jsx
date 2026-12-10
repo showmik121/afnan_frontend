@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import FlavorCards from '../components/FlavorCards.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { DealerBand, MissionVisionCards } from '../components/Blocks.jsx';
 import { ArrowRight, ArrowUpRight, Cup, Label, Pin, Shield } from '../components/Icons.jsx';
@@ -81,16 +80,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-
-      <section className="section dk-paper flv-sec">
-        <div className="wrap">
-          <div className="dk-head reveal">
-            <div><h2 className="dk-title">Shop by Flavor</h2><p style={{ color: 'var(--muted)', marginTop: 8 }}>Find your perfect sip</p></div>
-            <Link to="/shop">View all →</Link>
-          </div>
-          <FlavorCards />
-        </div>
-      </section>
 
       <section className="section dk-paper-2">
         <div className="wrap">
