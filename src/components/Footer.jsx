@@ -49,7 +49,7 @@ export default function Footer() {
       <div className="wrap footer-bot">
         <span>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</span>
         <span className="f-credit">Tengra, Sreepur, Gazipur, Bangladesh</span>
-        <span className="f-dev">Developed by <strong>Eloris Labs</strong></span>
+        <span className="f-dev"><img src="/img/eloris-mark.webp" alt="" width="22" height="23" />Developed by <strong>Eloris Labs</strong></span>
       </div>
       <div className="footer-giant" aria-hidden="true">AFFAN</div>
     </footer>
