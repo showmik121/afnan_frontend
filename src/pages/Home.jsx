@@ -29,7 +29,7 @@ function Hero() {
               <a href="#story" className="zh-btn ghost zh-m">Our story</a>
             </div>
             <ul className="zh-trust">
-              <li><span><Cup size={18} /></span>Just add<br />water</li>
+              <li><span><MugArt size={18} /></span>Just add<br />water</li>
               <li><span><Pin size={18} /></span>Made in<br />Gazipur</li>
               <li><span><Clock size={18} /></span>Batch &amp; dates<br />on every pack</li>
             </ul>
@@ -198,11 +198,17 @@ function Mission() {
           <span className="mv-ico"><Target size={22} /></span>
           <h3>Our mission</h3>
           <p>To bring a rich, consistent and affordable cup of tea and coffee to every home, office and tong stall in Bangladesh.</p>
+          <div className="mv-art" aria-hidden="true">
+            <img src="/img/kara-12.webp" alt="" loading="lazy" />
+            <img src="/img/fu-12.webp" alt="" loading="lazy" />
+            <img src="/img/tension-12.webp" alt="" loading="lazy" />
+          </div>
         </article>
         <article className="mv-c alt reveal">
           <span className="mv-ico"><Eye size={22} /></span>
           <h3>Our vision</h3>
           <p>To become Bangladesh's most loved premix brand, trusted for quality and taste in every sachet.</p>
+          <img className="mv-photo" src="/img/story-tea.webp" alt="" loading="lazy" />
         </article>
       </div>
       <div className="vl">
@@ -221,13 +227,60 @@ const STEPS = [
   ['Add water', 'Hot water: 80 ml for 12 g, 90 ml for 14 g, 150 ml for 20 g.'],
   ['Stir & enjoy', 'Stir well and your cup is ready in about 30 seconds.'],
 ];
+const INK = '#14382B';
+function MugArt({ liquid = '#fff', x = 0, y = 0, children }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx="120" cy="148" rx="62" ry="8" fill="#fff" opacity=".85" />
+      <path d="M72 92 L168 92 L161 122 Q157 146 120 146 Q83 146 79 122 Z" fill="#fff" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M167 100 q24 0 24 17 q0 17 -24 17" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
+      <ellipse cx="120" cy="92" rx="48" ry="8" fill={liquid} stroke={INK} strokeWidth="3" />
+      {children}
+    </g>
+  );
+}
+const ART = [
+  /* Tear */
+  <svg key="a" viewBox="0 0 240 170" role="img" aria-label="A sachet with a tear line near the top">
+    <image href="/img/tension-12.webp" x="84" y="12" width="40" height="154" transform="rotate(-12 104 89)" />
+    <path d="M70 40 L146 26" stroke={INK} strokeWidth="2.5" strokeDasharray="5 4" strokeLinecap="round" />
+    <rect x="150" y="14" width="74" height="26" rx="13" fill={INK} />
+    <text x="187" y="31.5" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#E3F35A" fontFamily="Poppins, sans-serif">Tear here</text>
+  </svg>,
+  /* Pour */
+  <svg key="b" viewBox="0 0 240 170" role="img" aria-label="Powder pouring from a sachet into a cup">
+    <MugArt x={-20}><path d="M82 92 Q100 80 118 92 Z" fill="#B8793E" /></MugArt>
+    <image href="/img/tension-12.webp" x="116.5" y="-21" width="29" height="110" transform="rotate(-150 131 34)" />
+    {[[106, 76], [102, 82], [108, 84], [100, 88], [104, 70]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="2.4" fill="#B8793E" />)}
+  </svg>,
+  /* Add water */
+  <svg key="c" viewBox="0 0 240 170" role="img" aria-label="Hot water being poured into a cup">
+    <MugArt liquid="#BFE3EE" />
+    <path d="M178 8 Q160 52 124 86" fill="none" stroke="#6FB6D0" strokeWidth="7" strokeLinecap="round" />
+    {[[112, 78], [136, 80], [124, 74]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="3" fill="#6FB6D0" />)}
+    <rect x="10" y="136" width="58" height="24" rx="12" fill={INK} />
+    <text x="39" y="152" textAnchor="middle" fontSize="12" fontWeight="700" fill="#E3F35A" fontFamily="Poppins, sans-serif">80 ml</text>
+  </svg>,
+  /* Stir & enjoy */
+  <svg key="d" viewBox="0 0 240 170" role="img" aria-label="A steaming cup of tea being stirred">
+    <MugArt liquid="#C98B4F"><ellipse cx="112" cy="91" rx="26" ry="3.5" fill="#F1D9B0" /></MugArt>
+    {[96, 120, 144].map((x, i) => <path key={x} d={`M${x} ${70 - i * 4} q-7 -9 0 -18 q7 -9 0 -18`} fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" opacity=".32" />)}
+    <path d="M178 34 L126 90" stroke="#8B97A0" strokeWidth="4.5" strokeLinecap="round" />
+    <ellipse cx="124" cy="92" rx="8" ry="4.5" fill="#8B97A0" />
+    <path d="M92 98 q28 12 56 0" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity=".85" />
+  </svg>,
+];
+const TINT = ['#FBF0C6', '#FADFC9', '#D9EBF1', '#E1EFD2'];
 function HowTo() {
   return (
     <Sec id="how" no="04" label="How to make" tone="sage" center title="Four steps. Thirty seconds.">
       <ol className="hw">
         {STEPS.map(([t, d], i) => (
           <li key={t}>
-            <span>{i + 1}</span><h4>{t}</h4><p>{d}</p>
+            <figure className="hw-art" style={{ background: TINT[i] }}>{ART[i]}</figure>
+            <span>{i + 1}</span>
+            <h4>{t}</h4>
+            <p>{d}</p>
           </li>
         ))}
       </ol>
