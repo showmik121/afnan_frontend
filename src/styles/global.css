@@ -787,3 +787,9 @@ html{scroll-padding-top:72px}
   .zh-ring{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
   .zh-pack{scale:.8}
 }
+/* New Affan's logo */
+.brand img{height:50px}
+.footer .flogo{background:none;border-radius:0;padding:0;height:60px}
+@media(max-width:980px){.brand img{height:40px}}
+.footer h4{color:#E3F35A;opacity:1}
+.footer .f-line svg{color:#E3F35A}

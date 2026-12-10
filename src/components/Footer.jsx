@@ -19,7 +19,7 @@ export default function Footer() {
       </div>
       <div className="wrap footer-top">
         <div>
-          <a href="/#home" aria-label="Affan Food & Beverage, home"><img className="flogo" src="/brand/logo-horizontal.webp" alt="Affan Food & Beverage" /></a>
+          <a href="/#home" aria-label="Affan Food & Beverage, home"><img className="flogo" src="/brand/logo-horizontal-light.webp" alt="Affan Food & Beverage" /></a>
           <p>Makers of Tension Kulfi Tea, Kara Milk Tea, Fu Coffee 3 in 1 and C drink premixes. Fresh &amp; delicious, made in Gazipur.</p>
           <div className="social">
             <a href="#" aria-label="Facebook"><Facebook /></a>
