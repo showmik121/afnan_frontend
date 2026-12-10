@@ -34,7 +34,6 @@ function Hero() {
       <div className="zh-card">
         <div className="zh-in">
           <div className="zh-copy">
-            <span className="zh-pill">Tea · Coffee · Fruit drinks</span>
             <h1>Fresh Tea,<br /> Brighter<br className="zh-dk" /> Days</h1>
             <p>Tea, coffee and fruit drinks in a sachet.<br className="zh-dk" /> Tear, pour, stir — a better cup every day.</p>
             <div className="zh-ctas">
