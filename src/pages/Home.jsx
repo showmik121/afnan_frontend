@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import FlavorCards from '../components/FlavorCards.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { DealerBand, MissionVisionCards } from '../components/Blocks.jsx';
 import { ArrowRight, ArrowUpRight, Cup, Label, Pin, Shield } from '../components/Icons.jsx';
@@ -81,7 +82,17 @@ export default function Home() {
     <>
       <Hero />
 
-      <section className="section dk-paper">
+      <section className="section dk-paper flv-sec">
+        <div className="wrap">
+          <div className="dk-head reveal">
+            <div><h2 className="dk-title">Shop by Flavor</h2><p style={{ color: 'var(--muted)', marginTop: 8 }}>Find your perfect sip</p></div>
+            <Link to="/brands">View all →</Link>
+          </div>
+          <FlavorCards />
+        </div>
+      </section>
+
+      <section className="section dk-paper-2">
         <div className="wrap">
           <div className="dk-head reveal">
             <h2 className="dk-title">Best selling<br />in our shop</h2>
@@ -111,23 +122,6 @@ export default function Home() {
             <div className="col">
               {FEATURES_R.map(({ Icon, t, d }) => <div className="dk-box reveal" key={t}><h3><Icon size={18} />{t}</h3><p>{d}</p></div>)}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section dk-paper">
-        <div className="wrap">
-          <div className="dk-head reveal">
-            <div><h2 className="dk-title">Shop by brand</h2><p style={{ color: 'var(--muted)', marginTop: 8 }}>Four brands, five flavours.</p></div>
-            <Link to="/brands">All brands →</Link>
-          </div>
-          <div className="dk-brands">
-            {PRODUCTS.map((p) => (
-              <Link key={p.id} to={`/product/${p.id}`} className="dk-brand reveal">
-                <div className="ph" style={{ background: p.accent }}><img src={imgFor(p)} alt={`${p.name} sachet`} loading="lazy" /></div>
-                <div className="tx"><b>{p.name}</b><span className="bn">{p.bn}</span></div>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
