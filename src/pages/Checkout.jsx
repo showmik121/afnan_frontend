@@ -3,6 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 import { COMPANY, DELIVERY, PAYMENTS, imgFor, sizeLabel, tk } from '../data/products.js';
 import PageHero from '../components/PageHero.jsx';
+import CartLine from '../components/CartLine.jsx';
+import { FreeDeliveryBar } from '../components/CartDrawer.jsx';
+import { ArrowRight } from '../components/Icons.jsx';
 
 const DIVISIONS = ['Dhaka', 'Chattogram', 'Rajshahi', 'Khulna', 'Barishal', 'Sylhet', 'Rangpur', 'Mymensingh'];
 const PHONE_RE = /^01[3-9]\d{8}$/;
@@ -19,7 +22,7 @@ function Field({ id, label, error, optional, full, children }) {
 }
 
 export default function Checkout() {
-  const { lines, subtotal, deliveryFee, clear } = useCart();
+  const { lines, subtotal, deliveryFee, clear, count } = useCart();
   const nav = useNavigate();
   const [f, setF] = useState(EMPTY);
   const [zone, setZone] = useState('out');
@@ -67,10 +70,22 @@ export default function Checkout() {
 
   return (
     <>
-    <PageHero title="Checkout" sub="Fill in your details — we'll call to confirm before we ship." crumbs={[['Cart', '/cart'], ['Checkout']]} />
-    <div className="wrap section" style={{ paddingTop: 40 }}>
+    <PageHero title="Cart & checkout" sub={count ? `${count} item${count > 1 ? 's' : ''} · we'll call to confirm before we ship` : undefined} crumbs={[['Shop', '/shop'], ['Checkout']]} />
+    {!lines.length ? (
+      <section className="section" style={{ paddingTop: 40 }}><div className="wrap">
+        <div className="panel empty">
+          <b>Your cart is empty</b>
+          <p style={{ marginBottom: 20 }}>Browse our tea, coffee and drink premixes.</p>
+          <Link to="/shop" className="btn btn-primary">Start shopping <ArrowRight size={16} /></Link>
+        </div>
+      </div></section>
+    ) : (
+    <section className="section" style={{ paddingTop: 40 }}><div className="wrap">
       <form className="co" onSubmit={submit} noValidate ref={formRef}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div className="panel" style={{ paddingTop: 8, paddingBottom: 8 }}>
+            {lines.map((l) => <CartLine key={l.key} line={l} />)}
+          </div>
           <div className="panel">
             <h2><span className="num">1</span>Delivery details</h2>
             <div className="fgrid">
@@ -123,6 +138,7 @@ export default function Checkout() {
 
         <aside className="panel sticky">
           <h2>Order summary</h2>
+          <FreeDeliveryBar subtotal={subtotal} />
           <div>
             {lines.length ? lines.map((l) => (
               <div className="line" key={l.key}>
@@ -141,7 +157,8 @@ export default function Checkout() {
           <p style={{ margin: '14px 0 0', fontSize: 12, color: 'var(--muted)', textAlign: 'center', lineHeight: 1.5 }}>We'll call you to confirm before we ship.</p>
         </aside>
       </form>
-    </div>
+    </div></section>
+    )}
     </>
   );
 }

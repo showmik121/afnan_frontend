@@ -9,16 +9,15 @@ Built with **React 18 + Vite 5 + React Router 6**. No UI framework — hand-writ
 
 | Route | Page |
 | --- | --- |
-| `/` | Home — hero, shop by flavor, best sellers, features, dealer banner, mission & vision |
-| `/about` (also `#mission`) | Our company |
+| `/` | Home — hero, best sellers, features |
+| `/about` (`#mission`, `#wholesale`) | Company, mission & vision, wholesale & dealer enquiry |
 | `/product/:id(/:size)` | Product details (EN + BN ingredients, size guide) |
 | `/shop`, `/shop/:filter` | Shop with filters (tea, coffee, drink, bulk) |
-| `/cart` | Cart |
-| `/checkout` | Checkout — COD, bKash, Nagad |
+| `/checkout` | Cart + checkout in one page — COD, bKash, Nagad |
 | `/order/:orderNo` | Order confirmation |
-| `/wholesale` | Wholesale & dealer enquiry |
-| `/contact` | Contact |
-| `/faq` | FAQ |
+| `/contact` (`#faq`) | Contact form + FAQ |
+
+Old URLs `/cart`, `/wholesale`, `/faq` redirect to the merged pages.
 
 Brand logo files are in `public/brand/` (made from the client's logo). Colours in `src/styles/global.css` come from the logo:
 navy `#1F3346`, red `#C8283A`, orange `#EF9F4E`, teal `#2F8F7F`.

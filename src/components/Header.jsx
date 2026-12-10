@@ -8,7 +8,6 @@ export const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/shop', label: 'Shop' },
   { to: '/about', label: 'About us' },
-  { to: '/wholesale', label: 'Wholesale' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -59,11 +58,10 @@ export default function Header() {
         </div>
         <nav className="mnav-b" aria-label="Mobile">
           {NAV.map((item) => <Link key={item.to} to={item.to}>{item.label}</Link>)}
-          <Link to="/faq">FAQ</Link>
         </nav>
         <div className="mnav-f">
           <Link to="/shop" className="btn btn-primary btn-block">Order now</Link>
-          <Link to="/wholesale" className="btn btn-outline btn-block">Become a dealer</Link>
+          <Link to="/about#wholesale" className="btn btn-outline btn-block">Become a dealer</Link>
         </div>
       </div>
     </>

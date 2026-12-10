@@ -13,7 +13,7 @@ export default function Footer() {
           </div>
           <div className="f-cta-btns">
             <Link className="f-btn lime" to="/shop">Order now</Link>
-            <Link className="f-btn ghost" to="/wholesale">Become a dealer</Link>
+            <Link className="f-btn ghost" to="/about#wholesale">Become a dealer</Link>
           </div>
         </div>
       </div>
@@ -30,7 +30,7 @@ export default function Footer() {
         <nav aria-label="Company">
           <h4>Company</h4>
           <Link to="/about">About us</Link>
-          <Link to="/wholesale">Wholesale &amp; dealers</Link>
+          <Link to="/about#wholesale">Wholesale &amp; dealers</Link>
           <Link to="/contact">Contact us</Link>
         </nav>
         <nav aria-label="Brands">
@@ -40,10 +40,10 @@ export default function Footer() {
         <nav aria-label="Help">
           <h4>Help</h4>
           <Link to="/shop">Shop online</Link>
-          <Link to="/cart">My cart</Link>
-          <Link to="/faq">FAQ</Link>
-          <Link to="/faq#delivery">Delivery &amp; charges</Link>
-          <Link to="/faq#payment">Payment methods</Link>
+          <Link to="/checkout">My cart</Link>
+          <Link to="/contact#faq">FAQ</Link>
+          <Link to="/contact#delivery">Delivery &amp; charges</Link>
+          <Link to="/contact#payment">Payment methods</Link>
         </nav>
         <div>
           <h4>Get in touch</h4>

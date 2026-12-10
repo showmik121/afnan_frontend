@@ -8,12 +8,9 @@ import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Shop from './pages/Shop.jsx';
 import Product from './pages/Product.jsx';
-import Cart from './pages/Cart.jsx';
 import Checkout from './pages/Checkout.jsx';
 import OrderSuccess from './pages/OrderSuccess.jsx';
-import Wholesale from './pages/Wholesale.jsx';
 import Contact from './pages/Contact.jsx';
-import Faq from './pages/Faq.jsx';
 import NotFound from './pages/NotFound.jsx';
 import useReveal from './hooks/useReveal.js';
 
@@ -41,12 +38,12 @@ export default function App() {
           <Route path="/shop/:filter" element={<Shop />} />
           <Route path="/product/:id" element={<Product />} />
           <Route path="/product/:id/:size" element={<Product />} />
-          <Route path="/cart" element={<Cart />} />
+          <Route path="/cart" element={<Navigate to="/checkout" replace />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/order/:orderNo" element={<OrderSuccess />} />
-          <Route path="/wholesale" element={<Wholesale />} />
+          <Route path="/wholesale" element={<Navigate to="/about#wholesale" replace />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/faq" element={<Faq />} />
+          <Route path="/faq" element={<Navigate to="/contact#faq" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

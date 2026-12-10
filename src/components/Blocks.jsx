@@ -35,23 +35,3 @@ export function MissionVisionCards() {
     </div>
   );
 }
-
-export function DealerBand() {
-  return (
-    <div className="cta-band reveal">
-      <div className="copy">
-        <div className="eyebrow">Wholesale &amp; dealers</div>
-        <h2>Sell Affan premixes in your shop.</h2>
-        <p>Dealer prices on sachets and on Kara and Fu 1 kg packs — made for tea stalls, grocery shops, offices and restaurants.</p>
-        <div className="cta-row">
-          <Link to="/wholesale" className="btn btn-primary">Become a dealer <ArrowRight size={16} /></Link>
-          <Link to="/shop/bulk" className="btn btn-ghost-light">See 1 kg packs</Link>
-        </div>
-      </div>
-      <div className="art" aria-hidden="true">
-        <img className="a" src="/img/kara-1kg.webp" alt="" />
-        <img className="b" src="/img/fu-1kg.webp" alt="" />
-      </div>
-    </div>
-  );
-}

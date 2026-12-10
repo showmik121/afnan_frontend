@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard.jsx';
-import { DealerBand, MissionVisionCards } from '../components/Blocks.jsx';
 import { ArrowRight, ArrowUpRight, Cup, Label, Pin, Shield } from '../components/Icons.jsx';
 import { PRODUCTS, imgFor, skuOf } from '../data/products.js';
 
@@ -111,21 +110,6 @@ export default function Home() {
             <div className="col">
               {FEATURES_R.map(({ Icon, t, d }) => <div className="dk-box reveal" key={t}><h3><Icon size={18} />{t}</h3><p>{d}</p></div>)}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section dk-paper-2"><div className="wrap"><DealerBand /></div></section>
-
-      <section className="section dk-paper">
-        <div className="wrap">
-          <div className="dk-head reveal">
-            <h2 className="dk-title">Our mission &amp; vision</h2>
-            <Link to="/about#mission">Read more →</Link>
-          </div>
-          <MissionVisionCards />
-          <div style={{ textAlign: 'center', marginTop: 36 }}>
-            <Link to="/about" className="btn btn-navy">About Affan <ArrowRight size={16} /></Link>
           </div>
         </div>
       </section>

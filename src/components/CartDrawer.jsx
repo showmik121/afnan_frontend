@@ -46,7 +46,7 @@ export default function CartDrawer() {
             <FreeDeliveryBar subtotal={subtotal} />
             <div className="row" style={{ fontWeight: 700, color: 'var(--navy)' }}><span>Subtotal</span><span>{tk(subtotal)}</span></div>
             <Link to="/checkout" className="btn btn-primary btn-block" onClick={closeDrawer}>Checkout</Link>
-            <Link to="/cart" className="btn btn-outline btn-block" onClick={closeDrawer}>View cart</Link>
+            <Link to="/checkout" className="btn btn-outline btn-block" onClick={closeDrawer}>View cart</Link>
           </div>
         )}
       </aside>
