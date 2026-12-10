@@ -512,3 +512,21 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .crumbs a{padding:4px 2px!important}
 }
 .dk-title{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+
+/* ---------- mobile footer ---------- */
+@media(max-width:640px){
+  .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;padding-top:40px;padding-bottom:28px}
+  .footer-top>div:first-child{grid-column:1/-1;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .footer-top>div:first-child p{max-width:340px;margin-top:14px}
+  .footer .social{justify-content:center}
+  .footer-top nav[aria-label=Company]{order:1}
+  .footer-top nav[aria-label=Help]{order:2}
+  .footer-top nav[aria-label=Brands]{order:3;grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .footer-top nav[aria-label=Brands] h4{grid-column:1/-1}
+  .footer-top>div:last-child{order:4;grid-column:1/-1}
+  .footer h4{margin-bottom:8px}
+  .footer nav a{padding:8px 0;font-size:15px}
+  .footer-bot{flex-direction:column;align-items:flex-start;gap:14px}
+  .footer-giant{font-size:34vw;line-height:.9;margin:6px 0 0}
+  .f-cta{margin-top:28px}
+}
