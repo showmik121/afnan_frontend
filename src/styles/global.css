@@ -366,7 +366,7 @@ p{margin:0}
 
 /* ---------- footer ---------- */
 .footer{background:#15222F;color:rgba(255,255,255,.75);margin-top:0}
-.footer-top{padding:64px 0 40px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.3fr;gap:32px}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.3fr;gap:32px}
 .footer img.flogo{height:60px;width:auto}
 .footer p{font-size:14px;line-height:1.7;margin-top:16px;max-width:300px}
 .footer h4{color:#fff;font-size:15px;margin-bottom:16px}
@@ -377,7 +377,7 @@ p{margin:0}
 .social{display:flex;gap:8px;margin-top:14px}
 .social a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff}
 .social a:hover{background:var(--red);color:#fff}
-.footer-bot{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px}
+.footer-bot{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px}
 .pay{display:flex;gap:6px;flex-wrap:wrap}
 .pay span{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;color:#fff}
 @media(max-width:1000px){.footer-top{grid-template-columns:1fr 1fr 1fr}.footer-top>div:first-child{grid-column:1/-1}}
@@ -508,3 +508,25 @@ p{margin:0}
 @media(min-width:861px){.dk-cluster{left:7%}.dk-hero .wrap{min-height:640px}.dk-cluster{margin-top:70px}}
 @media(max-width:420px){.dk-cluster{transform:scale(.5)}}
 .footer .pay span{background:#fff!important;color:#1B2430}
+
+/* ---------- footer polish ---------- */
+.f-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;padding:30px 36px;border-radius:28px;background:#1B2430;color:#fff}
+.f-cta-kicker{font-family:var(--bn);font-size:13px;color:var(--lime);letter-spacing:.02em}
+.f-cta h3{font-family:var(--head);font-weight:700;font-size:clamp(22px,3vw,32px);margin-top:4px;color:#fff}
+.f-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.f-btn{white-space:nowrap;display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+.f-btn.lime{background:var(--lime);color:#1B2430}
+.f-btn.lime:hover{color:#1B2430;transform:translateY(-2px)}
+.f-btn.ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.f-btn.ghost:hover{background:#fff;color:#1B2430}
+.footer-top{padding-top:56px;padding-bottom:36px;gap:40px}
+.footer h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#1B2430;margin-bottom:18px;opacity:.85}
+.footer nav a{padding:6px 0;opacity:.95;transition:transform .2s,color .2s}
+.footer nav a:hover{transform:translateX(4px)}
+.footer .social{display:flex;gap:10px;margin-top:22px}
+.footer .social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);color:#fff;transition:background .2s,color .2s,transform .2s}
+.footer .social a:hover{background:var(--lime);color:#1B2430;transform:translateY(-3px)}
+.footer .f-line{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.6;padding:6px 0}
+.footer .f-line svg{flex:none;margin-top:3px;color:#1B2430}
+.footer-bot{font-size:13px}
+@media(max-width:640px){.f-cta{padding:24px 22px;border-radius:22px;margin-top:36px}.f-cta-btns{width:100%}.f-btn{flex:1;justify-content:center;padding:0 14px;font-size:14px}}

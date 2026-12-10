@@ -5,6 +5,18 @@ import { COMPANY, PRODUCTS } from '../data/products.js';
 export default function Footer() {
   return (
     <footer className="footer">
+      <div className="wrap">
+        <div className="f-cta">
+          <div>
+            <span className="f-cta-kicker">আফফান ফুড এন্ড বেভারেজ</span>
+            <h3>Tear a sachet, stir, enjoy.</h3>
+          </div>
+          <div className="f-cta-btns">
+            <Link className="f-btn lime" to="/shop">Order now</Link>
+            <Link className="f-btn ghost" to="/wholesale">Become a dealer</Link>
+          </div>
+        </div>
+      </div>
       <div className="wrap footer-top">
         <div>
           <Link to="/" aria-label="Affan Food & Beverage, home"><img className="flogo" src="/brand/logo-horizontal.webp" alt="Affan Food & Beverage" /></Link>
