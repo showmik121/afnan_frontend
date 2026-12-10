@@ -7,54 +7,51 @@ import { PHOTOS, photo } from '../data/photos.js';
 import useReveal from '../hooks/useReveal.js';
 
 /* ---------------- Hero ---------------- */
-const CLUSTER = [
-  ['c-orange', 300, -158, -9, 1],
-  ['kara', 340, -82, -5, 2],
-  ['tension', 390, 0, 0, 5],
-  ['fu', 340, 82, 5, 3],
-  ['c-mango', 300, 158, 9, 1],
+// [id, left %, height (cqw), rotation, z] — static, no motion.
+const PACKS = [
+  ['kara', 25, 64, -9, 2],
+  ['tension', 43, 76, -3, 4],
+  ['fu', 61, 66, 7, 3],
+  ['c-orange', 79, 56, 13, 1],
 ];
-const STICK = 300 / 1159;
-const LEAF = (c) => (<svg viewBox="0 0 60 90"><path d="M30 2C6 26 4 60 30 88 56 60 54 26 30 2z" fill={c} /><path d="M30 10v74" stroke="rgba(255,255,255,.5)" strokeWidth="2" /></svg>);
+const LEAF = (c) => (<svg viewBox="0 0 60 90"><path d="M30 2C6 26 4 60 30 88 56 60 54 26 30 2z" fill={c} /><path d="M30 10v74" stroke="rgba(255,255,255,.45)" strokeWidth="2" /></svg>);
 const BEAN = (<svg viewBox="0 0 60 80"><ellipse cx="30" cy="40" rx="26" ry="36" fill="#5B2E1A" /><path d="M30 6c-12 16 12 52 0 68" stroke="rgba(0,0,0,.4)" strokeWidth="4" fill="none" /></svg>);
 const SLICE = (<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#F7A21B" /><circle cx="50" cy="50" r="40" fill="#FFC765" />{[0, 60, 120, 180, 240, 300].map((a) => <path key={a} d={`M50 50 L${50 + 36 * Math.cos(((a - 22) * Math.PI) / 180)} ${50 + 36 * Math.sin(((a - 22) * Math.PI) / 180)} A36 36 0 0 1 ${50 + 36 * Math.cos(((a + 22) * Math.PI) / 180)} ${50 + 36 * Math.sin(((a + 22) * Math.PI) / 180)}z`} fill="#FFB238" stroke="#FFF1D0" strokeWidth="2" />)}</svg>);
-const FLOATS = [
-  { el: LEAF('#3E9A46'), w: 64, l: '6%', t: '16%', r: -32, d: '0s' },
-  { el: SLICE, w: 84, l: '78%', t: '8%', r: 0, d: '.8s' },
-  { el: BEAN, w: 36, l: '12%', t: '68%', r: 30, d: '1.6s' },
-  { el: LEAF('#5DB55F'), w: 50, l: '84%', t: '66%', r: 40, d: '.4s' },
-  { el: BEAN, w: 28, l: '90%', t: '42%', r: -20, d: '1.2s' },
+// [element, width cqw, left %, top %, rotation, z]
+const DECOR = [
+  [LEAF('#2F7D3A'), 9, 9, 18, -30, 1],
+  [LEAF('#1F5F2E'), 8, 58, 4, 25, 1],
+  [LEAF('#3E9A46'), 10, 88, 66, 40, 5],
+  [SLICE, 15, 86, 12, 0, 5],
+  [BEAN, 5, 14, 70, 30, 5],
+  [BEAN, 4, 70, 80, -20, 5],
 ];
 
 function Hero() {
   return (
     <section className="zh" id="home">
-      <div className="wrap zh-in">
-        <div className="zh-copy">
-          <div className="zh-eyebrow">Fresh &amp; delicious · Made in Gazipur</div>
-          <h1>Real flavour.<br />Ready in seconds.</h1>
-          <p>Tension kulfi tea, Kara milk tea, Fu coffee and C fruit drinks. Tear a sachet, add water, stir — a perfect cup every time.</p>
-          <div className="zh-btns">
-            <a href="#products" className="zh-btn">Explore products <ArrowRight size={16} /></a>
-            <a href="#story" className="zh-btn ghost">Our story</a>
+      <div className="zh-card">
+        <div className="zh-in">
+          <div className="zh-copy">
+            <h1>Fresh Tea,<br />Brighter<br />Days</h1>
+            <p>Tea, coffee and fruit drinks in a sachet.<br />Tear, pour, stir — a better cup every day.</p>
+            <a href="#products" className="zh-btn">Explore Products <ArrowRight size={16} /></a>
+            <ul className="zh-trust">
+              <li><span><Cup size={18} /></span>Just add<br />water</li>
+              <li><span><Pin size={18} /></span>Made in<br />Gazipur</li>
+              <li><span><Shield size={18} /></span>Batch &amp; dates<br />on every pack</li>
+            </ul>
           </div>
-          <ul className="zh-trust">
-            <li><span><Cup size={18} /></span>Just add<br />water</li>
-            <li><span><Pin size={18} /></span>Made in<br />Gazipur</li>
-            <li><span><Shield size={18} /></span>Batch &amp; dates<br />on every pack</li>
-          </ul>
-        </div>
-        <div className="zh-stage">
-          <div className="zh-disc" aria-hidden="true" />
-          {FLOATS.map((f, i) => (
-            <div key={i} className="dk-float" aria-hidden="true" style={{ width: f.w, left: f.l, top: f.t, rotate: `${f.r}deg`, animationDelay: f.d }}>{f.el}</div>
-          ))}
-          <div className="zh-cluster">
-            {CLUSTER.map(([id, h, dx, r, z], i) => {
+          <div className="zh-stage" aria-hidden="false">
+            <i className="zh-c zh-c1" /><i className="zh-c zh-c2" /><i className="zh-c zh-c3" />
+            {DECOR.map(([el, w, l, t, r, z], i) => (
+              <div key={i} className="zh-deco" aria-hidden="true" style={{ width: `${w}cqw`, left: `${l}%`, top: `${t}%`, rotate: `${r}deg`, zIndex: z }}>{el}</div>
+            ))}
+            {PACKS.map(([id, l, h, r, z]) => {
               const p = PRODUCTS.find((x) => x.id === id);
               return (
-                <img key={id} src={imgFor(p)} alt={`${p.name} sachet`}
-                  style={{ '--h': `${h}px`, '--x': `calc(50% + ${dx}px - ${(h * STICK) / 2}px)`, '--r': `${r}deg`, '--d': `${200 + i * 90}ms`, zIndex: z }} />
+                <img key={id} className="zh-pack" src={imgFor(p)} alt={`${p.name} sachet`}
+                  style={{ height: `${h}cqw`, left: `${l}%`, rotate: `${r}deg`, zIndex: z }} />
               );
             })}
           </div>
