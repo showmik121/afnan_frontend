@@ -956,3 +956,4 @@ html{scroll-padding-top:72px}
 }
 @media(max-width:860px){.zh{padding:78px 0 24px!important}.zh-in{padding-top:16px}}
 @media(max-width:860px){.zh-trust{display:none!important}.st-visual:not(.ws-visual) .st-badge{display:none}}
+@media(max-width:860px){.zh-stage{order:4}.zh-ctas{order:5;margin:18px 0 0}}
