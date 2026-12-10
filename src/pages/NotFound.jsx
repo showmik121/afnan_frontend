@@ -10,7 +10,7 @@ export default function NotFound() {
         <p style={{ color: 'var(--muted)', marginBottom: 24 }}>The page you're looking for doesn't exist or has moved.</p>
         <div className="cta-row" style={{ justifyContent: 'center' }}>
           <Link to="/" className="btn btn-primary">Back to home</Link>
-          <Link to="/shop" className="btn btn-outline">Shop premixes</Link>
+          <a href="/#products" className="btn btn-outline">See our products</a>
         </div>
       </div>
     </section>

@@ -2,54 +2,40 @@ import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
-import CartDrawer from './components/CartDrawer.jsx';
-import Toast from './components/Toast.jsx';
 import Home from './pages/Home.jsx';
-import About from './pages/About.jsx';
-import Shop from './pages/Shop.jsx';
-import Product from './pages/Product.jsx';
-import Checkout from './pages/Checkout.jsx';
-import OrderSuccess from './pages/OrderSuccess.jsx';
-import Contact from './pages/Contact.jsx';
 import NotFound from './pages/NotFound.jsx';
-import useReveal from './hooks/useReveal.js';
+
+// Old multi-page URLs now point at the matching section of the one-page site.
+const MOVED = {
+  '/about': '/#story', '/shop': '/#products', '/brands': '/#products', '/wholesale': '/#wholesale',
+  '/contact': '/#contact', '/faq': '/#faq', '/cart': '/', '/checkout': '/',
+};
 
 export default function App() {
   const { pathname, hash } = useLocation();
-  useReveal([pathname]);
   useEffect(() => {
     if (hash) {
       const el = document.querySelector(hash);
       if (el) { el.scrollIntoView(); return; }
     }
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
 
   return (
     <>
       <Header />
-      <main key={pathname}>
+      <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/about/*" element={<Navigate to="/about" replace />} />
-          <Route path="/brands" element={<Navigate to="/shop" replace />} />
-          <Route path="/shop" element={<Shop />} />
-          <Route path="/shop/:filter" element={<Shop />} />
-          <Route path="/product/:id" element={<Product />} />
-          <Route path="/product/:id/:size" element={<Product />} />
-          <Route path="/cart" element={<Navigate to="/checkout" replace />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/order/:orderNo" element={<OrderSuccess />} />
-          <Route path="/wholesale" element={<Navigate to="/about#wholesale" replace />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/faq" element={<Navigate to="/contact#faq" replace />} />
+          {Object.entries(MOVED).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
+          <Route path="/shop/*" element={<Navigate to="/#products" replace />} />
+          <Route path="/product/*" element={<Navigate to="/#products" replace />} />
+          <Route path="/order/*" element={<Navigate to="/" replace />} />
+          <Route path="/about/*" element={<Navigate to="/#story" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
-      <CartDrawer />
-      <Toast />
     </>
   );
 }

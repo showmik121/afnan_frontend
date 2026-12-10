@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
 import { Chat, Clock, Facebook, Mail, Phone, Pin, Youtube } from './Icons.jsx';
 import { COMPANY, PRODUCTS } from '../data/products.js';
+import { CREDITS } from '../data/photos.js';
 
 export default function Footer() {
   return (
@@ -8,18 +8,18 @@ export default function Footer() {
       <div className="wrap">
         <div className="f-cta">
           <div>
-            <span className="f-cta-kicker">আফফান ফুড এন্ড বেভারেজ</span>
+            <span className="f-cta-kicker">Affan Food &amp; Beverage</span>
             <h3>Tear a sachet, stir, enjoy.</h3>
           </div>
           <div className="f-cta-btns">
-            <Link className="f-btn lime" to="/shop">Order now</Link>
-            <Link className="f-btn ghost" to="/about#wholesale">Become a dealer</Link>
+            <a className="f-btn lime" href="/#products">Our products</a>
+            <a className="f-btn ghost" href="/#wholesale">Become a dealer</a>
           </div>
         </div>
       </div>
       <div className="wrap footer-top">
         <div>
-          <Link to="/" aria-label="Affan Food & Beverage, home"><img className="flogo" src="/brand/logo-horizontal.webp" alt="Affan Food & Beverage" /></Link>
+          <a href="/#home" aria-label="Affan Food & Beverage, home"><img className="flogo" src="/brand/logo-horizontal.webp" alt="Affan Food & Beverage" /></a>
           <p>Makers of Tension Kulfi Tea, Kara Milk Tea, Fu Coffee 3 in 1 and C drink premixes. Fresh &amp; delicious, made in Gazipur.</p>
           <div className="social">
             <a href="#" aria-label="Facebook"><Facebook /></a>
@@ -29,25 +29,19 @@ export default function Footer() {
         </div>
         <nav aria-label="Company">
           <h4>Company</h4>
-          <Link to="/about">About us</Link>
-          <Link to="/about#wholesale">Wholesale &amp; dealers</Link>
-          <Link to="/contact">Contact us</Link>
+          <a href="/#story">Our story</a>
+          <a href="/#mission">Mission &amp; vision</a>
+          <a href="/#wholesale">Wholesale &amp; dealers</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/#contact">Contact us</a>
         </nav>
         <nav aria-label="Brands">
           <h4>Our brands</h4>
-          {PRODUCTS.map((p) => <Link key={p.id} to={`/product/${p.id}`}>{p.name}</Link>)}
-        </nav>
-        <nav aria-label="Help">
-          <h4>Help</h4>
-          <Link to="/shop">Shop online</Link>
-          <Link to="/checkout">My cart</Link>
-          <Link to="/contact#faq">FAQ</Link>
-          <Link to="/contact#delivery">Delivery &amp; charges</Link>
-          <Link to="/contact#payment">Payment methods</Link>
+          {PRODUCTS.map((p) => <a key={p.id} href="/#products">{p.name}</a>)}
         </nav>
         <div>
           <h4>Get in touch</h4>
-          <div className="f-line"><Pin size={16} /><span>{COMPANY.name}<br />{COMPANY.address}<br /><span className="bn">{COMPANY.addressBn}</span></span></div>
+          <div className="f-line"><Pin size={16} /><span>{COMPANY.name}<br />{COMPANY.address}</span></div>
           <div className="f-line"><Phone size={16} />{COMPANY.phone}</div>
           <div className="f-line"><Mail size={16} />{COMPANY.email}</div>
           <div className="f-line"><Clock size={16} />{COMPANY.hours}</div>
@@ -55,11 +49,7 @@ export default function Footer() {
       </div>
       <div className="wrap footer-bot">
         <span>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</span>
-        <div className="pay" aria-label="Payment methods">
-          <span style={{ background: '#1B2430' }}>Cash on delivery</span>
-          <span style={{ background: '#D12053' }}>bKash</span>
-          <span style={{ background: '#E8541E' }}>Nagad</span>
-        </div>
+        <span className="f-credit">Photos from Unsplash: {CREDITS.join(', ')}</span>
       </div>
       <div className="footer-giant" aria-hidden="true">AFFAN</div>
     </footer>

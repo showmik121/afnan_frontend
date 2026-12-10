@@ -9,15 +9,13 @@ Built with **React 18 + Vite 5 + React Router 6**. No UI framework — hand-writ
 
 | Route | Page |
 | --- | --- |
-| `/` | Home — hero, best sellers, features |
-| `/about` (`#mission`, `#wholesale`) | Company, mission & vision, wholesale & dealer enquiry |
-| `/product/:id(/:size)` | Product details (EN + BN ingredients, size guide) |
-| `/shop`, `/shop/:filter` | Shop with filters (tea, coffee, drink, bulk) |
-| `/checkout` | Cart + checkout in one page — COD, bKash, Nagad |
-| `/order/:orderNo` | Order confirmation |
-| `/contact` (`#faq`) | Contact form + FAQ |
+| `/` | One-page scrolling site: Home, Our story, Products (details), Mission & vision, How to make, Wholesale, FAQ, Contact |
 
-Old URLs `/cart`, `/wholesale`, `/faq` redirect to the merged pages.
+Section anchors: `/#home`, `/#story`, `/#products`, `/#mission`, `/#how`, `/#wholesale`, `/#faq`, `/#contact`.
+There is no cart or checkout — visitors enquire through the contact and dealer forms.
+Photos are hot-linked from Unsplash (see `src/data/photos.js`).
+
+Old URLs (`/shop`, `/about`, `/cart`, `/wholesale`, `/faq`, …) redirect to the matching section.
 
 Brand logo files are in `public/brand/` (made from the client's logo). Colours in `src/styles/global.css` come from the logo:
 navy `#1F3346`, red `#C8283A`, orange `#EF9F4E`, teal `#2F8F7F`.

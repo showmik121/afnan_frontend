@@ -1,67 +1,76 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import Logo from './Logo.jsx';
-import { Bag, Close, Menu } from './Icons.jsx';
-import { useCart } from '../context/CartContext.jsx';
+import { useEffect, useRef, useState } from 'react';
+import { Close, Menu } from './Icons.jsx';
 
 export const NAV = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/shop', label: 'Shop' },
-  { to: '/about', label: 'About us' },
-  { to: '/contact', label: 'Contact' },
+  { id: 'home', label: 'Home' },
+  { id: 'story', label: 'Our story' },
+  { id: 'products', label: 'Products' },
+  { id: 'mission', label: 'Mission & vision' },
+  { id: 'wholesale', label: 'Wholesale' },
+  { id: 'contact', label: 'Contact' },
 ];
 
+function Brand() {
+  return (
+    <a href="/#home" className="brand" aria-label="Affan Food & Beverage, home">
+      <img src="/brand/logo-horizontal.webp" alt="Affan Food & Beverage" />
+    </a>
+  );
+}
+
 export default function Header() {
-  const { count, openDrawer } = useCart();
-  const { pathname } = useLocation();
   const [menu, setMenu] = useState(false);
-  const [pop, setPop] = useState(false);
+  const [active, setActive] = useState('home');
+  const bar = useRef(null);
 
-  useEffect(() => setMenu(false), [pathname]);
-  useEffect(() => {
-    document.body.style.overflow = menu ? 'hidden' : '';
-  }, [menu]);
-  useEffect(() => {
-    if (!count) return;
-    setPop(true);
-    const t = setTimeout(() => setPop(false), 300);
-    return () => clearTimeout(t);
-  }, [count]);
+  useEffect(() => { document.body.style.overflow = menu ? 'hidden' : ''; }, [menu]);
 
+  // Scroll progress bar + scroll-spy for the section links.
+  useEffect(() => {
+    const onScroll = () => {
+      const h = document.documentElement;
+      const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+      if (bar.current) bar.current.style.transform = `scaleX(${p})`;
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const secs = [...document.querySelectorAll('main section[id]')];
+    const io = 'IntersectionObserver' in window
+      ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' })
+      : null;
+    secs.forEach((s) => io && io.observe(s));
+    return () => { window.removeEventListener('scroll', onScroll); io && io.disconnect(); };
+  }, []);
 
   return (
     <>
       <header className="header">
         <div className="wrap">
-          <Logo />
+          <Brand />
           <ul className="nav" aria-label="Main">
-            {NAV.map((item) => (
-              <li key={item.to}>
-                <NavLink to={item.to} end={item.end} className={({ isActive }) => `nav-link${isActive ? ' on' : ''}`}>{item.label}</NavLink>
-              </li>
+            {NAV.map((n) => (
+              <li key={n.id}><a href={`/#${n.id}`} className={`nav-link${active === n.id ? ' on' : ''}`}>{n.label}</a></li>
             ))}
           </ul>
           <div className="hdr-actions">
-            <button className="cart-btn" onClick={openDrawer} aria-label={`Open cart, ${count} items`}>
-              <Bag /><span className="lbl">Cart</span><span className={`badge${pop ? ' pop' : ''}`}>{count}</span>
-            </button>
-            <Link to="/shop" className="btn btn-primary hdr-cta">Order now</Link>
+            <a href="/#contact" className="btn btn-primary hdr-cta">Contact us</a>
             <button className="menu-btn" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={20} /></button>
           </div>
         </div>
+        <div className="progress" aria-hidden="true"><i ref={bar} /></div>
       </header>
 
       <div className={`mnav${menu ? ' open' : ''}`} aria-hidden={!menu}>
         <div className="mnav-h">
-          <Logo />
+          <Brand />
           <button className="icon-btn" onClick={() => setMenu(false)} aria-label="Close menu"><Close size={20} /></button>
         </div>
         <nav className="mnav-b" aria-label="Mobile">
-          {NAV.map((item) => <Link key={item.to} to={item.to}>{item.label}</Link>)}
+          {NAV.map((n) => <a key={n.id} href={`/#${n.id}`} onClick={() => setMenu(false)}>{n.label}</a>)}
         </nav>
         <div className="mnav-f">
-          <Link to="/shop" className="btn btn-primary btn-block">Order now</Link>
-          <Link to="/about#wholesale" className="btn btn-outline btn-block">Become a dealer</Link>
+          <a href="/#products" onClick={() => setMenu(false)} className="btn btn-primary btn-block">Explore products</a>
+          <a href="/#wholesale" onClick={() => setMenu(false)} className="btn btn-outline btn-block">Become a dealer</a>
         </div>
       </div>
     </>
