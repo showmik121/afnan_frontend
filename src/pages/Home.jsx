@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck } from '../components/Icons.jsx';
 import { COMPANY, PRODUCTS, SKUS, imgFor, sizeLabel, tk } from '../data/products.js';
@@ -102,6 +102,11 @@ function Products() {
   const [si, setSi] = useState(0);
   const s = p.sizes[Math.min(si, p.sizes.length - 1)];
   const pick = (id) => { setPid(id); setSi(0); };
+  useEffect(() => {
+    const f = (e) => { if (PRODUCTS.some((x) => x.id === e.detail)) { setPid(e.detail); setSi(0); } };
+    window.addEventListener('select-product', f);
+    return () => window.removeEventListener('select-product', f);
+  }, []);
 
   return (
     <Sec id="products" no="02" label="Our products" tone="white" title="Five premixes. Every detail on the label."

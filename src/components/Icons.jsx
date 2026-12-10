@@ -7,6 +7,7 @@ export const ArrowRight = (p) => <I {...p}><path d="M5 12h14M13 6l6 6-6 6" /></I
 export const ArrowLeft = (p) => <I {...p}><path d="M19 12H5M11 6l-6 6 6 6" /></I>;
 export const ArrowUpRight = (p) => <I {...p}><path d="M7 17L17 7M9 7h8v8" /></I>;
 export const Bag = (p) => <I {...p}><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" /><path d="M9 10V6a3 3 0 0 1 6 0v4" /></I>;
+export const Search = (p) => <I {...p}><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></I>;
 export const Menu = (p) => <I {...p}><path d="M4 8h16M4 16h16" /></I>;
 export const Close = (p) => <I {...p}><path d="M6 6l12 12M18 6L6 18" /></I>;
 export const Check = (p) => <I {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></I>;

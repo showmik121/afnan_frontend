@@ -957,3 +957,28 @@ html{scroll-padding-top:72px}
 @media(max-width:860px){.zh{padding:78px 0 24px!important}.zh-in{padding-top:16px}}
 @media(max-width:860px){.zh-trust{display:none!important}.st-visual:not(.ws-visual) .st-badge{display:none}}
 @media(max-width:860px){.zh-stage{order:4}.zh-ctas{order:5;margin:18px 0 0}}
+
+/* Header actions: search, bag, Order Now */
+.hdr-ic{width:42px;height:42px;border-radius:50%;display:inline-grid;place-items:center;border:0;background:transparent;color:#14382B;cursor:pointer;padding:0}
+.hdr-ic:hover{background:rgba(20,56,43,.08)}
+.header .hdr-actions{gap:6px}
+.header .hdr-cta{margin-left:6px}
+.hdr-pw{position:absolute;left:0;right:0;top:84px;padding:0 16px;pointer-events:none}
+.hdr-panel{pointer-events:auto;width:min(400px,100%);margin:0 0 0 auto;max-width:1240px;background:#fff;border:1px solid #EFE4BE;border-radius:20px;box-shadow:0 16px 40px rgba(20,56,43,.16);padding:12px}
+.header .hdr-pw{max-width:1240px;margin:0 auto;left:50%;right:auto;transform:translateX(-50%);width:100%}
+.hdr-sbox{display:flex;align-items:center;gap:10px;background:#FBF6E8;border-radius:14px;padding:0 14px;color:#14382B}
+.hdr-sbox input{flex:1;min-width:0;border:0;background:none;outline:0;height:46px;font:500 15px var(--body);color:#14382B}
+.hdr-panel ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+.hdr-panel li a{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;color:#14382B}
+.hdr-panel li a:hover{background:#F3F8EA}
+.hdr-panel li img{width:26px;height:56px;object-fit:contain;flex:none}
+.hdr-panel li b{display:block;font:600 14.5px var(--head)}
+.hdr-panel li small{display:block;font-size:12.5px;color:#5B6B62;margin-top:2px}
+.hdr-panel li.none{padding:12px 10px;font-size:14px;color:#5B6B62}
+.hdr-panel li.none a{display:inline;padding:0;color:#14382B;font-weight:700;text-decoration:underline}
+@media(max-width:980px){
+  .header .hdr-bag{display:none}
+  .header .hdr-search{display:inline-grid}
+  .hdr-pw{top:72px;padding:0 10px}
+  .hdr-panel{width:100%}
+}

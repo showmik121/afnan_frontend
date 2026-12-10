@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Close, Menu } from './Icons.jsx';
+import { Bag, Close, Menu, Search } from './Icons.jsx';
+import { PRODUCTS, imgFor } from '../data/products.js';
 
 export const NAV = [
   { id: 'home', label: 'Home' },
@@ -22,6 +23,18 @@ export default function Header() {
   const [menu, setMenu] = useState(false);
   const [active, setActive] = useState('home');
   const bar = useRef(null);
+  const [find, setFind] = useState(false);
+  const [q, setQ] = useState('');
+  const box = useRef(null);
+  const hits = PRODUCTS.filter((p) => `${p.name} ${p.brand} ${p.bn}`.toLowerCase().includes(q.trim().toLowerCase()));
+
+  useEffect(() => {
+    if (!find) return undefined;
+    const off = (e) => { if (e.key === 'Escape') setFind(false); };
+    const out = (e) => { if (box.current && !box.current.contains(e.target) && !e.target.closest('.hdr-search')) setFind(false); };
+    document.addEventListener('keydown', off); document.addEventListener('mousedown', out); document.addEventListener('touchstart', out);
+    return () => { document.removeEventListener('keydown', off); document.removeEventListener('mousedown', out); document.removeEventListener('touchstart', out); };
+  }, [find]);
 
   useEffect(() => { document.body.style.overflow = menu ? 'hidden' : ''; }, [menu]);
 
@@ -53,11 +66,30 @@ export default function Header() {
             ))}
           </ul>
           <div className="hdr-actions">
-            <a href="/#contact" className="btn btn-primary hdr-cta">Contact us</a>
+            <button className="hdr-ic hdr-search" onClick={() => { setFind((v) => !v); setQ(''); }} aria-label="Search products" aria-expanded={find}><Search size={19} /></button>
+            <a href="/#wholesale" className="hdr-ic hdr-bag" aria-label="Wholesale and dealer orders"><Bag size={19} /></a>
+            <a href="/#contact" className="btn btn-primary hdr-cta">Order Now</a>
             <button className="menu-btn" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={20} /></button>
           </div>
           <div className="progress" aria-hidden="true"><i ref={bar} /></div>
         </div>
+        {find && (
+          <div className="hdr-pw">
+            <div className="hdr-panel" ref={box} role="dialog" aria-label="Search products">
+              <div className="hdr-sbox"><Search size={18} /><input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products — Tension, Kara, Fu…" aria-label="Search products" /></div>
+              <ul>
+                {hits.map((p) => (
+                  <li key={p.id}>
+                    <a href="/#products" onClick={() => { window.dispatchEvent(new CustomEvent('select-product', { detail: p.id })); setFind(false); }}>
+                      <img src={imgFor(p)} alt="" /><span><b>{p.name}</b><small>{p.type}</small></span>
+                    </a>
+                  </li>
+                ))}
+                {!hits.length && <li className="none">No product found. <a href="/#contact" onClick={() => setFind(false)}>Ask us</a></li>}
+              </ul>
+            </div>
+          </div>
+        )}
       </header>
 
       <div className={`mnav${menu ? ' open' : ''}`} aria-hidden={!menu}>
