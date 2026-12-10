@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import CardDecor from '../components/CardDecor.jsx';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Bouquet from '../components/Bouquet.jsx';
 import ProductCard from '../components/ProductCard.jsx';
@@ -54,6 +55,7 @@ export default function Product() {
       <section className="section" style={{ paddingTop: 40 }}>
         <div className="wrap pd">
           <div className="pd-stage" style={{ background: p.bg }}>
+            <CardDecor kind={p.decor} color={p.accent} />
             {s.bulk ? <img className="kg" src={imgFor(p, s)} alt={`${p.name} 1 kg pack`} /> : <div className="bqw"><Bouquet product={p} selected={s.g} /></div>}
           </div>
           <div className="pd-info">
