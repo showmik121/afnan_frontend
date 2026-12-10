@@ -27,7 +27,6 @@ export default function ProductCard({ p, s }) {
       <div className="pill-row">
         <div>
           <Link to={`/product/${p.id}/${s.g}`} className="pill-name">{p.name}</Link>
-          <div className="pill-bn">{p.bn}</div>
           <div className="pill-price">{tk(s.price)}</div>
         </div>
         <button className={`pill-add${added ? ' done' : ''}`} onClick={onAdd} aria-label={`Add ${p.name} ${sizeLabel(s)} to cart`}>

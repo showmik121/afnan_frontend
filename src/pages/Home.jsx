@@ -5,11 +5,11 @@ import { PRODUCTS, imgFor, skuOf } from '../data/products.js';
 
 // Pack cluster in the hero: [product id, height px, x offset from centre px, rotation deg, z]
 const CLUSTER = [
-  ['c-orange', 400, -190, -12, 1],
-  ['kara', 440, -100, -6, 2],
-  ['tension', 490, 0, 0, 5],
-  ['fu', 440, 100, 6, 3],
-  ['c-mango', 400, 190, 12, 1],
+  ['c-orange', 300, -158, -9, 1],
+  ['kara', 340, -82, -5, 2],
+  ['tension', 390, 0, 0, 5],
+  ['fu', 340, 82, 5, 3],
+  ['c-mango', 300, 158, 9, 1],
 ];
 const STICK = 300 / 1159; // sachet image width / height
 
@@ -17,11 +17,11 @@ const LEAF = (c) => (<svg viewBox="0 0 60 90"><path d="M30 2C6 26 4 60 30 88 56 
 const BEAN = (<svg viewBox="0 0 60 80"><ellipse cx="30" cy="40" rx="26" ry="36" fill="#5B2E1A" /><path d="M30 6c-12 16 12 52 0 68" stroke="rgba(0,0,0,.4)" strokeWidth="4" fill="none" /></svg>);
 const SLICE = (<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#F7A21B" /><circle cx="50" cy="50" r="40" fill="#FFC765" />{[0, 60, 120, 180, 240, 300].map((a) => <path key={a} d={`M50 50 L${50 + 36 * Math.cos(((a - 22) * Math.PI) / 180)} ${50 + 36 * Math.sin(((a - 22) * Math.PI) / 180)} A36 36 0 0 1 ${50 + 36 * Math.cos(((a + 22) * Math.PI) / 180)} ${50 + 36 * Math.sin(((a + 22) * Math.PI) / 180)}z`} fill="#FFB238" stroke="#FFF1D0" strokeWidth="2" />)}</svg>);
 const FLOATS = [
-  { el: LEAF('#3E9A46'), w: 70, l: '14%', t: '18%', r: -30, d: '0s' },
-  { el: SLICE, w: 90, l: '76%', t: '14%', r: 0, d: '.8s' },
-  { el: BEAN, w: 42, l: '30%', t: '62%', r: 30, d: '1.6s' },
-  { el: LEAF('#5DB55F'), w: 52, l: '66%', t: '60%', r: 40, d: '.4s' },
-  { el: BEAN, w: 30, l: '84%', t: '46%', r: -20, d: '1.2s' },
+  { el: LEAF('#3E9A46'), w: 64, l: '6%', t: '16%', r: -32, d: '0s' },
+  { el: SLICE, w: 84, l: '78%', t: '8%', r: 0, d: '.8s' },
+  { el: BEAN, w: 36, l: '12%', t: '68%', r: 30, d: '1.6s' },
+  { el: LEAF('#5DB55F'), w: 50, l: '84%', t: '66%', r: 40, d: '.4s' },
+  { el: BEAN, w: 28, l: '90%', t: '42%', r: -20, d: '1.2s' },
 ];
 
 const BEST = ['tension-14', 'kara-14', 'fu-20', 'c-orange-10', 'c-mango-10', 'tension-20', 'kara-1000', 'fu-1000'].map(skuOf);
@@ -31,44 +31,40 @@ const FEATURES_L = [
   { Icon: Pin, t: 'Made in Gazipur', d: 'Manufactured, packed and marketed by Affan Food & Beverage in Tengra, Sreepur, Gazipur.' },
 ];
 const FEATURES_R = [
-  { Icon: Label, t: 'Labels in Bangla & English', d: 'Every pack lists its full ingredients and directions in both languages.' },
+  { Icon: Label, t: 'Clear labels', d: 'Every pack lists its full ingredients and directions, so you know what is inside.' },
   { Icon: Shield, t: 'Batch & dates printed', d: 'Batch number, manufacturing date, expiry date and MRP on every single pack.' },
 ];
 
 function Hero() {
   return (
-    <section className="dk-hero">
-      <div className="wrap">
-        <div className="dk-giant" aria-hidden="true">{[...'PREMIX'].map((c, i) => <span key={i} style={{ animationDelay: `${i * 50}ms` }}>{c}</span>)}</div>
-
-        {FLOATS.map((f, i) => (
-          <div key={i} className="dk-float" aria-hidden="true" style={{ width: f.w, left: f.l, top: f.t, rotate: `${f.r}deg`, animationDelay: f.d }}>{f.el}</div>
-        ))}
-
-        <div className="dk-cluster">
-          {CLUSTER.map(([id, h, dx, r, z], i) => {
-            const p = PRODUCTS.find((x) => x.id === id);
-            return (
-              <img key={id} src={imgFor(p)} alt={`${p.name} sachet`}
-                style={{ '--h': `${h}px`, '--x': `calc(50% + ${dx}px - ${(h * STICK) / 2}px)`, '--r': `${r}deg`, '--d': `${200 + i * 90}ms`, zIndex: z }} />
-            );
-          })}
-        </div>
-
-        <div className="dk-copy">
-          <h1 className="sr-only">Affan tea, coffee and drink premix</h1>
-          <div className="dk-kicker">Fresh &amp; delicious · Made in Gazipur</div>
-          <div className="bn">প্রতিদিন এক কাপ ভালো চা ও কফি</div>
+    <section className="zh">
+      <div className="wrap zh-in">
+        <div className="zh-copy">
+          <div className="zh-eyebrow">Fresh &amp; delicious · Made in Gazipur</div>
+          <h1>Real flavour.<br />Ready in seconds.</h1>
           <p>Tension kulfi tea, Kara milk tea, Fu coffee and C fruit drinks. Tear a sachet, add water, stir — a perfect cup every time.</p>
-          <Link to="/shop" className="dk-order">
-            <span className="btn btn-lime" style={{ minHeight: 46 }}>Order now</span>
-            <span className="pill-arrow" aria-hidden="true"><ArrowUpRight size={16} /></span>
-          </Link>
+          <Link to="/shop" className="zh-btn">Shop now <ArrowRight size={16} /></Link>
+          <ul className="zh-trust">
+            <li><span><Cup size={18} /></span>Just add<br />water</li>
+            <li><span><Pin size={18} /></span>Made in<br />Gazipur</li>
+            <li><span><Shield size={18} /></span>Batch &amp; dates<br />on every pack</li>
+          </ul>
         </div>
 
-        <div className="dk-sticker" aria-hidden="true">
-          <svg viewBox="0 0 100 100"><path fill="#fff" d={Array.from({ length: 24 }, (_, k) => { const a = (k / 24) * Math.PI * 2, r = k % 2 ? 44 : 50; return `${k ? 'L' : 'M'}${50 + r * Math.cos(a)} ${50 + r * Math.sin(a)}`; }).join(' ') + 'Z'} /></svg>
-          <b>12·14·20 g<small>3 sizes, 1 taste</small></b>
+        <div className="zh-stage" aria-hidden="false">
+          <div className="zh-disc" aria-hidden="true" />
+          {FLOATS.map((f, i) => (
+            <div key={i} className="dk-float" aria-hidden="true" style={{ width: f.w, left: f.l, top: f.t, rotate: `${f.r}deg`, animationDelay: f.d }}>{f.el}</div>
+          ))}
+          <div className="zh-cluster">
+            {CLUSTER.map(([id, h, dx, r, z], i) => {
+              const p = PRODUCTS.find((x) => x.id === id);
+              return (
+                <img key={id} src={imgFor(p)} alt={`${p.name} sachet`}
+                  style={{ '--h': `${h}px`, '--x': `calc(50% + ${dx}px - ${(h * STICK) / 2}px)`, '--r': `${r}deg`, '--d': `${200 + i * 90}ms`, zIndex: z }} />
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
