@@ -48,14 +48,13 @@ export default function Footer() {
       </div>
       <div className="wrap footer-bot">
         <span>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</span>
-        <span className="f-credit">Tengra, Sreepur, Gazipur, Bangladesh</span>
         <div className="f-dev">
-          <a className="f-dev-logo" href="https://www.facebook.com/share/19p2Yd2HA6/" target="_blank" rel="noopener noreferrer" aria-label="Eloris Labs"><img src="/img/eloris-logo.webp" alt="Eloris Labs" width="64" height="85" loading="lazy" /></a>
+          <img className="f-dev-mark" src="/img/eloris-mark.webp" alt="" width="22" height="22" loading="lazy" />
           <p>Developed by <strong>Eloris Labs</strong></p>
           <div className="f-dev-links">
-            <a href="https://www.facebook.com/share/19p2Yd2HA6/" target="_blank" rel="noopener noreferrer" aria-label="Eloris Labs on Facebook"><Facebook size={18} /></a>
-            <a href="https://wa.me/8801828255113" target="_blank" rel="noopener noreferrer" aria-label="Eloris Labs on WhatsApp"><Chat size={18} /></a>
-            <a href="mailto:elorislabs444@gmail.com" aria-label="Email Eloris Labs"><Mail size={18} /></a>
+            <a href="https://www.facebook.com/share/19p2Yd2HA6/" target="_blank" rel="noopener noreferrer" aria-label="Eloris Labs on Facebook"><Facebook size={16} /></a>
+            <a href="https://wa.me/8801828255113" target="_blank" rel="noopener noreferrer" aria-label="Eloris Labs on WhatsApp"><Chat size={16} /></a>
+            <a href="mailto:elorislabs444@gmail.com" aria-label="Email Eloris Labs"><Mail size={16} /></a>
           </div>
         </div>
       </div>
