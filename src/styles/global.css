@@ -1064,6 +1064,6 @@ html{scroll-padding-top:72px}
 .mv-mug{object-position:50% 62%}
 @media(max-width:900px){.mv-mug{aspect-ratio:4/3;object-position:50% 60%}}
 
-/* Hero: realistic overlapped flat-lay of the real packs (one image, baked soft shadows) */
-.zh-set{position:absolute;left:49%;top:50%;height:88cqw;width:auto;transform:translate(-50%,-50%);z-index:3;pointer-events:none}
-@media(max-width:860px){.zh-set{height:90cqw;top:51%}}
+/* Hero: four real packs spaced apart, staggered, slightly tilted (reference: floating product cluster) */
+.zh-pk{position:absolute;height:54cqw;width:auto;transform:translate(-50%,-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(20,12,4,.22)) drop-shadow(10px 22px 18px rgba(20,12,4,.25))}
+@media(min-width:861px){.zh-stage{left:70%!important;width:44cqw!important}}

@@ -5,6 +5,13 @@ import { COMPANY, PRODUCTS, SKUS, imgFor, sizeLabel, tk } from '../data/products
 import useReveal from '../hooks/useReveal.js';
 
 /* ---------------- Hero ---------------- */
+// Product lineup: spaced apart, staggered heights, small different tilts. [id, name, x %, y %, rotation]
+const PACKS = [
+  ['kara', 'Kara milk tea', 18, 40, -9],
+  ['tension', 'Tension kulfi tea', 39, 56, 5],
+  ['fu', 'Fu coffee 3 in 1', 61, 42, -5],
+  ['c-orange', 'C orange drink', 82, 58, 8],
+];
 
 function Hero() {
   return (
@@ -28,7 +35,10 @@ function Hero() {
           </div>
           <div className="zh-stage">
             <img className="zh-ring" src="/img/hero-ring.webp" alt="" aria-hidden="true" />
-            <img className="zh-set" src="/img/hero-set.webp" alt="Tension, Kara, Fu and C premix sachets" />
+            {PACKS.map(([id, name, x, y, r]) => (
+              <img key={id} className="zh-pk" src={`/img/pk-${id}.webp`} alt={`${name} sachet`}
+                style={{ left: `${x}%`, top: `${y}%`, rotate: `${r}deg` }} />
+            ))}
           </div>
         </div>
       </div>
