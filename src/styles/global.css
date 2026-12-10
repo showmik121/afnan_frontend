@@ -743,3 +743,18 @@ html{scroll-padding-top:72px}
 .hdr-cta:hover{background:#0F2E22}
 .zh{overflow:hidden}
 @media(max-width:860px){.zh-stage{order:0;margin:8px -6px 0}}
+/* ===== Hero v2: serif headline, three circles, tea/coffee/orange decor ===== */
+.zh{position:relative;background:#FBF6E8}
+.zh h1{font-family:var(--serif);font-weight:700;font-size:clamp(44px,5.8vw,84px);line-height:1.02;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.zh-c1{width:50cqw;left:30%;top:4%;background:#F8E9A6}
+.zh-c2{width:44cqw;left:auto;right:-6%;top:16%;background:#F8BFA6;opacity:.85}
+.zh-c3{width:40cqw;right:auto;left:-2%;top:48%;background:#DCEBCB}
+.zh-blur{position:absolute;z-index:0;pointer-events:none;filter:blur(3px);opacity:.9}
+.zh-blur svg{display:block;width:100%;height:auto}
+.zh-blur-l{width:220px;left:-40px;bottom:-30px;transform:rotate(-20deg)}
+.zh-blur-r{width:240px;right:-50px;bottom:-20px;transform:scaleX(-1) rotate(-15deg)}
+.zh-card{z-index:1}
+.hdr-cta::after{content:"→";margin-left:8px}
+@media(max-width:860px){.zh-blur{width:130px}.zh-blur-l{left:-40px}.zh-blur-r{right:-40px}}
+.zh-blur-l{width:180px;left:-70px;bottom:-50px}
+@media(max-width:860px){.zh-blur-l{display:none}}

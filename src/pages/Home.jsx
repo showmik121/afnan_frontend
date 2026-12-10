@@ -9,27 +9,38 @@ import useReveal from '../hooks/useReveal.js';
 /* ---------------- Hero ---------------- */
 // [id, left %, height (cqw), rotation, z] — static, no motion.
 const PACKS = [
-  ['kara', 25, 64, -9, 2],
-  ['tension', 43, 76, -3, 4],
-  ['fu', 61, 66, 7, 3],
-  ['c-orange', 79, 56, 13, 1],
+  ['kara', 22, 66, -12, 2],
+  ['tension', 41, 78, -2, 4],
+  ['fu', 61, 70, 8, 3],
+  ['c-orange', 80, 58, 12, 2],
 ];
-const LEAF = (c) => (<svg viewBox="0 0 60 90"><path d="M30 2C6 26 4 60 30 88 56 60 54 26 30 2z" fill={c} /><path d="M30 10v74" stroke="rgba(255,255,255,.45)" strokeWidth="2" /></svg>);
-const BEAN = (<svg viewBox="0 0 60 80"><ellipse cx="30" cy="40" rx="26" ry="36" fill="#5B2E1A" /><path d="M30 6c-12 16 12 52 0 68" stroke="rgba(0,0,0,.4)" strokeWidth="4" fill="none" /></svg>);
-const SLICE = (<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#F7A21B" /><circle cx="50" cy="50" r="40" fill="#FFC765" />{[0, 60, 120, 180, 240, 300].map((a) => <path key={a} d={`M50 50 L${50 + 36 * Math.cos(((a - 22) * Math.PI) / 180)} ${50 + 36 * Math.sin(((a - 22) * Math.PI) / 180)} A36 36 0 0 1 ${50 + 36 * Math.cos(((a + 22) * Math.PI) / 180)} ${50 + 36 * Math.sin(((a + 22) * Math.PI) / 180)}z`} fill="#FFB238" stroke="#FFF1D0" strokeWidth="2" />)}</svg>);
+const LEAF = (c, v = '#fff') => (<svg viewBox="0 0 60 90"><path d="M30 2C6 26 4 60 30 88 56 60 54 26 30 2z" fill={c} /><path d="M30 10v74" stroke={v} strokeOpacity=".45" strokeWidth="2" /></svg>);
+const SPRIG = (<svg viewBox="0 0 120 100"><path d="M8 92C40 70 70 50 112 8" stroke="#3E7A2E" strokeWidth="3" fill="none" strokeLinecap="round" /><path d="M60 52C40 30 46 10 74 4c6 22-2 38-14 48z" fill="#4E9A38" /><path d="M64 48C88 40 104 50 110 74 86 78 70 66 64 48z" fill="#3B8A2E" /><path d="M36 70C20 56 18 38 36 28c10 16 8 30 0 42z" fill="#5FAE45" /></svg>);
+const BEAN = (<svg viewBox="0 0 60 80"><ellipse cx="30" cy="40" rx="26" ry="36" fill="#6B3A20" /><ellipse cx="24" cy="30" rx="10" ry="16" fill="#8A5230" opacity=".5" /><path d="M30 6c-12 16 12 52 0 68" stroke="#3A1C0C" strokeWidth="4" fill="none" /></svg>);
+const SLICE = (<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#F28C13" /><circle cx="50" cy="50" r="41" fill="#FFF1D6" /><circle cx="50" cy="50" r="37" fill="#FFB238" />{[0, 60, 120, 180, 240, 300].map((a) => <path key={a} d={`M50 50 L${50 + 34 * Math.cos(((a - 24) * Math.PI) / 180)} ${50 + 34 * Math.sin(((a - 24) * Math.PI) / 180)} A34 34 0 0 1 ${50 + 34 * Math.cos(((a + 24) * Math.PI) / 180)} ${50 + 34 * Math.sin(((a + 24) * Math.PI) / 180)}z`} fill="#FFC85A" stroke="#FFF1D6" strokeWidth="2.5" />)}</svg>);
+const HALF = (<svg viewBox="0 0 100 60"><path d="M2 8a48 48 0 0 0 96 0z" fill="#F28C13" /><path d="M9 8a41 41 0 0 0 82 0z" fill="#FFF1D6" /><path d="M13 8a37 37 0 0 0 74 0z" fill="#FFB238" />{[18, 54, 90, 126, 162].map((a) => <path key={a} d={`M50 8 L${50 + 33 * Math.cos(((a - 14) * Math.PI) / 180)} ${8 + 33 * Math.sin(((a - 14) * Math.PI) / 180)} A33 33 0 0 1 ${50 + 33 * Math.cos(((a + 14) * Math.PI) / 180)} ${8 + 33 * Math.sin(((a + 14) * Math.PI) / 180)}z`} fill="#FFC85A" />)}</svg>);
 // [element, width cqw, left %, top %, rotation, z]
 const DECOR = [
-  [LEAF('#2F7D3A'), 9, 9, 18, -30, 1],
-  [LEAF('#1F5F2E'), 8, 58, 4, 25, 1],
-  [LEAF('#3E9A46'), 10, 88, 66, 40, 5],
-  [SLICE, 15, 86, 12, 0, 5],
-  [BEAN, 5, 14, 70, 30, 5],
-  [BEAN, 4, 70, 80, -20, 5],
+  [SPRIG, 16, 8, 2, -10, 1],
+  [LEAF('#3E9A46'), 6, 12, 14, -40, 1],
+  [LEAF('#4FA64A'), 7, 50, 0, 30, 1],
+  [LEAF('#7FBF6A'), 4, 2, 37, -60, 5],
+  [BEAN, 4, 60, 6, 25, 1],
+  [BEAN, 4, 49, 20, -30, 1],
+  [BEAN, 3.6, 90, 52, 40, 5],
+  [BEAN, 3.6, 86, 70, -20, 5],
+  [BEAN, 4, 62, 82, 30, 5],
+  [SLICE, 11, 84, 7, 0, 5],
+  [HALF, 9, -2, 66, -25, 1],
+  [LEAF('#3E9A46'), 7, 90, 60, 45, 5],
+  [LEAF('#6CB85C'), 6, 3, 70, -30, 5],
 ];
 
 function Hero() {
   return (
     <section className="zh" id="home">
+      <i className="zh-blur zh-blur-l" aria-hidden="true">{SPRIG}</i>
+      <i className="zh-blur zh-blur-r" aria-hidden="true">{SPRIG}</i>
       <div className="zh-card">
         <div className="zh-in">
           <div className="zh-copy">
@@ -39,10 +50,10 @@ function Hero() {
             <ul className="zh-trust">
               <li><span><Cup size={18} /></span>Just add<br />water</li>
               <li><span><Pin size={18} /></span>Made in<br />Gazipur</li>
-              <li><span><Shield size={18} /></span>Batch &amp; dates<br />on every pack</li>
+              <li><span><Clock size={18} /></span>Batch &amp; dates<br />on every pack</li>
             </ul>
           </div>
-          <div className="zh-stage" aria-hidden="false">
+          <div className="zh-stage">
             <i className="zh-c zh-c1" /><i className="zh-c zh-c2" /><i className="zh-c zh-c3" />
             {DECOR.map(([el, w, l, t, r, z], i) => (
               <div key={i} className="zh-deco" aria-hidden="true" style={{ width: `${w}cqw`, left: `${l}%`, top: `${t}%`, rotate: `${r}deg`, zIndex: z }}>{el}</div>
