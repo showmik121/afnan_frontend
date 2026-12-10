@@ -13,7 +13,7 @@ Built with **React 18 + Vite 5 + React Router 6**. No UI framework — hand-writ
 
 Section anchors: `/#home`, `/#story`, `/#products`, `/#mission`, `/#how`, `/#wholesale`, `/#faq`, `/#contact`.
 There is no cart or checkout — visitors enquire through the contact and dealer forms.
-Photos are hot-linked from Unsplash (see `src/data/photos.js`).
+All images are local: real pack photos in `public/img`, the hero art (`hero-bg.webp`, `hero-ring.webp`) and the logo in `public/brand`. No external image hosts.
 
 Old URLs (`/shop`, `/about`, `/cart`, `/wholesale`, `/faq`, …) redirect to the matching section.
 

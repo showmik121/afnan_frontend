@@ -1,6 +1,5 @@
 import { Chat, Clock, Facebook, Mail, Phone, Pin, Youtube } from './Icons.jsx';
 import { COMPANY, PRODUCTS } from '../data/products.js';
-import { CREDITS } from '../data/photos.js';
 
 export default function Footer() {
   return (
@@ -49,7 +48,7 @@ export default function Footer() {
       </div>
       <div className="wrap footer-bot">
         <span>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</span>
-        <span className="f-credit">Photos from Unsplash: {CREDITS.join(', ')}</span>
+        <span className="f-credit">Tengra, Sreepur, Gazipur, Bangladesh</span>
       </div>
       <div className="footer-giant" aria-hidden="true">AFFAN</div>
     </footer>

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck } from '../components/Icons.jsx';
 import { COMPANY, PRODUCTS, SKUS, imgFor, sizeLabel, tk } from '../data/products.js';
-import { PHOTOS, photo } from '../data/photos.js';
 import useReveal from '../hooks/useReveal.js';
 
 /* ---------------- Hero ---------------- */
@@ -214,7 +213,7 @@ function HowTo() {
     <Sec id="how" no="04" label="How to make" tone="sage" center title="Four steps. Thirty seconds.">
       <ol className="hw">
         {STEPS.map(([t, d], i) => (
-          <li className="reveal" key={t} style={{ transitionDelay: `${i * 80}ms` }}>
+          <li key={t}>
             <span>{i + 1}</span><h4>{t}</h4><p>{d}</p>
           </li>
         ))}
@@ -241,16 +240,18 @@ function Wholesale() {
     <Sec id="wholesale" no="05" label="Wholesale & dealers" tone="paper" title="Sell Affan in your shop, stall or office"
       sub="Dealer prices on sachets and on Kara and Fu 1 kg packs.">
       <div className="ws">
-        <div className="ws-left reveal">
-          <div className="ws-photo" style={{ backgroundImage: `url(${photo('stall', 1000)})` }}>
-            <div className="ws-packs">{bulk.map((x) => <img key={x.key} src={imgFor(x.p, x.s)} alt={`${x.p.name} 1 kg pack`} loading="lazy" />)}</div>
-            <span className="pr-credit">Photo: {PHOTOS.stall.by} / Unsplash</span>
-          </div>
+        <div className="ws-left">
+          <figure className="st-visual ws-visual">
+            <div className="st-disc" aria-hidden="true" />
+            {bulk.map((x, i) => <img key={x.key} className={`st-p ws-kg ws-kg${i + 1}`} src={imgFor(x.p, x.s)} alt={`${x.p.name} 1 kg pack`} loading="lazy" />)}
+            <span className="st-badge"><Coin size={16} /> Dealer prices</span>
+            <figcaption>1 kg pack ≈ 50–83 cups · Kara &amp; Fu</figcaption>
+          </figure>
           <div className="ws-ben">
             {BENEFITS.map(({ Icon, t, d }) => <div key={t}><span><Icon size={20} /></span><div><h4>{t}</h4><p>{d}</p></div></div>)}
           </div>
         </div>
-        <div className="ws-right reveal">
+        <div className="ws-right">
           <ol className="ds">
             {DSTEPS.map(([t, d], i) => <li key={t}><span>{i + 1}</span><div><h4>{t}</h4><p>{d}</p></div></li>)}
           </ol>
@@ -272,9 +273,17 @@ const FAQS = [
 ];
 function Faq() {
   return (
-    <Sec id="faq" no="06" label="FAQ" tone="white" center title="Frequently asked questions">
-      <div className="fq reveal">
-        {FAQS.map(([q, a]) => <details key={q}><summary>{q}<Plus size={18} /></summary><p>{a}</p></details>)}
+    <Sec id="faq" no="06" label="FAQ" tone="paper" center title="Frequently asked questions">
+      <div className="fq-wrap">
+        <div className="fq">
+          {FAQS.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}<Plus size={18} /></summary><p>{a}</p></details>)}
+        </div>
+        <aside className="fq-help">
+          <span><Chat size={22} /></span>
+          <h3>Still have a question?</h3>
+          <p>Call, WhatsApp or send us a message. Our team replies within one working day.</p>
+          <a href="#contact" className="zh-btn">Contact us <ArrowRight size={16} /></a>
+        </aside>
       </div>
     </Sec>
   );
@@ -290,13 +299,13 @@ function Contact() {
   return (
     <Sec id="contact" no="07" label="Contact" tone="sage" title="Let's talk" sub="Questions about our products, a dealership or an order? We're happy to help.">
       <div className="ct">
-        <div className="ct-cards reveal">
+        <div className="ct-cards">
           {CARDS.map(({ Icon, t, lines }) => (
             <div key={t}><span><Icon size={22} /></span><div><h4>{t}</h4>{lines.map((l) => <p key={l}>{l}</p>)}</div></div>
           ))}
           <div><span><Clock size={22} /></span><div><h4>Office hours</h4><p>{COMPANY.hours}</p></div></div>
         </div>
-        <div className="reveal"><EnquiryForm /></div>
+        <div><EnquiryForm /></div>
       </div>
     </Sec>
   );
