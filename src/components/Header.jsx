@@ -56,8 +56,8 @@ export default function Header() {
             <a href="/#contact" className="btn btn-primary hdr-cta">Contact us</a>
             <button className="menu-btn" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={20} /></button>
           </div>
+          <div className="progress" aria-hidden="true"><i ref={bar} /></div>
         </div>
-        <div className="progress" aria-hidden="true"><i ref={bar} /></div>
       </header>
 
       <div className={`mnav${menu ? ' open' : ''}`} aria-hidden={!menu}>
