@@ -5,14 +5,6 @@ import { COMPANY, PRODUCTS, SKUS, imgFor, sizeLabel, tk } from '../data/products
 import useReveal from '../hooks/useReveal.js';
 
 /* ---------------- Hero ---------------- */
-// Background art: Canva-generated ring of tea leaves, oranges and coffee beans.
-// Real product packs sit inside the ring. [id, left %, height (cqw), rotation, z] - upright, equal height, even spacing
-const PACKS = [
-  ['kara', 23, 53, 0, 2],
-  ['tension', 40, 53, 0, 2],
-  ['fu', 57, 53, 0, 2],
-  ['c-orange', 74, 53, 0, 2],
-];
 
 function Hero() {
   return (
@@ -36,13 +28,7 @@ function Hero() {
           </div>
           <div className="zh-stage">
             <img className="zh-ring" src="/img/hero-ring.webp" alt="" aria-hidden="true" />
-            {PACKS.map(([id, l, h, r, z]) => {
-              const p = PRODUCTS.find((x) => x.id === id);
-              return (
-                <img key={id} className="zh-pack" src={imgFor(p)} alt={`${p.name} sachet`}
-                  style={{ height: `${h}cqw`, left: `${l}%`, rotate: `${r}deg`, zIndex: z }} />
-              );
-            })}
+            <img className="zh-set" src="/img/hero-set.webp" alt="Tension, Kara, Fu and C premix sachets" />
           </div>
         </div>
       </div>

@@ -1063,3 +1063,7 @@ html{scroll-padding-top:72px}
 /* Mission: photo of hands around a mug (replaces the standing packs) */
 .mv-mug{object-position:50% 62%}
 @media(max-width:900px){.mv-mug{aspect-ratio:4/3;object-position:50% 60%}}
+
+/* Hero: realistic overlapped flat-lay of the real packs (one image, baked soft shadows) */
+.zh-set{position:absolute;left:49%;top:50%;height:88cqw;width:auto;transform:translate(-50%,-50%);z-index:3;pointer-events:none}
+@media(max-width:860px){.zh-set{height:90cqw;top:51%}}
