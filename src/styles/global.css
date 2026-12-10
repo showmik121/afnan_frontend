@@ -1052,3 +1052,10 @@ html{scroll-padding-top:72px}
   .mv-art img:nth-child(3){height:266px}
   .mv-photo{width:32%}
 }
+@media(max-width:900px){
+  .mv-art{width:min(300px,88%);height:200px;margin:14px auto 0}
+  .mv-art img{height:224px;bottom:-58px}
+  .mv-art img:nth-child(1){left:4%}
+  .mv-art img:nth-child(2){right:4%}
+  .mv-art img:nth-child(3){height:240px}
+}
