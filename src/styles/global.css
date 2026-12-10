@@ -809,3 +809,33 @@ html{scroll-padding-top:72px}
 @media(max-width:900px){.pr-stage{position:relative;top:0;aspect-ratio:1/1;max-height:460px}.pr-pack{height:74%}.pr-pack.kg{height:62%}}
 @media(max-width:900px){.pr-grid{grid-template-columns:minmax(0,1fr)}.pr-stage{width:100%}}
 @media(max-width:900px){.pr-stage{aspect-ratio:1/1.12}.pr-pack,.pr-disc{top:42%}.pr-pack{height:68%}.pr-pack.kg{height:58%}}
+/* ===== Mobile hero: centred, product visual inside the first screen ===== */
+.zh-pill,.zh-m{display:none}
+.zh-ctas{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){
+  .zh{padding:0 0 26px;background:linear-gradient(180deg,#FEF8EA 0%,#FBF0DA 100%)}
+  .zh-in{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 0 0;gap:0}
+  .zh-copy{display:contents}
+  .zh-pill{display:inline-flex;order:1;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #EFE2BC;font:600 11.5px var(--head);letter-spacing:.08em;text-transform:uppercase;color:#3C6B4A;margin-bottom:14px}
+  .zh h1{order:2;font-size:clamp(38px,11vw,48px);line-height:1.04;margin:0 0 10px}
+  .zh h1 br:nth-of-type(2){display:none}
+  .zh-copy p{order:3;font-size:15px;line-height:1.55;color:#4B5B52;max-width:320px;margin:0 auto}
+  .zh-copy p br{display:none}
+  .zh-stage{order:4;width:min(108%,440px);margin:-6px auto -4px;aspect-ratio:1}
+  .zh-ring{inset:0;width:100%;height:100%;object-fit:cover;object-position:48% 48%;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 71%)}
+  .zh-pack{scale:1;top:50%}
+  .zh-ctas{order:5;justify-content:center;width:100%;gap:10px}
+  .zh-ctas .zh-btn{flex:1 1 0;justify-content:center;min-height:50px;padding:0 14px;font-size:14.5px;max-width:210px}
+  .zh-m{display:inline-flex}
+  .zh-trust{order:6;display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;margin:22px 0 0;padding:14px 0;background:#fff;border:1px solid #F0E6C8;border-radius:20px}
+  .zh-trust li{flex-direction:column;gap:6px;font-size:11.5px;line-height:1.25;text-align:center;justify-content:flex-start}
+  .zh-trust li+li{border-left:1px solid #F0E6C8}
+  .zh-trust span{width:34px;height:34px;background:#F3F8EA;border:0}
+}
+@media(max-width:860px){
+  .zh h1 br:nth-of-type(2),.zh-copy p br{display:revert}
+  .zh .zh-dk{display:none!important}
+  .zh-ctas .zh-btn{white-space:nowrap;gap:8px}
+  .zh-pack{scale:.88}
+}
+@media(min-width:861px){.zh-pack{scale:1.11}}

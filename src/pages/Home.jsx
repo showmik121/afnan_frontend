@@ -9,10 +9,10 @@ import useReveal from '../hooks/useReveal.js';
 // Background art: Canva-generated ring of tea leaves, oranges and coffee beans.
 // Real product packs sit inside the ring. [id, left %, height (cqw), rotation, z]
 const PACKS = [
-  ['kara', 27, 66, -10, 2],
-  ['tension', 42, 78, -3, 4],
-  ['fu', 58, 70, 6, 3],
-  ['c-orange', 73, 60, 12, 2],
+  ['kara', 28, 60, -10, 2],
+  ['tension', 42, 70, -3, 4],
+  ['fu', 57, 64, 6, 3],
+  ['c-orange', 71, 55, 12, 2],
 ];
 
 function Hero() {
@@ -22,9 +22,13 @@ function Hero() {
       <div className="zh-card">
         <div className="zh-in">
           <div className="zh-copy">
-            <h1>Fresh Tea,<br />Brighter<br />Days</h1>
-            <p>Tea, coffee and fruit drinks in a sachet.<br />Tear, pour, stir — a better cup every day.</p>
-            <a href="#products" className="zh-btn">Explore Products <ArrowRight size={16} /></a>
+            <span className="zh-pill">Tea · Coffee · Fruit drinks</span>
+            <h1>Fresh Tea,<br /> Brighter<br className="zh-dk" /> Days</h1>
+            <p>Tea, coffee and fruit drinks in a sachet.<br className="zh-dk" /> Tear, pour, stir — a better cup every day.</p>
+            <div className="zh-ctas">
+              <a href="#products" className="zh-btn">Explore Products <ArrowRight size={16} /></a>
+              <a href="#story" className="zh-btn ghost zh-m">Our story</a>
+            </div>
             <ul className="zh-trust">
               <li><span><Cup size={18} /></span>Just add<br />water</li>
               <li><span><Pin size={18} /></span>Made in<br />Gazipur</li>
