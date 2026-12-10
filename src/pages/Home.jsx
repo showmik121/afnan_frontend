@@ -5,62 +5,38 @@ import { COMPANY, PRODUCTS, SKUS, imgFor, sizeLabel, tk } from '../data/products
 import useReveal from '../hooks/useReveal.js';
 
 /* ---------------- Hero ---------------- */
-// Flavour backdrop: one soft colour disc behind each pack + matching ingredients. [colour, x %, y %, diameter cqw]
-const DISCS = [
-  ['#F1E0BF', 18, 45, 42],   // Kara milk tea: warm cream
-  ['#C9E4B2', 39, 58, 44],   // Tension kulfi tea: green
-  ['#F4C6B8', 61, 44, 42],   // Fu coffee: rose / coffee cream
-  ['#FBCB75', 82, 60, 44],   // C orange: orange
-];
-// [image, x %, y %, width cqw, rotation]
-const GARNISH = [
-  ['leaf-a', 7, 20, 11, -25], ['leaf-b', 31, 24, 14, 15], ['leaf-c', 8, 74, 14, 170],
-  ['mint', 26, 84, 17, -12], ['leaf-d', 52, 82, 13, 35],
-  ['bean-3a', 52, 18, 11, 10], ['bean-2', 73, 27, 8, -40], ['bean-1', 49, 64, 5, 20], ['bean-3b', 71, 79, 9, 160],
-  ['orange-a', 93, 34, 25, 0], ['orange-b', 74, 90, 19, 0], ['leaf-e', 92, 78, 14, 200],
-];
-// Product lineup: spaced apart, staggered heights, small different tilts. [id, name, x %, y %, rotation]
 const PACKS = [
-  ['kara', 'Kara milk tea', 18, 40, -9],
-  ['tension', 'Tension kulfi tea', 39, 56, 5],
-  ['fu', 'Fu coffee 3 in 1', 61, 42, -5],
-  ['c-orange', 'C orange drink', 82, 58, 8],
+  ['kara', 'Kara milk tea'],
+  ['tension', 'Tension kulfi tea'],
+  ['fu', 'Fu coffee 3 in 1'],
+  ['c-orange', 'C orange drink'],
 ];
 
 function Hero() {
   return (
-    <section className="zh" id="home">
-      <img className="zh-leaf" src="/img/hero-leaf.webp" alt="" aria-hidden="true" />
-      <div className="zh-card">
-        <div className="zh-in">
-          <div className="zh-copy">
-            <span className="zh-pill">Tea · Coffee · Fruit drinks</span>
-            <h1>Fresh Tea,<br /> Brighter<br className="zh-dk" /> Days</h1>
-            <p>Tea, coffee and fruit drinks in a sachet.<br className="zh-dk" /> Tear, pour, stir — a better cup every day.</p>
-            <div className="zh-ctas">
-              <a href="#products" className="zh-btn">Explore Products <ArrowRight size={16} /></a>
-              <a href="#story" className="zh-btn ghost zh-m">Our story</a>
-            </div>
-            <ul className="zh-trust">
-              <li><span><Cup size={18} /></span>Just add<br />water</li>
-              <li><span><Pin size={18} /></span>Made in<br />Gazipur</li>
-              <li><span><Clock size={18} /></span>Batch &amp; dates<br />on every pack</li>
-            </ul>
+    <section className="sh" id="home">
+      <div className="sh-in">
+        <div className="sh-copy">
+          <span className="sh-pill">Tea · Coffee · Fruit drinks</span>
+          <h1>Fresh Tea,<br /> Brighter Days</h1>
+          <p>Tea, coffee and fruit drinks in a sachet. Tear, pour, stir — a better cup every day.</p>
+          <div className="sh-ctas">
+            <a href="#products" className="sh-btn">Explore Products <ArrowRight size={16} /></a>
+            <a href="#story" className="sh-btn ghost">Our story</a>
           </div>
-          <div className="zh-stage">
-            
-            {DISCS.map(([c, x, y, d], i) => (
-              <span key={i} className="zh-disc" style={{ background: c, left: `${x}%`, top: `${y}%`, width: `${d}cqw` }} />
-            ))}
-            {GARNISH.map(([f, x, y, w, r], i) => (
-              <img key={i} className="zh-g" src={`/img/g-${f}.webp`} alt="" aria-hidden="true"
-                style={{ left: `${x}%`, top: `${y}%`, width: `${w}cqw`, rotate: `${r}deg` }} />
-            ))}
-            {PACKS.map(([id, name, x, y, r]) => (
-              <img key={id} className="zh-pk" src={`/img/pk-${id}.webp`} alt={`${name} sachet`}
-                style={{ left: `${x}%`, top: `${y}%`, rotate: `${r}deg` }} />
-            ))}
-          </div>
+          <ul className="sh-trust">
+            <li><span><Cup size={18} /></span>Just add water</li>
+            <li><span><Pin size={18} /></span>Made in Gazipur</li>
+            <li><span><Clock size={18} /></span>Batch &amp; dates on every pack</li>
+          </ul>
+        </div>
+        <div className="sh-card">
+          {PACKS.map(([id, name]) => (
+            <figure key={id}>
+              <img src={`/img/pk-${id}.webp`} alt={`${name} sachet`} width="300" height="1248" />
+              <figcaption>{name}</figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
