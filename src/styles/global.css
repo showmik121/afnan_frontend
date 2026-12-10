@@ -955,3 +955,4 @@ html{scroll-padding-top:72px}
   .zh-trust{order:6;margin:16px 0 0;padding:14px 0;border-radius:18px}
 }
 @media(max-width:860px){.zh{padding:78px 0 24px!important}.zh-in{padding-top:16px}}
+@media(max-width:860px){.zh-trust{display:none!important}.st-visual:not(.ws-visual) .st-badge{display:none}}
