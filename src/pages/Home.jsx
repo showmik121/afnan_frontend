@@ -5,6 +5,20 @@ import { COMPANY, PRODUCTS, SKUS, imgFor, sizeLabel, tk } from '../data/products
 import useReveal from '../hooks/useReveal.js';
 
 /* ---------------- Hero ---------------- */
+// Flavour backdrop: one soft colour disc behind each pack + matching ingredients. [colour, x %, y %, diameter cqw]
+const DISCS = [
+  ['#F1E0BF', 18, 45, 42],   // Kara milk tea: warm cream
+  ['#C9E4B2', 39, 58, 44],   // Tension kulfi tea: green
+  ['#F4C6B8', 61, 44, 42],   // Fu coffee: rose / coffee cream
+  ['#FBCB75', 82, 60, 44],   // C orange: orange
+];
+// [image, x %, y %, width cqw, rotation]
+const GARNISH = [
+  ['leaf-a', 7, 20, 11, -25], ['leaf-b', 31, 24, 14, 15], ['leaf-c', 8, 74, 14, 170],
+  ['mint', 26, 84, 17, -12], ['leaf-d', 52, 82, 13, 35],
+  ['bean-3a', 52, 18, 11, 10], ['bean-2', 73, 27, 8, -40], ['bean-1', 49, 64, 5, 20], ['bean-3b', 71, 79, 9, 160],
+  ['orange-a', 93, 34, 25, 0], ['orange-b', 74, 90, 19, 0], ['leaf-e', 92, 78, 14, 200],
+];
 // Product lineup: spaced apart, staggered heights, small different tilts. [id, name, x %, y %, rotation]
 const PACKS = [
   ['kara', 'Kara milk tea', 18, 40, -9],
@@ -34,7 +48,14 @@ function Hero() {
             </ul>
           </div>
           <div className="zh-stage">
-            <img className="zh-ring" src="/img/hero-ring.webp" alt="" aria-hidden="true" />
+            
+            {DISCS.map(([c, x, y, d], i) => (
+              <span key={i} className="zh-disc" style={{ background: c, left: `${x}%`, top: `${y}%`, width: `${d}cqw` }} />
+            ))}
+            {GARNISH.map(([f, x, y, w, r], i) => (
+              <img key={i} className="zh-g" src={`/img/g-${f}.webp`} alt="" aria-hidden="true"
+                style={{ left: `${x}%`, top: `${y}%`, width: `${w}cqw`, rotate: `${r}deg` }} />
+            ))}
             {PACKS.map(([id, name, x, y, r]) => (
               <img key={id} className="zh-pk" src={`/img/pk-${id}.webp`} alt={`${name} sachet`}
                 style={{ left: `${x}%`, top: `${y}%`, rotate: `${r}deg` }} />

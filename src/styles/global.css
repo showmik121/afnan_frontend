@@ -1067,3 +1067,14 @@ html{scroll-padding-top:72px}
 /* Hero: four real packs spaced apart, staggered, slightly tilted (reference: floating product cluster) */
 .zh-pk{position:absolute;height:54cqw;width:auto;transform:translate(-50%,-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(20,12,4,.22)) drop-shadow(10px 22px 18px rgba(20,12,4,.25))}
 @media(min-width:861px){.zh-stage{left:70%!important;width:44cqw!important}}
+
+/* Hero v3: flavour-matched backdrop (colour disc + ingredients per product) on a plain cream background */
+.zh-disc{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);z-index:1}
+.zh-g{position:absolute;height:auto;transform:translate(-50%,-50%);z-index:2;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(40,30,10,.25))}
+.zh-ring{display:none!important}
+@media(min-width:861px){.zh{background:#FDF6E6!important}}
+@media(max-width:860px){.zh-stage{background:#FBF1D6!important;border-color:#F0E3BC!important}}
+@media(min-width:861px){.zh{aspect-ratio:2720/1450!important}}
+.zh{overflow-x:clip}
+@media(min-width:861px) and (max-width:1180px){.zh{aspect-ratio:auto!important;min-height:720px!important;padding-top:96px!important;box-sizing:border-box}.zh-stage{top:52%!important}}
+@media(max-width:860px){.zh-stage{max-width:520px;margin-left:auto!important;margin-right:auto!important}}
