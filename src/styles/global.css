@@ -839,3 +839,23 @@ html{scroll-padding-top:72px}
   .zh-pack{scale:.88}
 }
 @media(min-width:861px){.zh-pack{scale:1.11}}
+/* ===== Story v2: own product composition instead of stock photo, static ===== */
+#story .reveal{opacity:1;transform:none;transition:none}
+#story{background:linear-gradient(180deg,#FBF2DF 0%,#FBF7F1 30%)}
+.st{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.st-visual{position:relative;margin:0;aspect-ratio:1/1.02;border-radius:32px;overflow:hidden;background:linear-gradient(160deg,#E4EDD6 0%,#F4EBD0 100%);border:1px solid rgba(20,56,43,.07)}
+.st-disc{position:absolute;left:50%;top:46%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0%,rgba(255,255,255,.8) 52%,rgba(255,255,255,0) 71%)}
+.st-p{position:absolute;width:auto;filter:drop-shadow(0 20px 20px rgba(40,30,10,.25))}
+.st-kg1{height:60%;left:20%;top:12%;rotate:-7deg}
+.st-kg2{height:60%;left:46%;top:10%;rotate:6deg}
+.st-s1{height:52%;left:12%;top:34%;rotate:-14deg;z-index:2}
+.st-s2{height:48%;left:76%;top:36%;rotate:12deg;z-index:2}
+.st-badge{position:absolute;left:20px;top:20px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;color:#14382B;font:600 13px var(--head);box-shadow:0 8px 20px -12px rgba(20,56,43,.5);z-index:3}
+.st-visual figcaption{position:absolute;left:20px;right:20px;bottom:20px;z-index:3;padding:12px 16px;border-radius:16px;background:#14382B;color:#fff;font:600 13.5px var(--head);text-align:center}
+.st-copy .lead{font-size:clamp(21px,2.1vw,27px)}
+.st-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top:0;padding-top:0;margin-top:28px}
+.st-stats>div{background:#fff;border:1px solid #EFE6CC;border-radius:18px;padding:16px 14px}
+.st-stats b{font-size:clamp(24px,2.4vw,32px)}
+@media(max-width:860px){.st{grid-template-columns:minmax(0,1fr);gap:28px}.st-visual{aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}}
+@media(max-width:480px){.st-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.st-visual figcaption{font-size:12.5px;bottom:14px;left:14px;right:14px}.st-badge{left:14px;top:14px;font-size:12px}}
+@media(max-width:480px){.st-visual{aspect-ratio:1/1.1}.st-p{scale:.86;translate:0 2%}}

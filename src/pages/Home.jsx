@@ -78,11 +78,16 @@ function Story() {
   return (
     <Sec id="story" no="01" label="Our story" title="A good cup should be easy. We make it easy.">
       <div className="st">
-        <figure className="st-photo reveal">
-          <img src={photo('plantation', 1200)} alt={PHOTOS.plantation.alt} loading="lazy" />
+        <figure className="st-visual">
+          <div className="st-disc" aria-hidden="true" />
+          <img className="st-p st-kg1" src="/img/kara-1kg.webp" alt="Kara Milk Tea 1 kg pack" loading="lazy" />
+          <img className="st-p st-kg2" src="/img/fu-1kg.webp" alt="Fu Coffee 3 in 1 1 kg pack" loading="lazy" />
+          <img className="st-p st-s1" src="/img/tension.webp" alt="Tension Kulfi Tea sachet" loading="lazy" />
+          <img className="st-p st-s2" src="/img/c-orange.webp" alt="C Orange Drink sachet" loading="lazy" />
+          <span className="st-badge"><Pin size={16} /> Made in Gazipur</span>
           <figcaption>Tea · coffee · fruit — blended into one sachet</figcaption>
         </figure>
-        <div className="st-copy reveal">
+        <div className="st-copy">
           <p className="lead">{COMPANY.name} manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur.</p>
           <p>We blend milk, tea, coffee and flavour into a single sachet, so anyone can make a creamy, consistent cup with just water — at home, in the office or at the tong stall by the road.</p>
           <p>From home-style <b>Kara</b> milk tea to <b>Tension</b> kulfi tea, <b>Fu</b> 3-in-1 coffee and <b>C</b> fruit drinks, every product is made for real life: the morning rush, the office break and the long evening conversation.</p>

@@ -11,4 +11,4 @@ export const PHOTOS = {
   stall: { id: '1792318970237-3011e0381213', by: 'Rudra Gupta', alt: 'Chai seller at a street stall' },
 };
 export const photo = (key, w) => U(PHOTOS[key].id, w);
-export const CREDITS = [...new Set(['plantation', 'stall'].map((k) => PHOTOS[k].by))];
+export const CREDITS = [...new Set(['stall'].map((k) => PHOTOS[k].by))];
