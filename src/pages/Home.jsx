@@ -117,7 +117,7 @@ function Products() {
         </div>
 
         <div className="pr-grid" key={p.id}>
-          <div className="pr-stage" style={{ '--bg': p.bg, '--accent': p.accent, '--deep': p.deep }}>
+          <div className={`pr-stage${p.scene ? ' scene' : ''}`} style={{ '--bg': p.bg, '--accent': p.accent, '--deep': p.deep, ...(p.scene ? { '--scene': `url(${p.scene})` } : {}) }}>
             <div className="pr-disc" aria-hidden="true" />
             <img className={`pr-pack${s.bulk ? ' kg' : ''}`} src={imgFor(p, s)} alt={`${p.name} ${sizeLabel(s)}`} />
             <div className="pr-sizes" role="group" aria-label="Pack size">

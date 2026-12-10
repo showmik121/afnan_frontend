@@ -30,7 +30,7 @@ export const PRODUCTS = [
   {
     id: 'tension', brand: 'Tension', bnBrand: 'টেনশন', name: 'Tension Kulfi Tea', bn: 'টেনশন কুলফি টি প্রিমিক্স',
     cat: 'tea', word: 'TENSION', collection: 'Kulfi tea collection', type: 'Kulfi-flavoured milk tea premix',
-    bg: '#DDEBCB', deep: '#1E5B2A', accent: '#2E8B3A', img: 'tension', decor: 'tea',
+    bg: '#DDEBCB', deep: '#1E5B2A', accent: '#2E8B3A', img: 'tension', decor: 'tea', scene: '/img/scene-tension.webp',
     desc: 'The taste of kulfi in a hot cup of tea. Rich, creamy and refreshing, with a hint of cardamom.',
     about: 'Tension brings the taste of kulfi into a cup of milk tea. Full-cream milk powder gives it body, instant tea gives it strength and cardamom gives it the classic kulfi aroma. Every sachet makes one cup with just water.',
     chips: ['Full-cream milk', 'Instant tea', 'Cardamom'],

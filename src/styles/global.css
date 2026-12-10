@@ -913,3 +913,8 @@ html{scroll-padding-top:72px}
 }
 .header{margin-bottom:-80px}
 @media(max-width:980px){.header{margin-bottom:-68px}.zh{padding-top:68px!important}}
+
+/* Product stage with ingredient scene behind the pack */
+.pr-stage.scene{background:var(--scene) center/cover no-repeat,var(--bg)}
+.pr-stage.scene .pr-disc{display:none}
+.pr-stage.scene .pr-pack{filter:drop-shadow(0 28px 24px rgba(10,40,20,.35))}
