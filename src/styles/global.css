@@ -1059,3 +1059,7 @@ html{scroll-padding-top:72px}
   .mv-art img:nth-child(2){right:4%}
   .mv-art img:nth-child(3){height:240px}
 }
+
+/* Mission: photo of hands around a mug (replaces the standing packs) */
+.mv-mug{object-position:50% 62%}
+@media(max-width:900px){.mv-mug{aspect-ratio:4/3;object-position:50% 60%}}

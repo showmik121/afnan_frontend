@@ -198,11 +198,7 @@ function Mission() {
           <span className="mv-ico"><Target size={22} /></span>
           <h3>Our mission</h3>
           <p>To bring a rich, consistent and affordable cup of tea and coffee to every home, office and tong stall in Bangladesh.</p>
-          <div className="mv-art" aria-hidden="true">
-            <img src="/img/kara-12.webp" alt="" loading="lazy" />
-            <img src="/img/fu-12.webp" alt="" loading="lazy" />
-            <img src="/img/tension-12.webp" alt="" loading="lazy" />
-          </div>
+          <img className="mv-photo mv-mug" src="/img/mission-mug.webp" alt="Two hands wrapped around a warm mug" loading="lazy" />
         </article>
         <article className="mv-c alt reveal">
           <span className="mv-ico"><Eye size={22} /></span>
