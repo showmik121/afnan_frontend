@@ -134,7 +134,7 @@ function Products() {
                     const rot = z.bulk ? 5 : (j - (small.length - 1) / 2) * 6;
                     return (
                       <button key={z.g} className={`pr-item${i === si ? ' on' : ''}${z.bulk ? ' kg' : ''}`} onClick={() => setSi(i)} aria-pressed={i === si}>
-                        <img src={imgFor(p, z)} alt={`${p.name} ${sizeLabel(z)}`} style={{ rotate: `${rot}deg` }} />
+                        <div className="pk"><img src={imgFor(p, z)} alt={`${p.name} ${sizeLabel(z)}`} style={{ rotate: `${rot}deg` }} /></div>
                         <span>{z.bulk ? '1 kg' : `${z.g} g`}</span>
                       </button>
                     );
