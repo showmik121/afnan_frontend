@@ -1192,3 +1192,7 @@ form.enq,.enq,.ws-right form{border-radius:28px}
 }
 .fq-help p{color:#3F2E31!important}
 .footer p,.footer .f-line,.footer a{color:rgba(255,246,228,.9)}
+/* 1 kg pouches */
+.ws-visual{aspect-ratio:1/.95!important}
+.ws-kg{height:70%!important;top:12%!important;filter:drop-shadow(0 14px 14px rgba(60,10,20,.25))}
+.ws-kg1{left:14%!important;rotate:-4deg!important}.ws-kg2{left:46%!important;rotate:4deg!important}
