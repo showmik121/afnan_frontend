@@ -1206,3 +1206,10 @@ form.enq,.enq,.ws-right form{border-radius:28px}
 /* scene photo already shows the packs: keep only the size buttons */
 .pr-stage.scene-packs .pk{visibility:hidden}
 .pr-stage.scene-packs .pr-pack,.pr-stage.scene-packs .pr-disc{display:none}
+@media(max-width:699px){
+  .pr-tabs{display:flex!important;flex-wrap:wrap;justify-content:center;gap:20px 6px!important;margin-bottom:28px!important}
+  .pr-tabs button{width:calc(33.333% - 6px)!important;gap:8px!important}
+  .pr-tabs button img{width:min(100px,26vw)!important;height:min(100px,26vw)!important;padding:10px 31px!important}
+  .pr-tabs button span{font-size:11px!important;line-height:1.25!important;max-width:104px}
+  .pr-tabs button span::before,.pr-tabs button span::after{content:none!important}
+}
