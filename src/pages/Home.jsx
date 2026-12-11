@@ -13,14 +13,6 @@ const GARNISH = [
   ['bean-3a', 60, 6, 7, 10], ['bean-2', 80, 34, 6, -40], ['bean-1', 54, 70, 4, 20], ['bean-3b', 76, 86, 6, 160],
   ['orange-a', 90, 46, 18, 0], ['orange-b', 86, 90, 13, 0], ['leaf-e', 95, 78, 10, 200],
 ];
-// [id, name, centre x %, top %, width cqw, rotation]
-const PACKS = [
-  ['kara', 'Kara milk tea', 31, 2, 15, -8],
-  ['tension', 'Tension kulfi tea', 43.5, 14, 15, 4],
-  ['fu', 'Fu coffee 3 in 1', 57, 0, 15, -4],
-  ['c-orange', 'C orange drink', 69.5, 12, 15, 7],
-];
-
 function Hero() {
   return (
     <section className="zs" id="home">
@@ -33,10 +25,7 @@ function Hero() {
             <img key={i} className="zs-g" src={`/img/g-${f}.webp`} alt="" aria-hidden="true"
               style={{ left: `${x}%`, top: `${y}%`, width: `${w}cqw`, rotate: `${r}deg` }} />
           ))}
-          {PACKS.map(([id, name, x, y, w, r]) => (
-            <img key={id} className="zs-pk" src={`/img/pk-${id}.webp`} alt={`${name} sachet`}
-              style={{ left: `${x}%`, top: `${y}%`, width: `calc(${w}cqw * var(--k))`, rotate: `${r}deg` }} />
-          ))}
+          <img className="zs-group" src="/img/hero-packs.webp" alt="Kara milk tea, Tension kulfi tea, Fu coffee 3 in 1 and C orange drink sachets" width="756" height="755" />
         </div>
       </div>
       <div className="zs-scallop" aria-hidden="true" />
