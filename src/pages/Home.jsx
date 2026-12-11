@@ -287,9 +287,7 @@ function Wholesale() {
       <div className="ws">
         <div className="ws-left">
           <figure className="st-visual ws-visual">
-            <img className="ws-photo" src="/img/wholesale-1kg.webp" alt="Kara Milk Tea and Fu Coffee 1 kg packs" width="804" height="905" loading="lazy" />
-            <span className="st-badge"><Coin size={16} /> Dealer prices</span>
-            <figcaption>1 kg pack ≈ 50–83 cups · Kara &amp; Fu</figcaption>
+            <img className="ws-photo" src="/img/wholesale-1kg.webp" alt="Kara Milk Tea and Fu Coffee 1 kg packs" width="804" height="760" loading="lazy" />
           </figure>
           <div className="ws-ben">
             {BENEFITS.map(({ Icon, t, d }) => <div key={t}><span><Icon size={20} /></span><div><h4>{t}</h4><p>{d}</p></div></div>)}
