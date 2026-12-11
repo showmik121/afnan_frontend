@@ -1203,3 +1203,6 @@ form.enq,.enq,.ws-right form{border-radius:28px}
 .zs-stage{margin-bottom:14px}
 @media(min-width:1100px){.zs-stage{margin-bottom:0}}
 @media(min-width:1100px){.zs-stage{height:52cqw}.zs{padding-bottom:50px}}
+/* scene photo already shows the packs: keep only the size buttons */
+.pr-stage.scene-packs .pk{visibility:hidden}
+.pr-stage.scene-packs .pr-pack,.pr-stage.scene-packs .pr-disc{display:none}

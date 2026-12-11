@@ -105,7 +105,7 @@ function Products() {
         </div>
 
         <div className="pr-grid" key={p.id}>
-          <div className={`pr-stage${p.scene ? ' scene' : ''}`} style={{ '--bg': p.bg, '--accent': p.accent, '--deep': p.deep, ...(p.scene ? { '--scene': `url(${p.scene})` } : {}) }}>
+          <div className={`pr-stage${p.scene ? ' scene' : ''}${p.scenePacks ? ' scene-packs' : ''}`} style={{ '--bg': p.bg, '--accent': p.accent, '--deep': p.deep, ...(p.scene ? { '--scene': `url(${p.scene})` } : {}) }}>
             <div className="pr-disc" aria-hidden="true" />
             {(() => {
               const small = p.sizes.filter((z) => !z.bulk);
