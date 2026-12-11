@@ -872,7 +872,7 @@ html{scroll-padding-top:72px}
 .ws-visual .st-disc{top:48%;width:64%}
 .ws-kg{height:72%;top:10%}
 .ws-kg1{left:24%;rotate:-7deg}.ws-kg2{left:48%;rotate:6deg}
-.ws-photo,.pr-credit{display:none}
+.pr-credit{display:none}
 /* FAQ */
 .fq-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start;text-align:left;max-width:1100px;margin:0 auto}
 .fq{max-width:none;margin:0;display:grid;gap:10px}
@@ -1196,3 +1196,5 @@ form.enq,.enq,.ws-right form{border-radius:28px}
 .ws-visual{aspect-ratio:1/.95!important}
 .ws-kg{height:70%!important;top:12%!important;filter:drop-shadow(0 14px 14px rgba(60,10,20,.25))}
 .ws-kg1{left:14%!important;rotate:-4deg!important}.ws-kg2{left:46%!important;rotate:4deg!important}
+.ws-visual{overflow:hidden;aspect-ratio:804/905!important;background:#E8E1D7!important}
+.ws-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

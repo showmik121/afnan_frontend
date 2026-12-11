@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck } from '../components/Icons.jsx';
-import { COMPANY, PRODUCTS, SKUS, imgFor, sizeLabel, tk } from '../data/products.js';
+import { COMPANY, PRODUCTS, imgFor, sizeLabel, tk } from '../data/products.js';
 import useReveal from '../hooks/useReveal.js';
 
 /* ---------------- Hero ---------------- */
@@ -281,15 +281,13 @@ const DSTEPS = [
   ['Start selling', 'Place your first order and we deliver to your shop.'],
 ];
 function Wholesale() {
-  const bulk = SKUS.filter((x) => x.s.bulk);
   return (
     <Sec id="wholesale" no="05" label="Wholesale & dealers" tone="paper" title="Sell Affan in your shop, stall or office"
       sub="Dealer prices on sachets and on Kara and Fu 1 kg packs.">
       <div className="ws">
         <div className="ws-left">
           <figure className="st-visual ws-visual">
-            <div className="st-disc" aria-hidden="true" />
-            {bulk.map((x, i) => <img key={x.key} className={`st-p ws-kg ws-kg${i + 1}`} src={imgFor(x.p, x.s)} alt={`${x.p.name} 1 kg pack`} loading="lazy" />)}
+            <img className="ws-photo" src="/img/wholesale-1kg.webp" alt="Kara Milk Tea and Fu Coffee 1 kg packs" width="804" height="905" loading="lazy" />
             <span className="st-badge"><Coin size={16} /> Dealer prices</span>
             <figcaption>1 kg pack ≈ 50–83 cups · Kara &amp; Fu</figcaption>
           </figure>
