@@ -25,7 +25,7 @@ function Hero() {
             <img key={i} className="zs-g" src={`/img/g-${f}.webp`} alt="" aria-hidden="true"
               style={{ left: `${x}%`, top: `${y}%`, width: `${w}cqw`, rotate: `${r}deg` }} />
           ))}
-          <img className="zs-group" src="/img/hero-packs.webp" alt="Kara milk tea, Tension kulfi tea, Fu coffee 3 in 1 and C orange drink sachets" width="756" height="755" />
+          <img className="zs-group" src="/img/hero-packs.webp" alt="Kara milk tea, Tension kulfi tea, Fu coffee 3 in 1 and C orange drink sachets" width="757" height="758" />
         </div>
       </div>
       <div className="zs-scallop" aria-hidden="true" />
