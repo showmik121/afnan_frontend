@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Eye, Target } from '../components/Icons.jsx';
+import { ArrowRight } from '../components/Icons.jsx';
 import { COMPANY, PRODUCTS, imgFor, isMulti } from '../data/products.js';
 import useReveal from '../hooks/useReveal.js';
 import { Sec, HowTo, STATS, BENEFITS, DSTEPS, CARDS } from './sections.jsx';
@@ -100,26 +100,6 @@ function ProductsTeaser() {
   );
 }
 
-function MissionTeaser() {
-  return (
-    <Sec id="mission" no="03" label="Mission & vision" tone="forest" title="What drives us" sub="Where we are going, and the promises we keep on the way.">
-      <div className="mv">
-        <article className="mv-c">
-          <span className="mv-ico"><Target size={22} /></span>
-          <h3>Our mission</h3>
-          <p>To bring a rich, consistent and affordable cup of tea and coffee to every home, office and tong stall in Bangladesh.</p>
-        </article>
-        <article className="mv-c alt">
-          <span className="mv-ico"><Eye size={22} /></span>
-          <h3>Our vision</h3>
-          <p>To become Bangladesh's most loved premix brand, trusted for quality and taste in every sachet.</p>
-        </article>
-      </div>
-      <div className="more-row"><More to="/mission">Mission, vision and values</More></div>
-    </Sec>
-  );
-}
-
 function WholesaleTeaser() {
   return (
     <Sec id="wholesale" no="05" label="Wholesale & dealers" tone="paper" title="Sell Affan in your shop, stall or office" sub="Dealer prices on sachets and on Kara and Fu 1 kg packs.">
@@ -160,7 +140,6 @@ export default function Home() {
       <Hero />
       <AboutTeaser />
       <ProductsTeaser />
-      <MissionTeaser />
       <HowTo />
       <WholesaleTeaser />
       <ContactTeaser />
