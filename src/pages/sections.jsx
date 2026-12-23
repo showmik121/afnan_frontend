@@ -41,7 +41,7 @@ export function About() {
           <div className="ap-split">
             <div className="ap-copy reveal">
               <span className="ap-kicker">Our company</span>
-              <h2>Made in Gazipur, made for every cup.</h2>
+              <h1>Made in Gazipur, made for every cup.</h1>
               <p className="ap-lead">{COMPANY.name} manufactures, packs and markets tea, coffee and fruit-drink premixes from Tengra, Sreepur, Gazipur.</p>
               <p>Since 2018 our whole production line has stood in Tengra, close to the main road for easy transport and smooth distribution. Every sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water, at home, in the office or at the tong stall.</p>
               <p>Kara Milk Tea, Tension Kulfi Tea, Fu Coffee 3 in 1, C Orange and C Mango come in 12 g, 14 g and 20 g sachets, and Kara and Fu also in 1 kg packs for shops. As demand grows, the factory keeps improving its capacity.</p>

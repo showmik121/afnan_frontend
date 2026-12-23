@@ -1286,9 +1286,9 @@ form.enq,.enq,.ws-right form{border-radius:28px}
 
 /* ---- About page ---- */
 .ap-kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C33F4B;margin-bottom:12px}
-.ap-co{padding-top:clamp(40px,6vw,80px)}
+.ap-co{padding-top:clamp(120px,12vw,170px)}
 .ap-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.ap-copy h2{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.2vw,52px);line-height:1.05;color:#2E1B1F;margin:0 0 18px}
+.ap-copy h1{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.2vw,52px);line-height:1.05;color:#2E1B1F;margin:0 0 18px}
 .ap-copy p{line-height:1.8;color:#4B3A3D;margin:0 0 14px;font-size:clamp(15px,1.5vw,17px)}
 .ap-copy .ap-lead{font-size:clamp(17px,1.8vw,21px);color:#2E1B1F;line-height:1.6}
 .ap-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
