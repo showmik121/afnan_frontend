@@ -90,7 +90,7 @@ export const PRODUCTS = [
   {
     id: 'fu', brand: 'FU', bnBrand: 'ফু', name: 'Fu Coffee 3 in 1', bn: 'ফু কফি প্রিমিক্স',
     cat: 'coffee', word: 'COFFEE', collection: 'Coffee collection', type: '3-in-1 coffee premix',
-    bg: '#F3D9D3', deep: '#8E1520', accent: '#C3242F', img: 'fu', decor: 'coffee',
+    bg: '#F3D9D3', deep: '#8E1520', accent: '#C3242F', img: 'fu', scene: '/img/scene-fu.webp', scenePacks: true, sceneRatio: '864/1152', decor: 'coffee',
     desc: 'Coffee, creamer and sugar, perfectly balanced. “Three in one”, ready in seconds.',
     about: 'Fu is a 3-in-1 coffee: instant coffee, creamer and sugar mixed in the right balance, so every cup tastes the same. As the pack says, একের ভিতরে তিন. Available in sachets and a 1 kg pack.',
     chips: ['Instant coffee', 'Creamer', '3 in 1'],
