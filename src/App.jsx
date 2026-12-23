@@ -8,11 +8,12 @@ import ProductsPage from './pages/ProductsPage.jsx';
 import MissionPage from './pages/MissionPage.jsx';
 import WholesalePage from './pages/WholesalePage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
+import Quality from './pages/Quality.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 // Old URLs now point at the matching page.
 const MOVED = {
-  '/shop': '/products', '/brands': '/products', '/faq': '/contact#faq',
+  '/shop': '/products', '/certificates': '/quality', '/licenses': '/quality', '/brands': '/products', '/faq': '/contact#faq',
   '/cart': '/', '/checkout': '/',
 };
 
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="/mission" element={<MissionPage />} />
           <Route path="/wholesale" element={<WholesalePage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/quality" element={<Quality />} />
           {Object.entries(MOVED).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
           <Route path="/shop/*" element={<Navigate to="/products" replace />} />
           <Route path="/product/*" element={<Navigate to="/products" replace />} />

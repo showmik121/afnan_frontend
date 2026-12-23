@@ -8,6 +8,7 @@ export const NAV = [
   { to: '/about', label: 'About' },
   { to: '/products', label: 'Products' },
   { to: '/mission', label: 'Mission & vision' },
+  { to: '/quality', label: 'Certificates' },
   { to: '/wholesale', label: 'Wholesale' },
   { to: '/contact', label: 'Contact' },
 ];

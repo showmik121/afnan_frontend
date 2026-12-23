@@ -32,6 +32,7 @@ export default function Footer() {
           <h4>Company</h4>
           <Link to="/about">About us</Link>
           <Link to="/mission">Mission &amp; vision</Link>
+          <Link to="/quality">Licences &amp; certificates</Link>
           <Link to="/wholesale">Wholesale &amp; dealers</Link>
           <Link to="/contact#faq">FAQ</Link>
           <Link to="/contact">Contact us</Link>
