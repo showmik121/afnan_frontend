@@ -6,8 +6,8 @@ export default function ContactPage() {
   useReveal([]);
   return (
     <div className="page">
-      <PageHead title="Contact us" sub="Questions about our products, a dealership or an order? We are happy to help." />
-      <Contact />
+      <PageHead title="Let's talk" sub="Questions about our products, a dealership or an order? We are happy to help." crumb={false} long />
+      <Contact hideHead />
       <Faq />
     </div>
   );

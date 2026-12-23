@@ -254,9 +254,9 @@ const VALUES = [
   { Icon: Coin, t: 'Affordable', d: 'Small sachets for everyone, 1 kg packs for shops that serve hundreds.' },
   { Icon: Label, t: 'Trust', d: 'Clear labels with ingredients, batch number and dates on every pack.' },
 ];
-export function Mission() {
+export function Mission({ hideHead }) {
   return (
-    <Sec id="mission" no="03" label="Mission & vision" tone="forest" title="What drives us"
+    <Sec id="mission" hideHead={hideHead} no="03" label="Mission & vision" tone="forest" title="What drives us"
       sub="Where we are going, and the promises we keep on the way.">
       <div className="mv">
         <article className="mv-c reveal">
@@ -351,9 +351,9 @@ const DSTEPS = [
   ['We call you', 'Our team calls to share dealer prices and answer questions.'],
   ['Start selling', 'Place your first order and we deliver to your shop.'],
 ];
-export function Wholesale() {
+export function Wholesale({ hideHead }) {
   return (
-    <Sec id="wholesale" no="05" label="Wholesale & dealers" tone="paper" title="Sell Affan in your shop, stall or office"
+    <Sec id="wholesale" hideHead={hideHead} no="05" label="Wholesale & dealers" tone="paper" title="Sell Affan in your shop, stall or office"
       sub="Dealer prices on sachets and on Kara and Fu 1 kg packs.">
       <div className="ws">
         <div className="ws-left">
@@ -408,9 +408,9 @@ const CARDS = [
   { Icon: Phone, t: 'Call or WhatsApp', lines: [COMPANY.phone, `WhatsApp: ${COMPANY.whatsapp}`] },
   { Icon: Mail, t: 'Email us', lines: [COMPANY.email, 'We reply within one working day'] },
 ];
-export function Contact() {
+export function Contact({ hideHead }) {
   return (
-    <Sec id="contact" no="07" label="Contact" tone="sage" title="Let's talk" sub="Questions about our products, a dealership or an order? We're happy to help.">
+    <Sec id="contact" hideHead={hideHead} no="07" label="Contact" tone="sage" title="Let's talk" sub="Questions about our products, a dealership or an order? We're happy to help.">
       <div className="ct">
         <div className="ct-cards">
           {CARDS.map(({ Icon, t, lines }) => (
