@@ -1283,3 +1283,13 @@ form.enq,.enq,.ws-right form{border-radius:28px}
   .pb-b.flip .pb-packs{order:0}
   .pb-packs{height:220px}
 }
+
+/* ---- Home: About band (centred brand block on dark wood) ---- */
+.ab-band{background:#2E1B1F repeating-linear-gradient(92deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px,rgba(0,0,0,.12) 9px 11px,transparent 11px 26px);color:#fff;text-align:center;padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,104px)}
+.ab-lineup{display:block;margin:0 auto clamp(18px,3vw,32px);width:min(360px,72%);height:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.ab-band h2{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(34px,6.5vw,76px);line-height:1;margin:0;color:#fff}
+.ab-band h2 span{color:#FF6B73}
+.ab-sub{font-family:var(--serif);text-transform:uppercase;letter-spacing:.04em;font-size:clamp(18px,2.6vw,32px);color:#FFC24A;margin:10px 0 0}
+.ab-text{max-width:720px;margin:clamp(16px,2.4vw,26px) auto 0;font-size:clamp(15px,1.6vw,18px);line-height:1.75;color:#fff}
+.ab-more{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(22px,3vw,32px);background:#FFF6E4;color:#8E2A38;font-weight:700;font-size:15px;padding:0 28px;min-height:52px;border-radius:999px;transition:transform .25s var(--ease)}
+.ab-more:hover{transform:translateY(-2px)}
