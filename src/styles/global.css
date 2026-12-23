@@ -1481,3 +1481,6 @@ button.qp-c{cursor:pointer}
 .qp-st{margin-top:auto;background:#FDE6E0;color:#8E2A38}
 .qp-st i{background:#8E2A38}
 @media (max-width:560px){.qp-c{padding:14px 12px 16px}.qp-ic{width:44px;height:44px;margin-bottom:10px}.qp-c h3{font-size:15.5px}.qp-grp h2{letter-spacing:.14em}}
+.qp-ic img{width:40px;height:40px;object-fit:contain;display:block}
+.qp-ic{background:#fff}
+@media (max-width:560px){.qp-ic img{width:32px;height:32px}}

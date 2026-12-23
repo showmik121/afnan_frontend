@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Close, Coin, Label, Shield, Store } from '../components/Icons.jsx';
+import { Check, Close } from '../components/Icons.jsx';
 import { CERTS } from '../data/products.js';
 import useReveal from '../hooks/useReveal.js';
 
-const ICONS = { store: Store, label: Label, coin: Coin, shield: Shield };
 
 function Viewer({ cert, onClose }) {
   useEffect(() => {
@@ -23,10 +21,10 @@ function Viewer({ cert, onClose }) {
   );
 }
 
-function Card({ c, Icon }) {
+function Card({ c }) {
   return (
     <>
-      <span className="qp-ic"><Icon size={26} /></span>
+      <span className="qp-ic"><img src="/img/bd-govt.png" alt="Government of Bangladesh emblem" width="40" height="40" loading="lazy" /></span>
       <h3>{c.title}</h3>
       <p className="qp-iss">{c.issuer}</p>
       <span className="qp-st"><i /> Active</span>
@@ -45,11 +43,10 @@ export default function Quality() {
           <header className="qp-head reveal">
             <span className="ap-kicker">Licences &amp; certificates</span>
             <h1>Licensed. Certified. Trusted.</h1>
-            <p>Affan Food &amp; Beverage holds the trade, tax and quality registrations required to make and sell food in Bangladesh. Every document is active and available on request.</p>
+            <p>Affan Food &amp; Beverage holds the trade, tax and quality registrations required to make and sell food in Bangladesh. Every document is active and up to date.</p>
             <ul className="qp-pills" aria-label="Summary">
               <li><Check size={15} /> {total} documents</li>
               <li><Check size={15} /> All active</li>
-              <li><Check size={15} /> Copies on request</li>
             </ul>
           </header>
 
@@ -58,12 +55,11 @@ export default function Quality() {
               <h2><i className="qp-dot" /><span>{g.group}</span><em>{g.items.length} {g.items.length === 1 ? 'doc' : 'docs'}</em></h2>
               <ul className="qp-grid">
                 {g.items.map((c) => {
-                  const Icon = ICONS[c.kind] || Shield;
                   return (
                     <li key={c.id}>
                       {c.file
-                        ? <button className="qp-c" onClick={() => setOpen(c)} aria-label={`View ${c.title}`}><Card c={c} Icon={Icon} /></button>
-                        : <div className="qp-c"><Card c={c} Icon={Icon} /></div>}
+                        ? <button className="qp-c" onClick={() => setOpen(c)} aria-label={`View ${c.title}`}><Card c={c} /></button>
+                        : <div className="qp-c"><Card c={c} /></div>}
                     </li>
                   );
                 })}
@@ -73,25 +69,6 @@ export default function Quality() {
         </div>
       </section>
 
-      <section className="qp-cta" id="copies">
-        <div className="wrap">
-          <div className="reveal">
-            <span className="ap-kicker">Compliance documents</span>
-            <h2>Need certified copies?</h2>
-            <p>For a dealership, supplier audit or buyer due diligence, send us a request and we will share copies of the documents you need.</p>
-            <ul>
-              <li><Check size={16} /> Trade Licence</li>
-              <li><Check size={16} /> TIN certificate</li>
-              <li><Check size={16} /> VAT BIN certificate</li>
-              <li><Check size={16} /> BSTI certification</li>
-            </ul>
-          </div>
-          <div className="qp-cta-btns reveal">
-            <Link to="/contact" className="more">Request documents <ArrowRight size={16} /></Link>
-            <Link to="/wholesale" className="qp-ghost">Become a dealer</Link>
-          </div>
-        </div>
-      </section>
       {open && <Viewer cert={open} onClose={() => setOpen(null)} />}
     </div>
   );
