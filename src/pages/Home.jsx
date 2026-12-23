@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Eye, Target } from '../components/Icons.jsx';
-import { COMPANY, PRODUCTS, imgFor } from '../data/products.js';
+import { COMPANY, PRODUCTS, imgFor, isMulti } from '../data/products.js';
 import useReveal from '../hooks/useReveal.js';
 import { Sec, HowTo, STATS, BENEFITS, DSTEPS, CARDS } from './sections.jsx';
 
@@ -58,20 +58,39 @@ function AboutTeaser() {
   );
 }
 
+// Banner colours per product: [background, text, button text].
+const BANNER = {
+  tension: ['#1E5B2A', '#FFFFFF', '#1E5B2A'],
+  kara: ['#2B2F33', '#FFFFFF', '#2B2F33'],
+  fu: ['#8E1520', '#FFFFFF', '#8E1520'],
+  'c-orange': ['#F28C1C', '#2E1B1F', '#F28C1C'],
+  'c-mango': ['#F2B705', '#2E1B1F', '#F2B705'],
+};
+// Up to three pack sizes fanned out; single-pack products show one big pack.
+const packsOf = (p) => (isMulti(p) ? p.sizes.filter((s) => !s.bulk).map((s) => imgFor(p, s)) : [imgFor(p)]);
+
 function ProductsTeaser() {
   return (
     <Sec id="products" no="02" label="Our products" tone="white" title="Five premixes, one easy cup." sub="Tea, coffee and fruit drinks in a sachet. Pick one to see what is inside.">
-      <ul className="pt">
-        {PRODUCTS.map((p) => (
-          <li key={p.id}>
-            <Link to={`/products?p=${p.id}`} className="pt-c" style={{ '--bg': p.bg, '--deep': p.deep }}>
-              <img src={imgFor(p)} alt="" loading="lazy" />
-              <b>{p.name}</b>
-              <small>{p.type}</small>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="pb">
+        {PRODUCTS.map((p, i) => {
+          const [bg, ink, btn] = BANNER[p.id];
+          const packs = packsOf(p);
+          return (
+            <article key={p.id} className={`pb-b${i % 2 ? ' flip' : ''}`} style={{ '--bg': bg, '--ink': ink, '--btn': btn }}>
+              <div className={`pb-packs n${packs.length}`}>
+                {packs.map((src, k) => <img key={src} src={src} alt={k ? '' : `${p.name} sachets`} loading="lazy" />)}
+              </div>
+              <div className="pb-copy">
+                <span>{p.type}</span>
+                <h3>{p.name}</h3>
+                <p>{p.desc}</p>
+                <Link to={`/products?p=${p.id}`} className="pb-more">More Details <ArrowRight size={16} /></Link>
+              </div>
+            </article>
+          );
+        })}
+      </div>
       <div className="more-row"><More to="/products">View all products</More></div>
     </Sec>
   );
