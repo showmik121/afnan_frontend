@@ -23,6 +23,17 @@ function Viewer({ cert, onClose }) {
   );
 }
 
+function Card({ c, Icon }) {
+  return (
+    <>
+      <span className="qp-ic"><Icon size={26} /></span>
+      <h3>{c.title}</h3>
+      <p className="qp-iss">{c.issuer}</p>
+      <span className="qp-st"><i /> Active</span>
+    </>
+  );
+}
+
 export default function Quality() {
   useReveal([]);
   const [open, setOpen] = useState(null);
@@ -44,23 +55,15 @@ export default function Quality() {
 
           {CERTS.map((g) => (
             <div className="qp-grp reveal" key={g.group}>
-              <h2><span>{g.group}</span><em>{g.items.length} {g.items.length === 1 ? 'doc' : 'docs'}</em></h2>
+              <h2><i className="qp-dot" /><span>{g.group}</span><em>{g.items.length} {g.items.length === 1 ? 'doc' : 'docs'}</em></h2>
               <ul className="qp-grid">
                 {g.items.map((c) => {
                   const Icon = ICONS[c.kind] || Shield;
                   return (
-                    <li key={c.id} className="qp-c">
-                      <span className="qp-ic"><Icon size={22} /></span>
-                      <h3>{c.title}</h3>
-                      <p className="qp-iss">{c.issuer}</p>
-                      <p className="qp-no">{c.no}</p>
-                      <div className="qp-row">
-                        <span className="qp-st"><i /> Active</span>
-                        <span className="qp-val">{c.valid}</span>
-                      </div>
+                    <li key={c.id}>
                       {c.file
-                        ? <button className="qp-act" onClick={() => setOpen(c)}>View certificate <ArrowRight size={14} /></button>
-                        : <Link className="qp-act" to="/contact">Request a copy <ArrowRight size={14} /></Link>}
+                        ? <button className="qp-c" onClick={() => setOpen(c)} aria-label={`View ${c.title}`}><Card c={c} Icon={Icon} /></button>
+                        : <div className="qp-c"><Card c={c} Icon={Icon} /></div>}
                     </li>
                   );
                 })}

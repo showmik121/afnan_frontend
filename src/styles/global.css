@@ -1467,3 +1467,17 @@ form.enq,.enq,.ws-right form{border-radius:28px}
 .qp-grid{align-items:stretch}
 .qp-act{margin-top:auto;padding-top:12px}
 .qp-row{margin-bottom:0}
+/* certificates: simple card style */
+.qp-grp h2{letter-spacing:.22em;font-size:12.5px}
+.qp-dot{order:0;width:34px;height:34px;border-radius:12px;background:#FDE6E0;position:relative;flex:none}
+.qp-dot::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#8E2A38}
+.qp-grid li{display:flex}
+.qp-c{width:100%;text-align:left;font:inherit;cursor:default;border:1px solid rgba(46,27,31,.1);border-top:3px solid #8E2A38;gap:6px;padding:20px 20px 22px;box-shadow:none;align-items:flex-start}
+button.qp-c{cursor:pointer}
+.qp-c:hover{transform:none;box-shadow:0 14px 30px -22px rgba(46,27,31,.5)}
+.qp-ic{width:56px;height:56px;border-radius:14px;border:1px solid rgba(46,27,31,.08);background:#fff;color:#C33F4B;margin-bottom:14px}
+.qp-c h3{font-family:inherit;font-weight:600;font-size:18px;color:#8E2A38}
+.qp-iss{font-size:13.5px;margin-bottom:10px}
+.qp-st{margin-top:auto;background:#FDE6E0;color:#8E2A38}
+.qp-st i{background:#8E2A38}
+@media (max-width:560px){.qp-c{padding:14px 12px 16px}.qp-ic{width:44px;height:44px;margin-bottom:10px}.qp-c h3{font-size:15.5px}.qp-grp h2{letter-spacing:.14em}}

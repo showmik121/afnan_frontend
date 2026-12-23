@@ -27,13 +27,11 @@ export const ABOUT = {
 };
 /* Demo certificate details. Replace numbers, issuers and add `file` (image of the certificate) with the real documents. */
 export const CERTS = [
-  { group: 'Business registration', items: [
-    { id: 'trade', title: 'Trade Licence', issuer: 'Sreepur Upazila / Union Parishad', no: 'TL-0000000 (demo)', valid: 'Renewed 2026', kind: 'store', file: '' },
-    { id: 'tin', title: 'Company TIN', issuer: 'National Board of Revenue (NBR)', no: '000-000-000-000 (demo)', valid: 'Active', kind: 'label', file: '' },
-    { id: 'bin', title: 'VAT BIN Certificate', issuer: 'National Board of Revenue (NBR)', no: '0000000000-0000 (demo)', valid: 'Active', kind: 'coin', file: '' },
-  ] },
-  { group: 'Quality certification', items: [
-    { id: 'bsti', title: 'BSTI Certification', issuer: 'Bangladesh Standards and Testing Institution', no: 'CM-0000000 (demo)', valid: 'Renewed 2026', kind: 'shield', file: '' },
+  { group: 'Government licences', items: [
+    { id: 'trade', title: 'Trade Licence', issuer: 'Sreepur Upazila / Union Parishad', kind: 'store', file: '' },
+    { id: 'tin', title: 'Company TIN', issuer: 'NBR Bangladesh', kind: 'label', file: '' },
+    { id: 'bin', title: 'VAT (BIN)', issuer: 'NBR Bangladesh', kind: 'coin', file: '' },
+    { id: 'bsti', title: 'BSTI Certification', issuer: 'Ministry of Industries, BD', kind: 'shield', file: '' },
   ] },
 ];
 export const JOURNEY = [

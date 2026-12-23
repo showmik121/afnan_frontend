@@ -27,7 +27,7 @@ describe('Inner pages', () => {
 
   it('quality page lists trade licence, TIN, BIN and BSTI', () => {
     at('/quality');
-    for (const n of [/trade licence/i, /company tin/i, /vat bin/i, /bsti certification/i]) {
+    for (const n of [/trade licence/i, /company tin/i, /vat \(bin\)/i, /bsti certification/i]) {
       expect(screen.getByRole('heading', { name: n })).toBeInTheDocument();
     }
   });
