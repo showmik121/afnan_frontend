@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck } from '../components/Icons.jsx';
@@ -103,31 +103,61 @@ export function About() {
   );
 }
 
-/* ---------------- Products (detail showcase) ---------------- */
-export function Products({ hideHead }) {
+/* ---------------- Products (catalogue page) ---------------- */
+const CATS = [['all', 'All'], ['tea', 'Tea'], ['coffee', 'Coffee'], ['drink', 'Drinks']];
+const fromPrice = (p) => Math.min(...p.sizes.map((z) => z.price));
+const packLabel = (z) => (z.bulk ? '1 kg' : `${z.g} g`);
+
+export function Products() {
   const [sp, setSp] = useSearchParams();
   const want = sp.get('p');
   const pid = PRODUCTS.some((x) => x.id === want) ? want : PRODUCTS[0].id;
   const p = PRODUCTS.find((x) => x.id === pid);
+  const [cat, setCat] = useState('all');
   const [si, setSi] = useState(0);
+  const detail = useRef(null);
   const s = p.sizes[Math.min(si, p.sizes.length - 1)];
-  const pick = (id) => { setSp({ p: id }, { replace: true }); };
+  const shown = PRODUCTS.filter((x) => cat === 'all' || x.cat === cat);
   useEffect(() => { setSi(0); }, [pid]);
 
+  const pick = (id) => {
+    setSp({ p: id }, { replace: true });
+    if (window.matchMedia('(max-width: 900px)').matches) {
+      requestAnimationFrame(() => detail.current && detail.current.scrollIntoView({ block: 'start' }));
+    }
+  };
+  const steps = s.bulk
+    ? ['Take one level serving, about 12 to 20 g.', `Add hot water to a cup and mix in the serving.`, 'Stir well and enjoy.']
+    : ['Pour the sachet into a cup.', `Add ${s.ml} ml ${s.hot ? 'hot ' : ''}water.`, 'Stir well and enjoy.'];
+
   return (
-    <Sec id="products" hideHead={hideHead} no="02" label="Our products" tone="white" title="Five premixes. Every detail on the label."
-      sub="Choose a product to see what is inside, how to make it and the pack sizes.">
-      <div className="pr">
-        <div className="pr-tabs" role="tablist" aria-label="Products">
-          {PRODUCTS.map((x) => (
-            <button key={x.id} role="tab" aria-selected={x.id === pid} className={x.id === pid ? 'on' : ''} onClick={() => pick(x.id)}>
-              <img src={imgFor(x)} alt="" />
-              <span>{x.name}</span>
-            </button>
-          ))}
+    <section className="sx sx-paper pg" id="products">
+      <div className="wrap">
+        <div className="pg-bar">
+          <div className="pg-filter" role="group" aria-label="Filter by type">
+            {CATS.map(([k, l]) => (
+              <button key={k} className={cat === k ? 'on' : ''} aria-pressed={cat === k} onClick={() => setCat(k)}>
+                {l}<i>{k === 'all' ? PRODUCTS.length : PRODUCTS.filter((x) => x.cat === k).length}</i>
+              </button>
+            ))}
+          </div>
+          <span className="pg-count">{shown.length} {shown.length === 1 ? 'product' : 'products'}</span>
         </div>
 
-        <div className="pr-grid" key={p.id}>
+        <ul className="pg-cards" role="tablist" aria-label="Products">
+          {shown.map((x) => (
+            <li key={x.id}>
+              <button role="tab" aria-selected={x.id === pid} className={`pg-card${x.id === pid ? ' on' : ''}`} onClick={() => pick(x.id)} style={{ '--bg': x.bg, '--deep': x.deep, '--accent': x.accent }}>
+                <span className="pg-card-img"><img src={imgFor(x)} alt="" loading="lazy" /></span>
+                <span className="pg-card-name">{x.name}</span>
+                <span className="pg-card-type">{x.type}</span>
+                <span className="pg-card-foot"><b>From {tk(fromPrice(x))}</b><em>{x.sizes.length} {x.sizes.length === 1 ? 'pack' : 'packs'}</em></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <article className="pg-detail" ref={detail} key={p.id} aria-live="polite" style={{ '--bg': p.bg, '--deep': p.deep, '--accent': p.accent }}>
           <div className={`pr-stage${p.scene ? ' scene' : ''}${p.scenePacks ? ' scene-packs' : ''}`} style={{ '--bg': p.bg, '--accent': p.accent, '--deep': p.deep, ...(p.scene ? { '--scene': `url(${p.scene})` } : {}) }}>
             <div className="pr-disc" aria-hidden="true" />
             {(() => {
@@ -141,7 +171,7 @@ export function Products({ hideHead }) {
                     return (
                       <button key={z.g} className={`pr-item${i === si ? ' on' : ''}${z.bulk ? ' kg' : ''}`} onClick={() => setSi(i)} aria-pressed={i === si}>
                         <div className="pk"><img src={imgFor(p, z)} alt={`${p.name} ${sizeLabel(z)}`} style={{ rotate: `${rot}deg` }} /></div>
-                        <span>{z.bulk ? '1 kg' : `${z.g} g`}</span>
+                        <span>{packLabel(z)}</span>
                       </button>
                     );
                   })}
@@ -150,41 +180,72 @@ export function Products({ hideHead }) {
             })()}
           </div>
 
-          <div className="pr-info">
-            <div className="pr-kicker" style={{ color: p.deep }}>{p.collection}</div>
-            <h3>{p.name}</h3>
-            <p className="pr-type">{p.type}</p>
-            <p className="pr-desc">{p.about}</p>
-            <div className="pr-chips">{p.chips.map((c) => <span key={c} style={{ background: p.bg, color: p.deep }}>{c}</span>)}</div>
+          <div className="pg-info">
+            <span className="pg-kicker">{p.collection}</span>
+            <h2>{p.name}</h2>
+            <p className="pg-bn" lang="bn">{p.bn}</p>
+            <p className="pg-desc">{p.about}</p>
+            <div className="pg-chips">{p.chips.map((c) => <span key={c}>{c}</span>)}</div>
 
-            <dl className="pr-facts">
-              <div><dt>Selected pack</dt><dd>{sizeLabel(s)} · MRP {tk(s.price)}</dd></div>
-              <div><dt>How to make</dt><dd>{s.bulk ? 'Use one level serving per cup — about 12 to 20 g — and add hot water, then stir.' : `Pour the sachet into a cup, add ${s.ml} ml ${s.hot ? 'hot ' : ''}water and stir well.`}</dd></div>
-              <div><dt>Ingredients</dt><dd>{p.ing}</dd></div>
-            </dl>
-
-            <table className="pr-table">
-              <thead><tr><th>Pack</th><th>Makes</th><th>MRP</th></tr></thead>
-              <tbody>
-                {p.sizes.map((z) => (
-                  <tr key={z.g} className={z === s ? 'on' : ''}>
-                    <td>{sizeLabel(z)}</td>
-                    <td>{z.bulk ? '≈ 50–83 cups' : `1 cup · ${z.ml} ml`}</td>
-                    <td>{tk(z.price)}</td>
-                  </tr>
+            <div className="pg-buy">
+              {p.sizes.length > 1 && <div className="pg-sizes" role="radiogroup" aria-label="Choose pack size">
+                {p.sizes.map((z, i) => (
+                  <button key={z.g} role="radio" aria-checked={i === si} className={i === si ? 'on' : ''} onClick={() => setSi(i)}>
+                    <b>{packLabel(z)}</b><span>{tk(z.price)}</span>
+                  </button>
                 ))}
-              </tbody>
-            </table>
-            <p className="pr-note">Sample prices — final MRP is printed on every pack.</p>
+              </div>}
+              <div className="pg-price">
+                <div><small>MRP, {sizeLabel(s)}</small><strong>{tk(s.price)}</strong></div>
+                <p>{s.bulk ? 'About 50 to 83 cups' : `Makes 1 cup, ${s.ml} ml`}</p>
+              </div>
+            </div>
 
-            <div className="pr-cta">
-              <Link to="/contact" className="btn btn-navy">Ask about {p.name} <ArrowRight size={16} /></Link>
-              <Link to="/wholesale" className="btn btn-outline">Stock it in your shop</Link>
+            <ol className="pg-steps">
+              {steps.map((t, i) => (
+                <li key={i}><span>{i + 1}</span>{t}</li>
+              ))}
+            </ol>
+
+            <details className="pg-acc">
+              <summary>Ingredients</summary>
+              <p>{p.ing}</p>
+              {p.bnIng && <p lang="bn" className="pg-bn-text">{p.bnIng}</p>}
+            </details>
+            <details className="pg-acc">
+              <summary>Directions in Bangla</summary>
+              <p lang="bn" className="pg-bn-text">{p.bnHow}</p>
+            </details>
+            <p className="pg-note">Sample prices. The final MRP is printed on every pack.</p>
+
+            <div className="pg-cta">
+              <Link to="/contact" className="more">Ask about {p.name} <ArrowRight size={16} /></Link>
+              <Link to="/wholesale" className="pg-ghost">Stock it in your shop</Link>
             </div>
           </div>
+        </article>
+
+        <div className="pg-all">
+          <h2>All packs at a glance</h2>
+          <div className="pg-table" role="table" aria-label="All products and pack prices">
+            <div className="pg-tr pg-th" role="row">
+              <span role="columnheader">Product</span>
+              {['12 g', '14 g', '20 g', '10 g', '1 kg'].map((h) => <span role="columnheader" key={h}>{h}</span>)}
+            </div>
+            {PRODUCTS.map((x) => (
+              <button key={x.id} role="row" className={`pg-tr${x.id === pid ? ' on' : ''}`} onClick={() => pick(x.id)} style={{ '--bg': x.bg, '--deep': x.deep }}>
+                <span role="cell" className="pg-td-name"><img src={imgFor(x)} alt="" loading="lazy" /><b>{x.name}</b></span>
+                {[12, 14, 20, 10, 1000].map((g) => {
+                  const z = x.sizes.find((y) => y.g === g);
+                  return <span role="cell" key={g} data-h={g === 1000 ? '1 kg' : `${g} g`} className={z ? '' : 'na'}>{z ? tk(z.price) : '\u2013'}</span>;
+                })}
+              </button>
+            ))}
+          </div>
+          <p className="pg-note">Sample prices. Tap a row to open the product.</p>
         </div>
       </div>
-    </Sec>
+    </section>
   );
 }
 
