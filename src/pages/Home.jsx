@@ -42,7 +42,7 @@ function AboutTeaser() {
     <Sec id="about" no="01" label="About us" title="A good cup should be easy. We make it easy.">
       <div className="st">
         <figure className="st-visual">
-          <img className="st-img" src="https://images.unsplash.com/photo-1758874383878-bf0c3edfb70a?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=tinysrgb&fit=crop&w=1000&h=1000" alt="A tired office worker resting at his desk beside a steaming cup of coffee" width="1000" height="1000" loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/img/story-tea.webp'; }} />
+          <img className="st-img" src="/img/couple.webp" alt="A couple relaxing at home on the sofa with cups of tea and coffee made from Affan premix sachets" width="1344" height="756" loading="lazy" />
           <span className="st-badge">Made in Gazipur</span>
         </figure>
         <div className="st-copy">
