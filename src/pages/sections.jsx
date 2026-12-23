@@ -122,9 +122,7 @@ export function Products() {
 
   const pick = (id) => {
     setSp({ p: id }, { replace: true });
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      requestAnimationFrame(() => detail.current && detail.current.scrollIntoView({ block: 'start' }));
-    }
+    requestAnimationFrame(() => requestAnimationFrame(() => detail.current && detail.current.scrollIntoView({ block: 'start' })));
   };
   const steps = s.bulk
     ? ['Take one level serving, about 12 to 20 g.', `Add hot water to a cup and mix in the serving.`, 'Stir well and enjoy.']
