@@ -1718,3 +1718,19 @@ button.pg-tr:hover,button.pg-tr.on{background:#FDF3EE}
   .mvp-vals{grid-template-columns:repeat(4,1fr)}
   .mvp-cta{flex-direction:row;align-items:center;justify-content:space-between}
 }
+
+/* All packs table: compact on mobile */
+@media(max-width:720px){
+  .pg-all h2{font-size:22px;margin-bottom:12px}
+  .pg-table{border-radius:18px}
+  .pg-tr.pg-th{display:none}
+  .pg-tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px}
+  .pg-tr .pg-td-name{flex:1 0 100%;gap:10px}
+  .pg-td-name img{width:22px;height:30px}
+  .pg-td-name b{font-size:14px}
+  .pg-tr span[data-h]{flex-direction:row;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#FBF1E4;font:600 13px var(--head);color:#2E1B1F}
+  .pg-tr span[data-h]::before{font:500 11px var(--head);color:#7a5a5f}
+  .pg-tr .na{display:none}
+  .pg-note{font-size:12px;margin-top:10px}
+}
+@media(max-width:720px){.pg-tr span[data-h].na{display:none}}
