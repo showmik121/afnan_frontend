@@ -1493,5 +1493,5 @@ button.qp-c{cursor:pointer}
 #about .st-copy .st-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:860px){#about .st{grid-template-columns:minmax(0,1fr)}#about .st-copy .st-stats{grid-template-columns:repeat(4,minmax(0,1fr))}#about .st-copy .more{margin-top:20px}}
 @media(max-width:480px){#about .st-copy .st-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.page>#products:first-child{padding-top:clamp(110px,12vw,150px)}
-@media(max-width:560px){.page>#products:first-child{padding-top:96px}}
+.ph-long h1{font-size:clamp(30px,4.6vw,58px);line-height:1.05;max-width:20ch;margin-left:auto;margin-right:auto}
+.ph-long p{max-width:46ch;margin-left:auto;margin-right:auto}

@@ -5,16 +5,17 @@ import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Label, Mail, Phone, Pin, 
 import { ABOUT, COMPANY, FOUNDER, JOURNEY, PRODUCTS, imgFor, sizeLabel, tk } from '../data/products.js';
 
 /* ---------------- Section frame ---------------- */
-export function Sec({ id, no, label, title, sub, tone = 'paper', children, center, h1 }) {
-  const H = h1 ? 'h1' : 'h2';
+export function Sec({ id, no, label, title, sub, tone = 'paper', children, center, hideHead }) {
   return (
     <section className={`sx sx-${tone}`} id={id}>
       <div className="wrap">
-        <header className={`sx-head reveal${center ? ' center' : ''}`}>
-          <span className="sx-no"><span className="n">{no} <i /></span>{label}</span>
-          <H>{title}</H>
-          {sub && <p>{sub}</p>}
-        </header>
+        {!hideHead && (
+          <header className={`sx-head reveal${center ? ' center' : ''}`}>
+            <span className="sx-no"><span className="n">{no} <i /></span>{label}</span>
+            <h2>{title}</h2>
+            {sub && <p>{sub}</p>}
+          </header>
+        )}
         {children}
       </div>
     </section>
@@ -103,7 +104,7 @@ export function About() {
 }
 
 /* ---------------- Products (detail showcase) ---------------- */
-export function Products({ h1 }) {
+export function Products({ hideHead }) {
   const [sp, setSp] = useSearchParams();
   const want = sp.get('p');
   const pid = PRODUCTS.some((x) => x.id === want) ? want : PRODUCTS[0].id;
@@ -114,7 +115,7 @@ export function Products({ h1 }) {
   useEffect(() => { setSi(0); }, [pid]);
 
   return (
-    <Sec id="products" h1={h1} no="02" label="Our products" tone="white" title="Five premixes. Every detail on the label."
+    <Sec id="products" hideHead={hideHead} no="02" label="Our products" tone="white" title="Five premixes. Every detail on the label."
       sub="Choose a product to see what is inside, how to make it and the pack sizes.">
       <div className="pr">
         <div className="pr-tabs" role="tablist" aria-label="Products">
