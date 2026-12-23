@@ -4,7 +4,7 @@ import { PRODUCTS, imgFor } from '../data/products.js';
 
 export const NAV = [
   { id: 'home', label: 'Home' },
-  { id: 'story', label: 'Our story' },
+  { id: 'about', label: 'About' },
   { id: 'products', label: 'Products' },
   { id: 'mission', label: 'Mission & vision' },
   { id: 'wholesale', label: 'Wholesale' },

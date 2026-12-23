@@ -14,6 +14,25 @@ export const COMPANY = {
   merchantNumber: '[01XXXXXXXXX]',
 };
 
+/* Demo About-us details. Replace with the client's real information. */
+export const ABOUT = {
+  facts: [
+    ['Established', '2018'],
+    ['Location', 'Tengra, Sreepur, Gazipur'],
+    ['Business', 'Manufacturer & marketer'],
+    ['Products', 'Tea, coffee & fruit-drink premix'],
+    ['Licence', 'BSTI approved (demo)'],
+    ['Team', '40+ people'],
+  ],
+};
+export const FOUNDER = {
+  name: 'Md. Affan Rahman',
+  role: 'Founder & Managing Director',
+  initials: 'AR',
+  photo: '',
+  quote: 'We started with one idea: a good cup of tea should not need a kettle, a strainer or half an hour. Every sachet we pack is a promise that the taste will be the same on the first cup and the thousandth.',
+};
+
 export const DELIVERY = {
   in: { label: 'Inside Dhaka', fee: 60, eta: '1–2 days' },
   out: { label: 'Outside Dhaka', fee: 120, eta: '2–4 days' },

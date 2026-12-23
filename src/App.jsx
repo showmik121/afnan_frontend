@@ -7,7 +7,7 @@ import NotFound from './pages/NotFound.jsx';
 
 // Old multi-page URLs now point at the matching section of the one-page site.
 const MOVED = {
-  '/about': '/#story', '/shop': '/#products', '/brands': '/#products', '/wholesale': '/#wholesale',
+  '/about': '/#about', '/shop': '/#products', '/brands': '/#products', '/wholesale': '/#wholesale',
   '/contact': '/#contact', '/faq': '/#faq', '/cart': '/', '/checkout': '/',
 };
 
@@ -31,7 +31,7 @@ export default function App() {
           <Route path="/shop/*" element={<Navigate to="/#products" replace />} />
           <Route path="/product/*" element={<Navigate to="/#products" replace />} />
           <Route path="/order/*" element={<Navigate to="/" replace />} />
-          <Route path="/about/*" element={<Navigate to="/#story" replace />} />
+          <Route path="/about/*" element={<Navigate to="/#about" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

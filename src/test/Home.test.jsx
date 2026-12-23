@@ -9,7 +9,7 @@ describe('Home page', () => {
   it('renders the hero headline and main sections', () => {
     mount();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/fresh tea/i);
-    for (const id of ['story', 'products', 'mission', 'how', 'wholesale', 'contact']) {
+    for (const id of ['about', 'products', 'mission', 'how', 'wholesale', 'contact']) {
       expect(document.getElementById(id), `#${id}`).toBeTruthy();
     }
   });

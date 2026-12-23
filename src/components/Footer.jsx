@@ -29,7 +29,7 @@ export default function Footer() {
         </div>
         <nav aria-label="Company">
           <h4>Company</h4>
-          <a href="/#story">Our story</a>
+          <a href="/#about">About us</a>
           <a href="/#mission">Mission &amp; vision</a>
           <a href="/#wholesale">Wholesale &amp; dealers</a>
           <a href="/#faq">FAQ</a>

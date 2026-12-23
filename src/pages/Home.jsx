@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck } from '../components/Icons.jsx';
-import { COMPANY, PRODUCTS, imgFor, sizeLabel, tk } from '../data/products.js';
+import { ABOUT, COMPANY, FOUNDER, PRODUCTS, imgFor, sizeLabel, tk } from '../data/products.js';
 import useReveal from '../hooks/useReveal.js';
 
 /* ---------------- Hero ---------------- */
@@ -58,7 +58,7 @@ const STATS = [
 ];
 function Story() {
   return (
-    <Sec id="story" no="01" label="Our story" title="A good cup should be easy. We make it easy.">
+    <Sec id="about" no="01" label="About us" title="A good cup should be easy. We make it easy.">
       <div className="st">
         <figure className="st-visual">
           <img className="st-img" src="/img/story-tea.webp" alt="A cup of creamy milk tea with tea leaves, cardamom, coffee beans and orange" loading="lazy" />
@@ -73,6 +73,21 @@ function Story() {
             {STATS.map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}
           </div>
         </div>
+      </div>
+      <div className="ab">
+        <div className="ab-co">
+          <h3>Company details</h3>
+          <dl>
+            {ABOUT.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        </div>
+        <figure className="ab-fd">
+          {FOUNDER.photo
+            ? <img src={FOUNDER.photo} alt={FOUNDER.name} width="96" height="96" loading="lazy" />
+            : <span className="ab-av" aria-hidden="true">{FOUNDER.initials}</span>}
+          <blockquote>{FOUNDER.quote}</blockquote>
+          <figcaption><b>{FOUNDER.name}</b><span>{FOUNDER.role}</span></figcaption>
+        </figure>
       </div>
     </Sec>
   );
