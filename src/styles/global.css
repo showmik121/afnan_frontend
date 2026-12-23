@@ -1618,3 +1618,33 @@ button.pg-tr:hover,button.pg-tr.on{background:#FDF3EE}
 .pb-photo{justify-self:center;width:min(100%,clamp(230px,26vw,320px));aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.15);box-shadow:0 22px 40px -22px rgba(0,0,0,.55)}
 .pb-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 @media(max-width:860px){.pb-b.flip .pb-photo{order:0}.pb-photo{width:min(100%,300px)}}
+
+/* ===== Mobile polish: certificates + wholesale ===== */
+.qp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.qp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .qp-head{margin-bottom:26px}
+  .qp-head h1{font-size:clamp(30px,9vw,40px)}
+  .qp-grp{margin-bottom:28px}
+  .qp-grp h2{gap:10px;font-size:12px;letter-spacing:.14em}
+  .qp-dot{width:28px;height:28px;border-radius:10px}.qp-dot::after{inset:9px}
+  .qp-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .qp-c{display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"ic t st" "ic i st";column-gap:14px;row-gap:2px;align-items:center;padding:14px 14px 14px 14px;border-radius:18px}
+  .qp-c .qp-ic{grid-area:ic;margin:0;width:56px;height:56px}
+  .qp-ic img{width:38px;height:38px}
+  .qp-c h3{grid-area:t;font-size:16px;align-self:end;margin:0}
+  .qp-c .qp-iss{grid-area:i;font-size:12.5px;margin:0;align-self:start}
+  .qp-c .qp-st{grid-area:st;margin:0;align-self:center;font-size:10.5px;padding:4px 9px}
+}
+/* wholesale benefit cards and steps */
+.ws-ben>div{align-items:flex-start;padding:16px 18px}
+.ws-ben>div span{margin-top:2px}
+@media(max-width:900px){
+  .ws-left{display:flex;flex-direction:column}
+  .ws-ben{margin-top:16px;gap:12px}
+  .ds{background:#fff;border-radius:24px;padding:18px;gap:18px;margin-bottom:20px;box-shadow:0 14px 30px -26px rgba(46,27,31,.45)}
+  .ds li{align-items:flex-start}
+  .ds li:not(:last-child){padding-bottom:18px;border-bottom:1px dashed rgba(46,27,31,.14)}
+  .ds h4{font-size:16px}.ds p{font-size:14px;line-height:1.55}
+}
+@media(max-width:480px){.ws-ben>div{padding:14px 16px}.ws-ben h4{font-size:15px}.ws-ben p{font-size:13.5px}}
