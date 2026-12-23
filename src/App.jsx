@@ -3,12 +3,17 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
+import About from './pages/About.jsx';
+import ProductsPage from './pages/ProductsPage.jsx';
+import MissionPage from './pages/MissionPage.jsx';
+import WholesalePage from './pages/WholesalePage.jsx';
+import ContactPage from './pages/ContactPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
-// Old multi-page URLs now point at the matching section of the one-page site.
+// Old URLs now point at the matching page.
 const MOVED = {
-  '/about': '/#about', '/shop': '/#products', '/brands': '/#products', '/wholesale': '/#wholesale',
-  '/contact': '/#contact', '/faq': '/#faq', '/cart': '/', '/checkout': '/',
+  '/shop': '/products', '/brands': '/products', '/faq': '/contact#faq',
+  '/cart': '/', '/checkout': '/',
 };
 
 export default function App() {
@@ -27,11 +32,15 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/mission" element={<MissionPage />} />
+          <Route path="/wholesale" element={<WholesalePage />} />
+          <Route path="/contact" element={<ContactPage />} />
           {Object.entries(MOVED).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
-          <Route path="/shop/*" element={<Navigate to="/#products" replace />} />
-          <Route path="/product/*" element={<Navigate to="/#products" replace />} />
+          <Route path="/shop/*" element={<Navigate to="/products" replace />} />
+          <Route path="/product/*" element={<Navigate to="/products" replace />} />
           <Route path="/order/*" element={<Navigate to="/" replace />} />
-          <Route path="/about/*" element={<Navigate to="/#about" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

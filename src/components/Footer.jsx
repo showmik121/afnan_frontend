@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Chat, Clock, Facebook, Mail, Phone, Pin, Youtube } from './Icons.jsx';
 import { COMPANY, PRODUCTS } from '../data/products.js';
 
@@ -12,14 +13,14 @@ export default function Footer() {
             <h3>Tear a sachet, stir, enjoy.</h3>
           </div>
           <div className="f-cta-btns">
-            <a className="f-btn lime" href="/#products">Our products</a>
-            <a className="f-btn ghost" href="/#wholesale">Become a dealer</a>
+            <Link className="f-btn lime" to="/products">Our products</Link>
+            <Link className="f-btn ghost" to="/wholesale">Become a dealer</Link>
           </div>
         </div>
       </div>
       <div className="wrap footer-top">
         <div>
-          <a href="/#home" aria-label="Affan Food & Beverage, home"><img className="flogo" src="/brand/logo-horizontal-light.webp" alt="Affan Food & Beverage" /></a>
+          <Link to="/" aria-label="Affan Food & Beverage, home"><img className="flogo" src="/brand/logo-horizontal-light.webp" alt="Affan Food & Beverage" /></Link>
           <p>Makers of Tension Kulfi Tea, Kara Milk Tea, Fu Coffee 3 in 1 and C drink premixes. Fresh &amp; delicious, made in Gazipur.</p>
           <div className="social">
             <a href="#" aria-label="Facebook"><Facebook /></a>
@@ -29,15 +30,15 @@ export default function Footer() {
         </div>
         <nav aria-label="Company">
           <h4>Company</h4>
-          <a href="/#about">About us</a>
-          <a href="/#mission">Mission &amp; vision</a>
-          <a href="/#wholesale">Wholesale &amp; dealers</a>
-          <a href="/#faq">FAQ</a>
-          <a href="/#contact">Contact us</a>
+          <Link to="/about">About us</Link>
+          <Link to="/mission">Mission &amp; vision</Link>
+          <Link to="/wholesale">Wholesale &amp; dealers</Link>
+          <Link to="/contact#faq">FAQ</Link>
+          <Link to="/contact">Contact us</Link>
         </nav>
         <nav aria-label="Brands">
           <h4>Our brands</h4>
-          {PRODUCTS.map((p) => <a key={p.id} href="/#products">{p.name}</a>)}
+          {PRODUCTS.map((p) => <Link key={p.id} to={`/products?p=${p.id}`}>{p.name}</Link>)}
         </nav>
         <div>
           <h4>Get in touch</h4>
