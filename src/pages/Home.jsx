@@ -43,7 +43,6 @@ function AboutTeaser() {
       <div className="st">
         <figure className="st-visual">
           <img className="st-img" src="/img/couple.webp" alt="A couple relaxing at home on the sofa with cups of tea and coffee made from Affan premix sachets" width="1344" height="756" loading="lazy" />
-          <span className="st-badge">Made in Gazipur</span>
         </figure>
         <div className="st-copy">
           <p className="lead">{COMPANY.name} manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur.</p>
