@@ -42,7 +42,7 @@ export function About() {
     <section className="sx sx-paper abp" id="about">
       <div className="wrap abp-w">
         <Block title={`${COMPANY.name} (AFBL)`}>
-          <img className="abp-img" src="/img/story-tea.webp" alt="A cup of creamy milk tea with tea leaves, cardamom, coffee beans and orange" width="1200" height="800" loading="lazy" />
+          <img className="abp-img" src="/img/factory.webp" alt="Aerial view of the Affan Food & Beverage factory beside the road and river in Tengra, Sreepur" width="1344" height="756" loading="lazy" />
           <p>{COMPANY.name} is thriving to bring a rich, consistent cup of tea, coffee and fruit drink to every home since its commencement in 2018. The entire production setup of the company is stationed at Tengra, Sreepur, Gazipur, close to the main roads for easy transportation and smooth distribution.</p>
           <p>Along with its business perspective, the company has the responsibility to provide people with quality, affordable and convenient drinks. Kara Milk Tea, Tension Kulfi Tea, Fu Coffee 3 in 1, C Orange and C Mango are available in 12 g, 14 g and 20 g sachets, and Kara and Fu also come in 1 kg packs for shops and offices.</p>
           <p>Every sachet blends milk, tea, coffee and flavour, so anyone can make a creamy cup with just water, at home, in the office or at the tong stall by the road. Considering the ever-increasing demand, the factory is improving its capacity towards optimal excellence.</p>

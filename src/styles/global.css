@@ -1291,7 +1291,7 @@ form.enq,.enq,.ws-right form{border-radius:28px}
 .abp-h{display:flex;flex-wrap:wrap;align-items:stretch;border-bottom:3px solid #C33F4B;margin-bottom:clamp(20px,3vw,32px);background:linear-gradient(#fff,#FBEDE6)}
 .abp-h span{background:#8E2A38;color:#fff;font-family:var(--serif);text-transform:uppercase;letter-spacing:.04em;font-size:clamp(16px,2vw,20px);padding:12px 22px;display:flex;align-items:center}
 .abp-h h2{flex:1 1 260px;margin:0;padding:12px 18px;font-family:var(--serif);font-weight:400;font-size:clamp(17px,2.2vw,24px);line-height:1.25;color:#2E1B1F;display:flex;align-items:center}
-.abp-img{display:block;width:100%;height:auto;max-height:460px;object-fit:cover;border-radius:6px;margin-bottom:clamp(20px,3vw,32px)}
+.abp-img{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:clamp(20px,3vw,32px)}
 .abp-b p{text-align:justify;hyphens:manual;line-height:1.85;font-size:clamp(15px,1.5vw,17px);color:#3A2A2D;margin:0 0 18px}
 .abp-facts{background:#FDE6E0;border-radius:20px;padding:clamp(20px,3vw,30px);margin-top:clamp(22px,3vw,32px)}
 .abp-facts h3{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(20px,2.2vw,26px);color:#8E2A38;margin:0 0 10px}
