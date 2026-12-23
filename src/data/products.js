@@ -78,7 +78,7 @@ export const PRODUCTS = [
   {
     id: 'kara', brand: 'KARA', bnBrand: 'কড়া', name: 'Kara Milk Tea', bn: 'কড়া মিল্ক টি প্রিমিক্স',
     cat: 'tea', word: 'KARA', collection: 'Milk tea collection', type: 'Milk tea premix',
-    bg: '#ECEAE4', deep: '#2B2F33', accent: '#6B6F73', img: 'kara', decor: 'milk',
+    bg: '#ECEAE4', deep: '#2B2F33', accent: '#6B6F73', img: 'kara', decor: 'milk', scene: '/img/scene-kara.webp', scenePacks: true, sceneRatio: '864/1152',
     desc: 'Strong, milky, tong-stall style tea. The cup that starts every Bangladeshi morning.',
     about: 'Kara is everyday milk tea, made strong and creamy the way it is served at the tong stall. It comes in single-cup sachets for home and office, and in a 1 kg pack for shops and tea stalls.',
     chips: ['Skimmed milk', 'Instant tea', 'Creamy'],

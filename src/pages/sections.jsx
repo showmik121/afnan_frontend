@@ -158,7 +158,7 @@ export function Products() {
         </ul>
 
         <article className="pg-detail" ref={detail} key={p.id} aria-live="polite" style={{ '--bg': p.bg, '--deep': p.deep, '--accent': p.accent }}>
-          <div className={`pr-stage${p.scene ? ' scene' : ''}${p.scenePacks ? ' scene-packs' : ''}`} style={{ '--bg': p.bg, '--accent': p.accent, '--deep': p.deep, ...(p.scene ? { '--scene': `url(${p.scene})` } : {}) }}>
+          <div className={`pr-stage${p.scene ? ' scene' : ''}${p.scenePacks ? ' scene-packs' : ''}${p.sceneRatio ? ' scene-tall' : ''}`} style={{ ...(p.sceneRatio ? { aspectRatio: p.sceneRatio } : {}), '--bg': p.bg, '--accent': p.accent, '--deep': p.deep, ...(p.scene ? { '--scene': `url(${p.scene})` } : {}) }}>
             <div className="pr-disc" aria-hidden="true" />
             {(() => {
               const small = p.sizes.filter((z) => !z.bulk);
