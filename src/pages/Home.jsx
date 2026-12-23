@@ -78,9 +78,13 @@ function ProductsTeaser() {
           const packs = packsOf(p);
           return (
             <article key={p.id} className={`pb-b${i % 2 ? ' flip' : ''}`} style={{ '--bg': bg, '--ink': ink, '--btn': btn }}>
-              <div className={`pb-packs n${packs.length}`}>
-                {packs.map((src, k) => <img key={src} src={src} alt={k ? '' : `${p.name} sachets`} loading="lazy" />)}
-              </div>
+              {p.scene ? (
+                <div className="pb-photo"><img src={p.scene} alt={`${p.name} packs`} loading="lazy" /></div>
+              ) : (
+                <div className={`pb-packs n${packs.length}`}>
+                  {packs.map((src, k) => <img key={src} src={src} alt={k ? '' : `${p.name} sachets`} loading="lazy" />)}
+                </div>
+              )}
               <div className="pb-copy">
                 <span>{p.type}</span>
                 <h3>{p.name}</h3>
