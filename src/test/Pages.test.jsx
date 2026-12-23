@@ -17,7 +17,7 @@ describe('Inner pages', () => {
   it('about page shows company details and the founder', () => {
     at('/about');
     expect(screen.getByText(/company details/i)).toBeInTheDocument();
-    expect(screen.getByText(/founder/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/founder/i).length).toBeGreaterThan(0);
   });
 
   it('products page opens the product named in the link', () => {

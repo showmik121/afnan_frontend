@@ -20,47 +20,51 @@ export function Sec({ id, no, label, title, sub, tone = 'paper', children, cente
   );
 }
 
-/* ---------------- Story ---------------- */
-const STATS = [
+/* ---------------- About page: one block per subject, in the style of a company profile ---------------- */
+export const STATS = [
   { n: String(PRODUCTS.length), l: 'Premix products' },
   { n: '3', l: 'Sachet sizes' },
   { n: '1 kg', l: 'Packs for shops' },
   { n: '1', l: 'Sachet, one cup' },
 ];
+
+function Block({ title, children }) {
+  return (
+    <article className="abp-b reveal">
+      <header className="abp-h"><span>About</span><h2>{title}</h2></header>
+      {children}
+    </article>
+  );
+}
+
 export function About() {
   return (
-    <Sec id="about" no="01" label="About us" title="A good cup should be easy. We make it easy.">
-      <div className="st">
-        <figure className="st-visual">
-          <img className="st-img" src="/img/story-tea.webp" alt="A cup of creamy milk tea with tea leaves, cardamom, coffee beans and orange" loading="lazy" />
-          <span className="st-badge"><Pin size={16} /> Made in Gazipur</span>
-          <figcaption>Tea · coffee · fruit — blended into one sachet</figcaption>
-        </figure>
-        <div className="st-copy">
-          <p className="lead">{COMPANY.name} manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur.</p>
-          <p>We blend milk, tea, coffee and flavour into a single sachet, so anyone can make a creamy, consistent cup with just water — at home, in the office or at the tong stall by the road.</p>
-          <p>From home-style <b>Kara</b> milk tea to <b>Tension</b> kulfi tea, <b>Fu</b> 3-in-1 coffee and <b>C</b> fruit drinks, every product is made for real life: the morning rush, the office break and the long evening conversation.</p>
-          <div className="st-stats">
-            {STATS.map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}
+    <section className="sx sx-paper abp" id="about">
+      <div className="wrap abp-w">
+        <Block title={`${COMPANY.name} (AFBL)`}>
+          <img className="abp-img" src="/img/story-tea.webp" alt="A cup of creamy milk tea with tea leaves, cardamom, coffee beans and orange" width="1200" height="800" loading="lazy" />
+          <p>{COMPANY.name} is thriving to bring a rich, consistent cup of tea, coffee and fruit drink to every home since its commencement in 2018. The entire production setup of the company is stationed at Tengra, Sreepur, Gazipur, close to the main roads for easy transportation and smooth distribution.</p>
+          <p>Along with its business perspective, the company has the responsibility to provide people with quality, affordable and convenient drinks. Kara Milk Tea, Tension Kulfi Tea, Fu Coffee 3 in 1, C Orange and C Mango are available in 12 g, 14 g and 20 g sachets, and Kara and Fu also come in 1 kg packs for shops and offices.</p>
+          <p>Every sachet blends milk, tea, coffee and flavour, so anyone can make a creamy cup with just water, at home, in the office or at the tong stall by the road. Considering the ever-increasing demand, the factory is improving its capacity towards optimal excellence.</p>
+          <div className="abp-facts">
+            <h3>Company details</h3>
+            <dl>{ABOUT.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </div>
-        </div>
+        </Block>
+        <Block title={`${FOUNDER.name}, ${FOUNDER.role}`}>
+          <div className="abp-fd">
+            {FOUNDER.photo
+              ? <img src={FOUNDER.photo} alt={FOUNDER.name} width="220" height="260" loading="lazy" />
+              : <span className="abp-av" aria-hidden="true">{FOUNDER.initials}</span>}
+            <div>
+              <h3>Founder</h3>
+              <p>{FOUNDER.quote}</p>
+              <p>{FOUNDER.name} started {COMPANY.name} with a small team and a simple promise: honest ingredients, a fair price and the same taste in every sachet. Today the company serves homes, offices and tong stalls across Bangladesh.</p>
+            </div>
+          </div>
+        </Block>
       </div>
-      <div className="ab">
-        <div className="ab-co">
-          <h3>Company details</h3>
-          <dl>
-            {ABOUT.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-          </dl>
-        </div>
-        <figure className="ab-fd">
-          {FOUNDER.photo
-            ? <img src={FOUNDER.photo} alt={FOUNDER.name} width="96" height="96" loading="lazy" />
-            : <span className="ab-av" aria-hidden="true">{FOUNDER.initials}</span>}
-          <blockquote>{FOUNDER.quote}</blockquote>
-          <figcaption><b>{FOUNDER.name}</b><span>{FOUNDER.role}</span></figcaption>
-        </figure>
-      </div>
-    </Sec>
+    </section>
   );
 }
 
@@ -326,4 +330,4 @@ export function Contact() {
   );
 }
 
-export { STATS, BENEFITS, DSTEPS, CARDS };
+export { BENEFITS, DSTEPS, CARDS };
