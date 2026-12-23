@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import EnquiryForm from '../components/EnquiryForm.jsx';
-import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck } from '../components/Icons.jsx';
+import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Facebook, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck, Youtube } from '../components/Icons.jsx';
 import { ABOUT, COMPANY, FOUNDER, JOURNEY, PRODUCTS, imgFor, sizeLabel, tk } from '../data/products.js';
 
 /* ---------------- Section frame ---------------- */
@@ -411,14 +411,29 @@ const CARDS = [
 export function Contact({ hideHead }) {
   return (
     <Sec id="contact" hideHead={hideHead} no="07" label="Contact" tone="sage" title="Let's talk" sub="Questions about our products, a dealership or an order? We're happy to help.">
-      <div className="ct">
-        <div className="ct-cards">
-          {CARDS.map(({ Icon, t, lines }) => (
-            <div key={t}><span><Icon size={22} /></span><div><h4>{t}</h4>{lines.map((l) => <p key={l}>{l}</p>)}</div></div>
-          ))}
-          <div><span><Clock size={22} /></span><div><h4>Office hours</h4><p>{COMPANY.hours}</p></div></div>
-        </div>
+      <div className="ct ct-v2">
         <div><EnquiryForm /></div>
+        <aside className="ct-info">
+          <div className="ct-block">
+            <h3>Head office &amp; factory</h3>
+            <p className="ct-name">{COMPANY.name}</p>
+            <p>{COMPANY.address}</p>
+            <ul>
+              <li><Phone size={18} /><span><b>Phone</b>{COMPANY.phone}</span></li>
+              <li><Chat size={18} /><span><b>WhatsApp</b>{COMPANY.whatsapp}</span></li>
+              <li><Mail size={18} /><span><b>Email</b>{COMPANY.email}</span></li>
+              <li><Clock size={18} /><span><b>Office hours</b>{COMPANY.hours}</span></li>
+            </ul>
+          </div>
+          <div className="ct-block">
+            <h3>Follow us</h3>
+            <div className="ct-social">
+              <a href="#" aria-label="Facebook"><Facebook size={20} /></a>
+              <a href="#" aria-label="WhatsApp"><Chat size={20} /></a>
+              <a href="#" aria-label="YouTube"><Youtube size={20} /></a>
+            </div>
+          </div>
+        </aside>
       </div>
     </Sec>
   );

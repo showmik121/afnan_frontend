@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { PRODUCTS } from '../data/products.js';
 
 const PHONE_RE = /^01[3-9]\d{8}$/;
 
 // Shared enquiry form: dealer = wholesale fields, otherwise a general message form.
 export default function EnquiryForm({ dealer = false }) {
-  const [f, setF] = useState({ name: '', phone: '', shop: '', area: '', biz: 'Tea stall', qty: 'Under 10 kg', msg: '' });
+  const [f, setF] = useState({ name: '', email: '', phone: '', topic: 'Others', subject: '', shop: '', area: '', biz: 'Tea stall', qty: 'Under 10 kg', msg: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
   const formName = dealer ? 'dealer' : 'contact';
@@ -16,6 +17,7 @@ export default function EnquiryForm({ dealer = false }) {
     const er = {};
     if (!f.name.trim()) er.name = 'Please enter your name';
     if (!PHONE_RE.test(f.phone.replace(/\D/g, ''))) er.phone = 'Enter a valid 11-digit mobile number';
+    if (!dealer && f.email.trim() && !/^\S+@\S+\.\S+$/.test(f.email.trim())) er.email = 'Enter a valid email address';
     if (dealer && !f.area.trim()) er.area = 'Please enter your district and area';
     setErrors(er);
     if (Object.keys(er).length) {
@@ -23,7 +25,7 @@ export default function EnquiryForm({ dealer = false }) {
       return;
     }
     // Netlify Forms: the matching hidden form lives in index.html.
-    const keys = dealer ? ['name', 'phone', 'shop', 'area', 'biz', 'qty', 'msg'] : ['name', 'phone', 'msg'];
+    const keys = dealer ? ['name', 'phone', 'shop', 'area', 'biz', 'qty', 'msg'] : ['name', 'email', 'phone', 'topic', 'subject', 'msg'];
     const body = new URLSearchParams({ 'form-name': formName, 'bot-field': '' });
     keys.forEach((k) => body.append(k, f[k]));
     setStatus('sending');
@@ -31,7 +33,7 @@ export default function EnquiryForm({ dealer = false }) {
       const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
       if (!res.ok) throw new Error(res.status);
       setStatus('sent');
-      setF({ ...f, name: '', phone: '', shop: '', area: '', msg: '' });
+      setF({ ...f, name: '', email: '', phone: '', subject: '', shop: '', area: '', msg: '' });
     } catch {
       setStatus('failed');
     }
@@ -49,6 +51,13 @@ export default function EnquiryForm({ dealer = false }) {
       <div className="fgrid">
         {fld('name', 'Your name', <input id={id('name')} name="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id('name')}-err` : undefined} placeholder="Full name" value={f.name} onChange={set('name')} />)}
         {fld('phone', 'Mobile number', <input id={id('phone')} name="phone" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${id('phone')}-err` : undefined} type="tel" inputMode="numeric" placeholder="01XXXXXXXXX" value={f.phone} onChange={set('phone')} />)}
+        {!dealer && (
+          <>
+            {fld('email', 'Email address (optional)', <input id={id('email')} name="email" type="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? `${id('email')}-err` : undefined} placeholder="you@example.com" value={f.email} onChange={set('email')} />)}
+            {fld('topic', 'Your query is for', <select id={id('topic')} name="topic" value={f.topic} onChange={set('topic')}><option>Others</option>{PRODUCTS.map((x) => <option key={x.id}>{x.name}</option>)}<option>Becoming a dealer</option></select>)}
+            {fld('subject', 'Subject', <input id={id('subject')} name="subject" placeholder="What is this about?" value={f.subject} onChange={set('subject')} />)}
+          </>
+        )}
         {dealer && (
           <>
             {fld('shop', 'Shop / business name', <input id={id('shop')} name="shop" aria-invalid={!!errors.shop} aria-describedby={errors.shop ? `${id('shop')}-err` : undefined} placeholder="e.g. Rahim Tea Stall" value={f.shop} onChange={set('shop')} />)}
@@ -57,7 +66,7 @@ export default function EnquiryForm({ dealer = false }) {
             {fld('qty', 'Monthly quantity', <select id={id('qty')} name="qty" aria-invalid={!!errors.qty} aria-describedby={errors.qty ? `${id('qty')}-err` : undefined} value={f.qty} onChange={set('qty')}><option>Under 10 kg</option><option>10–50 kg</option><option>50 kg or more</option></select>)}
           </>
         )}
-        <div className="fld full"><label htmlFor={id('msg')}>Message</label><textarea id={id('msg')} name="msg" rows={4} placeholder={dealer ? 'Which products and sizes do you need?' : 'How can we help?'} value={f.msg} onChange={set('msg')} /></div>
+        <div className="fld full"><label htmlFor={id('msg')}>{dealer ? 'Message' : 'Your query'}</label><textarea id={id('msg')} name="msg" rows={4} placeholder={dealer ? 'Which products and sizes do you need?' : 'How can we help?'} value={f.msg} onChange={set('msg')} /></div>
       </div>
       <button className="btn btn-primary" type="submit" disabled={status === 'sending'} style={{ marginTop: 20, minHeight: 52 }}>
         {status === 'sending' ? 'Sending…' : dealer ? 'Request dealer price' : 'Send message'}
