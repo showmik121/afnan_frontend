@@ -148,7 +148,7 @@ export function Products() {
           {shown.map((x) => (
             <li key={x.id}>
               <button role="tab" aria-selected={x.id === pid} className={`pg-card${x.id === pid ? ' on' : ''}`} onClick={() => pick(x.id)} style={{ '--bg': x.bg, '--deep': x.deep, '--accent': x.accent }}>
-                <span className="pg-card-img"><img src={imgFor(x)} alt="" loading="lazy" /></span>
+                <span className="pg-card-img"><img src={x.scene || imgFor(x)} alt="" loading="lazy" /><em className="pg-card-cat">{x.cat === 'drink' ? 'Drink' : x.cat === 'coffee' ? 'Coffee' : 'Tea'}</em></span>
                 <span className="pg-card-name">{x.name}</span>
                 <span className="pg-card-type">{x.type}</span>
                 <span className="pg-card-foot"><b>From {tk(fromPrice(x))}</b><em>{x.sizes.length} {x.sizes.length === 1 ? 'pack' : 'packs'}</em></span>

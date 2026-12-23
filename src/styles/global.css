@@ -1602,3 +1602,14 @@ button.pg-tr:hover,button.pg-tr.on{background:#FDF3EE}
 #about .st-copy .st-stats b{font-size:clamp(28px,2.8vw,38px)!important;line-height:1}
 #about .st-copy .st-stats span{font:600 13px/1.35 var(--head);color:#4A3A3D;margin-top:8px}
 @media(max-width:860px){#about .st-copy{text-align:left}}
+/* product cards with photo */
+.pg-cards{gap:16px}
+.pg-card{padding:10px 10px 16px;border-radius:26px;gap:5px}
+.pg-card-img{position:relative;display:block;height:auto;aspect-ratio:4/5;border-radius:18px;margin-bottom:10px}
+.pg-card-img img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 55%;filter:none;transition:none}
+.pg-card-cat{position:absolute;left:10px;top:10px;font:700 11px var(--head);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--deep);background:rgba(255,255,255,.92);padding:5px 10px;border-radius:999px}
+.pg-card-name,.pg-card-type,.pg-card-foot{padding:0 6px}
+.pg-card-name{font-size:16px}
+.pg-card.on{border-color:var(--deep);box-shadow:0 0 0 3px color-mix(in srgb,var(--deep) 18%,transparent),0 18px 34px -22px color-mix(in srgb,var(--deep) 70%,transparent)}
+@media(max-width:560px){.pg-card-img{height:auto}.pg-card-img img{height:100%}.pg-cards{gap:10px}.pg-card-cat{font-size:10px;left:8px;top:8px}}
+@media(max-width:560px){.pg-cards li:last-child:nth-child(odd){grid-column:auto}}
