@@ -254,30 +254,51 @@ const VALUES = [
   { Icon: Coin, t: 'Affordable', d: 'Small sachets for everyone, 1 kg packs for shops that serve hundreds.' },
   { Icon: Label, t: 'Trust', d: 'Clear labels with ingredients, batch number and dates on every pack.' },
 ];
-export function Mission({ hideHead }) {
+export function Mission() {
   return (
-    <Sec id="mission" hideHead={hideHead} no="03" label="Mission & vision" tone="forest" title="What drives us"
-      sub="Where we are going, and the promises we keep on the way.">
-      <div className="mv">
-        <article className="mv-c reveal">
-          <span className="mv-ico"><Target size={22} /></span>
-          <h3>Our mission</h3>
-          <p>To bring a rich, consistent and affordable cup of tea and coffee to every home, office and tong stall in Bangladesh.</p>
-          <img className="mv-photo mv-mug" src="/img/mission-mug.webp" alt="Two hands wrapped around a warm mug" loading="lazy" />
+    <section className="sx sx-paper mvp" id="mission">
+      <div className="wrap">
+        <article className="mvp-row reveal">
+          <img className="mvp-photo" src="/img/mission-mug.webp" alt="Two hands wrapped around a warm mug" loading="lazy" />
+          <div className="mvp-copy">
+            <span className="mvp-eyebrow"><Target size={16} /> Our mission</span>
+            <p className="mvp-lead">To bring a rich, consistent and affordable cup of tea and coffee to every home, office and tong stall in Bangladesh.</p>
+            <ul className="mvp-pts">
+              <li>Same taste in every sachet</li>
+              <li>Prices a tong stall can afford</li>
+              <li>Made in Gazipur</li>
+            </ul>
+          </div>
         </article>
-        <article className="mv-c alt reveal">
-          <span className="mv-ico"><Eye size={22} /></span>
-          <h3>Our vision</h3>
-          <p>To become Bangladesh's most loved premix brand, trusted for quality and taste in every sachet.</p>
-          <img className="mv-photo" src="/img/story-tea.webp" alt="" loading="lazy" />
+        <article className="mvp-row flip reveal">
+          <img className="mvp-photo" src="/img/story-tea.webp" alt="" loading="lazy" />
+          <div className="mvp-copy">
+            <span className="mvp-eyebrow"><Eye size={16} /> Our vision</span>
+            <p className="mvp-lead">To become Bangladesh's most loved premix brand, trusted for quality and taste in every sachet.</p>
+            <ul className="mvp-pts">
+              <li>Quality people can taste</li>
+              <li>Labels people can trust</li>
+              <li>A pack for every kind of shop</li>
+            </ul>
+          </div>
         </article>
+        <div className="mvp-vhead reveal"><span className="mvp-eyebrow">What we stand for</span><h2>Four promises on every pack</h2></div>
+        <div className="mvp-vals">
+          {VALUES.map(({ Icon, t, d }, i) => (
+            <div className="mvp-val reveal" key={t}>
+              <span className="mvp-no">0{i + 1}</span>
+              <span className="mvp-ico"><Icon size={22} /></span>
+              <h4>{t}</h4>
+              <p>{d}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mvp-cta reveal">
+          <div><h3>Taste the promise</h3><p>Five premixes, ready in 30 seconds.</p></div>
+          <Link className="btn btn-primary" to="/products">See our products <ArrowRight size={16} /></Link>
+        </div>
       </div>
-      <div className="vl">
-        {VALUES.map(({ Icon, t, d }) => (
-          <div className="vl-c reveal" key={t}><Icon size={22} /><h4>{t}</h4><p>{d}</p></div>
-        ))}
-      </div>
-    </Sec>
+    </section>
   );
 }
 

@@ -7,7 +7,7 @@ export default function MissionPage() {
   return (
     <div className="page">
       <PageHead title="What drives us" sub="Where we are going, and the promises we keep on the way." crumb={false} long />
-      <Mission hideHead />
+      <Mission />
     </div>
   );
 }
