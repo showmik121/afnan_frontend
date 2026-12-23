@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Eye, Target } from '../components/Icons.jsx';
 import { COMPANY, PRODUCTS, imgFor, isMulti } from '../data/products.js';
 import useReveal from '../hooks/useReveal.js';
-import { Sec, HowTo, DSTEPS, CARDS } from './sections.jsx';
+import { Sec, HowTo, STATS, BENEFITS, DSTEPS, CARDS } from './sections.jsx';
 
 /* ---------------- Hero ---------------- */
 // Big-headline hero: packs overlap the headline, garnish scattered around them.
@@ -39,15 +39,22 @@ const More = ({ to, children }) => <Link to={to} className="more">{children} <Ar
 /* ---------------- Overview teasers: full details live on their own pages ---------------- */
 function AboutTeaser() {
   return (
-    <section className="ab-band" id="about">
-      <div className="wrap">
-        <img className="ab-lineup" src="/img/hero-packs.webp" alt="Affan tea, coffee and fruit-drink sachets" width="755" height="769" loading="lazy" />
-        <h2><span>Affan</span> Food &amp; Beverage</h2>
-        <p className="ab-sub">Tea, coffee and fruit drinks</p>
-        <p className="ab-text">{COMPANY.name} manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur, so that every home, office and tong stall can enjoy a creamy, consistent cup with just water.</p>
-        <Link to="/about" className="ab-more">More Details <ArrowRight size={16} /></Link>
+    <Sec id="about" no="01" label="About us" title="A good cup should be easy. We make it easy.">
+      <div className="st">
+        <figure className="st-visual">
+          <img className="st-img" src="/img/story-tea.webp" alt="A cup of creamy milk tea with tea leaves, cardamom, coffee beans and orange" loading="lazy" />
+          <span className="st-badge">Made in Gazipur</span>
+        </figure>
+        <div className="st-copy">
+          <p className="lead">{COMPANY.name} manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur.</p>
+          <p>One sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water.</p>
+          <div className="st-stats">
+            {STATS.map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}
+          </div>
+          <More to="/about">More about us</More>
+        </div>
       </div>
-    </section>
+    </Sec>
   );
 }
 
