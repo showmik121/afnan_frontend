@@ -1734,3 +1734,34 @@ button.pg-tr:hover,button.pg-tr.on{background:#FDF3EE}
   .pg-note{font-size:12px;margin-top:10px}
 }
 @media(max-width:720px){.pg-tr span[data-h].na{display:none}}
+
+/* ---------- Home on mobile: shorter, so Products is reached sooner ---------- */
+@media(max-width:720px){
+  #about.sx,#products.sx{padding:36px 0}
+  #about .sx-head,#products .sx-head{margin-bottom:20px}
+  #about .sx-head h2{font-size:clamp(24px,7vw,30px)!important}
+  #products .sx-head h2{font-size:clamp(26px,7.5vw,32px)!important}
+  #products .sx-head p{font-size:14px;margin-top:8px}
+  #about .st{gap:16px}
+  #about .st-visual{aspect-ratio:16/9}
+  #about .st-copy .lead{font-size:17px;margin-bottom:12px;padding-left:12px}
+  #about .st-copy .st-body{display:none}
+  #about .st-copy .st-eyebrow{display:none}
+  #about .st-copy .st-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;margin-top:12px}
+  #about .st-stats>div{padding:10px 6px!important;border-radius:14px!important;text-align:center}
+  #about .st-stats b{font-size:20px!important}
+  #about .st-stats span{font-size:10.5px;margin-top:3px}
+  #about .st-copy .more{margin-top:14px!important}
+
+  .pb{gap:10px}
+  .pb-b,.pb-b.flip{grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px;border-radius:20px;align-items:center}
+  .pb-photo{width:92px;aspect-ratio:4/5;border-radius:14px;overflow:hidden}
+  .pb-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .pb-packs{height:110px}
+  .pb-copy{gap:4px}
+  .pb-copy span{font-size:10.5px}
+  .pb-copy h3{font-size:22px}
+  .pb-copy p{display:none}
+  .pb-more{min-height:34px;padding:0 14px;font-size:13px;margin-top:6px}
+  #products .more-row{margin-top:18px}
+}
