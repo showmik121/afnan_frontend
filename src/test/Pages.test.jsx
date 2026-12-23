@@ -7,7 +7,7 @@ const at = (path) => render(<MemoryRouter initialEntries={[path]}><App /></Memor
 
 describe('Inner pages', () => {
   it.each([
-    ['/about', /made in gazipur/i], ['/products', /our products/i], ['/mission', /mission & vision/i],
+    ['/about', /made in gazipur/i], ['/products', /five premixes/i], ['/mission', /mission & vision/i],
     ['/wholesale', /wholesale & dealers/i], ['/quality', /licensed\. certified/i], ['/contact', /contact us/i],
   ])('%s has its own h1', (path, name) => {
     at(path);
@@ -39,6 +39,6 @@ describe('Inner pages', () => {
 
   it('old URLs redirect', () => {
     at('/shop');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/our products/i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/five premixes/i);
   });
 });
