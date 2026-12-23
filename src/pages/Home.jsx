@@ -45,8 +45,9 @@ function AboutTeaser() {
           <img className="st-img" src="/img/couple.webp" alt="A couple relaxing at home on the sofa with cups of tea and coffee made from Affan premix sachets" width="1344" height="756" loading="lazy" />
         </figure>
         <div className="st-copy">
-          <p className="lead">{COMPANY.name} manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur.</p>
-          <p>One sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water.</p>
+          <span className="st-eyebrow">Who we are</span>
+          <p className="lead"><strong>{COMPANY.name}</strong> manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur.</p>
+          <p className="st-body">One sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water.</p>
           <div className="st-stats">
             {STATS.map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}
           </div>

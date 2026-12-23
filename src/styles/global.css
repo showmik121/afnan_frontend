@@ -1591,3 +1591,14 @@ button.pg-tr:hover,button.pg-tr.on{background:#FDF3EE}
 }
 .pr-stage.scene-tall{max-height:none;width:100%;max-width:540px;margin-left:auto;margin-right:auto;position:relative;top:0}
 @media(max-width:900px){.pr-stage.scene-tall{max-height:none;aspect-ratio:864/1152}}
+
+/* Home About teaser: readable, professional text */
+.st-eyebrow{display:inline-block;font:700 12px var(--head);letter-spacing:.14em;text-transform:uppercase;color:#8E2A38;background:#FDE6E0;padding:7px 14px;border-radius:999px;margin-bottom:16px}
+#about .st-copy .lead{font-family:var(--head)!important;font-weight:600;font-size:clamp(18px,1.7vw,22px)!important;line-height:1.5;color:#2E1B1F;letter-spacing:-.005em;margin-bottom:14px;padding-left:16px;border-left:4px solid #C33F4B}
+#about .st-copy .lead strong{font-weight:700;color:#8E2A38}
+#about .st-copy .st-body{font-family:'Inter','Hind Siliguri',system-ui,sans-serif;font-size:clamp(15px,1.3vw,17px);line-height:1.75;color:#4A3A3D;margin-bottom:6px;max-width:56ch}
+#about .st-copy .st-stats{margin-top:22px;gap:12px}
+#about .st-copy .st-stats>div{padding:16px 16px 14px}
+#about .st-copy .st-stats b{font-size:clamp(28px,2.8vw,38px)!important;line-height:1}
+#about .st-copy .st-stats span{font:600 13px/1.35 var(--head);color:#4A3A3D;margin-top:8px}
+@media(max-width:860px){#about .st-copy{text-align:left}}
