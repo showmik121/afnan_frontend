@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck } from '../components/Icons.jsx';
-import { ABOUT, COMPANY, FOUNDER, PRODUCTS, imgFor, sizeLabel, tk } from '../data/products.js';
+import { ABOUT, COMPANY, FOUNDER, JOURNEY, PRODUCTS, imgFor, sizeLabel, tk } from '../data/products.js';
 
 /* ---------------- Section frame ---------------- */
 export function Sec({ id, no, label, title, sub, tone = 'paper', children, center }) {
@@ -20,7 +20,6 @@ export function Sec({ id, no, label, title, sub, tone = 'paper', children, cente
   );
 }
 
-/* ---------------- About page: one block per subject, in the style of a company profile ---------------- */
 export const STATS = [
   { n: String(PRODUCTS.length), l: 'Premix products' },
   { n: '3', l: 'Sachet sizes' },
@@ -28,43 +27,77 @@ export const STATS = [
   { n: '1', l: 'Sachet, one cup' },
 ];
 
-function Block({ title, children }) {
-  return (
-    <article className="abp-b reveal">
-      <header className="abp-h"><span>About</span><h2>{title}</h2></header>
-      {children}
-    </article>
-  );
+function FounderPhoto() {
+  const [bad, setBad] = useState(false);
+  if (!FOUNDER.photo || bad) return <span className="ap-av" role="img" aria-label={FOUNDER.name}>{FOUNDER.initials}</span>;
+  return <img src={FOUNDER.photo} alt={`${FOUNDER.name}, ${FOUNDER.role}`} width="800" height="969" loading="lazy" onError={() => setBad(true)} />;
 }
 
 export function About() {
   return (
-    <section className="sx sx-paper abp" id="about">
-      <div className="wrap abp-w">
-        <Block title={`${COMPANY.name} (AFBL)`}>
-          <img className="abp-img" src="/img/factory.webp" alt="Aerial view of the Affan Food & Beverage factory beside the road and river in Tengra, Sreepur" width="1344" height="756" loading="lazy" />
-          <p>{COMPANY.name} is thriving to bring a rich, consistent cup of tea, coffee and fruit drink to every home since its commencement in 2018. The entire production setup of the company is stationed at Tengra, Sreepur, Gazipur, close to the main roads for easy transportation and smooth distribution.</p>
-          <p>Along with its business perspective, the company has the responsibility to provide people with quality, affordable and convenient drinks. Kara Milk Tea, Tension Kulfi Tea, Fu Coffee 3 in 1, C Orange and C Mango are available in 12 g, 14 g and 20 g sachets, and Kara and Fu also come in 1 kg packs for shops and offices.</p>
-          <p>Every sachet blends milk, tea, coffee and flavour, so anyone can make a creamy cup with just water, at home, in the office or at the tong stall by the road. Considering the ever-increasing demand, the factory is improving its capacity towards optimal excellence.</p>
-          <div className="abp-facts">
+    <>
+      <section className="sx sx-paper ap-co" id="about">
+        <div className="wrap">
+          <div className="ap-split">
+            <div className="ap-copy reveal">
+              <span className="ap-kicker">Our company</span>
+              <h2>Made in Gazipur, made for every cup.</h2>
+              <p className="ap-lead">{COMPANY.name} manufactures, packs and markets tea, coffee and fruit-drink premixes from Tengra, Sreepur, Gazipur.</p>
+              <p>Since 2018 our whole production line has stood in Tengra, close to the main road for easy transport and smooth distribution. Every sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water, at home, in the office or at the tong stall.</p>
+              <p>Kara Milk Tea, Tension Kulfi Tea, Fu Coffee 3 in 1, C Orange and C Mango come in 12 g, 14 g and 20 g sachets, and Kara and Fu also in 1 kg packs for shops. As demand grows, the factory keeps improving its capacity.</p>
+              <div className="ap-links">
+                <Link to="/products" className="more">Our products <ArrowRight size={16} /></Link>
+                <Link to="/mission" className="ap-ghost">Mission &amp; vision</Link>
+              </div>
+            </div>
+            <figure className="ap-photo reveal">
+              <img src="/img/factory.webp" alt="Aerial view of the Affan Food & Beverage factory beside the road and river in Tengra, Sreepur" width="1344" height="756" loading="lazy" />
+              <figcaption><Pin size={16} /> Our factory, Tengra, Sreepur</figcaption>
+            </figure>
+          </div>
+
+          <div className="ap-stats reveal">
+            {STATS.map((x) => <div key={x.l}><b>{x.n}</b><span>{x.l}</span></div>)}
+          </div>
+
+          <div className="ap-facts reveal">
             <h3>Company details</h3>
             <dl>{ABOUT.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </div>
-        </Block>
-        <Block title={`${FOUNDER.name}, ${FOUNDER.role}`}>
-          <div className="abp-fd">
-            {FOUNDER.photo
-              ? <img src={FOUNDER.photo} alt={FOUNDER.name} width="220" height="260" loading="lazy" />
-              : <span className="abp-av" aria-hidden="true">{FOUNDER.initials}</span>}
-            <div>
-              <h3>Founder</h3>
-              <p>{FOUNDER.quote}</p>
-              <p>{FOUNDER.name} started {COMPANY.name} with a small team and a simple promise: honest ingredients, a fair price and the same taste in every sachet. Today the company serves homes, offices and tong stalls across Bangladesh.</p>
-            </div>
+        </div>
+      </section>
+
+      <section className="sx sx-white ap-jr" id="journey">
+        <div className="wrap">
+          <header className="sx-head center reveal"><span className="sx-no"><span className="n">03 <i /></span>Our journey</span><h2>How we got here</h2></header>
+          <ol className="ap-tl">
+            {JOURNEY.map(([y, t, d]) => <li key={y} className="reveal"><b>{y}</b><h3>{t}</h3><p>{d}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section className="ap-fd" id="founder">
+        <div className="wrap">
+          <figure className="ap-fd-photo reveal"><FounderPhoto /></figure>
+          <div className="ap-fd-copy reveal">
+            <span className="ap-kicker">Founder</span>
+            <blockquote>{FOUNDER.quote}</blockquote>
+            <p className="ap-fd-name"><b>{FOUNDER.name}</b><span>{FOUNDER.role}</span></p>
           </div>
-        </Block>
-      </div>
-    </section>
+        </div>
+      </section>
+
+      <section className="sx sx-paper ap-cta" id="join">
+        <div className="wrap">
+          <h2>Want Affan in your shop?</h2>
+          <p>Dealer prices on sachets and 1 kg packs, delivered to you.</p>
+          <div className="ap-links">
+            <Link to="/wholesale" className="more">Become a dealer <ArrowRight size={16} /></Link>
+            <Link to="/contact" className="ap-ghost">Talk to us</Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
 

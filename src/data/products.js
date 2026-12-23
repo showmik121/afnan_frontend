@@ -25,11 +25,17 @@ export const ABOUT = {
     ['Team', '40+ people'],
   ],
 };
+export const JOURNEY = [
+  ['2018', 'Founded', 'Affan Food & Beverage starts packing milk tea in Tengra, Sreepur.'],
+  ['2020', 'Kara & Tension', 'Kara Milk Tea and Tension Kulfi Tea reach local shops and tong stalls.'],
+  ['2022', 'Coffee & fruit drinks', 'Fu Coffee 3 in 1, C Orange and C Mango join the range.'],
+  ['2024', '1 kg packs', 'Kara and Fu in 1 kg packs for shops, offices and dealers.'],
+];
 export const FOUNDER = {
   name: 'Md. Affan Rahman',
   role: 'Founder & Managing Director',
   initials: 'AR',
-  photo: '',
+  photo: 'https://images.unsplash.com/photo-1723990720514-65968a7d517b?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=800',
   quote: 'We started with one idea: a good cup of tea should not need a kettle, a strainer or half an hour. Every sachet we pack is a promise that the taste will be the same on the first cup and the thousandth.',
 };
 
