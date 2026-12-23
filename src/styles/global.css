@@ -1366,3 +1366,19 @@ form.enq,.enq,.ws-right form{border-radius:28px}
 }
 .ap-tl li{background:#fff;border:1px solid rgba(46,27,31,.08);box-shadow:0 10px 24px -18px rgba(46,27,31,.35)}
 .ap-jr{background:#FDF1E4}
+
+/* ---- About: full-bleed factory cover on phone/tablet, compact founder portrait ---- */
+@media (max-width:900px){
+  .ap-co{padding-top:0}
+  .ap-photo{margin:0 calc(-1 * clamp(16px,4vw,32px))}
+  .ap-photo img{aspect-ratio:4/3.3;border-radius:0 0 28px 28px;box-shadow:none}
+  .ap-photo figcaption{left:clamp(16px,4vw,32px);bottom:16px}
+  .ap-split{gap:22px}
+  .ap-fd .wrap{text-align:center;gap:22px}
+  .ap-fd-photo{width:150px}
+  .ap-fd-photo img,.ap-fd-photo .ap-av{aspect-ratio:1;border-radius:50%;border:4px solid #FFE3D8;object-position:50% 25%}
+  .ap-fd-name{align-items:center}
+}
+@media (min-width:901px){
+  .ap-fd-photo{width:min(300px,100%)}
+}
