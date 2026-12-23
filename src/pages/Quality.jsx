@@ -24,7 +24,7 @@ function Viewer({ cert, onClose }) {
 function Card({ c }) {
   return (
     <>
-      <span className="qp-ic"><img src="/img/bd-govt.png" alt="Government of Bangladesh emblem" width="40" height="40" loading="lazy" /></span>
+      <span className="qp-ic"><img src={c.logo} alt={`${c.title} logo`} width="40" height="40" loading="lazy" /></span>
       <h3>{c.title}</h3>
       <p className="qp-iss">{c.issuer}</p>
       <span className="qp-st"><i /> Active</span>

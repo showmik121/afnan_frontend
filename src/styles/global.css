@@ -1484,3 +1484,4 @@ button.qp-c{cursor:pointer}
 .qp-ic img{width:40px;height:40px;object-fit:contain;display:block}
 .qp-ic{background:#fff}
 @media (max-width:560px){.qp-ic img{width:32px;height:32px}}
+.qp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}

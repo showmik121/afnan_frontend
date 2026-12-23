@@ -28,10 +28,12 @@ export const ABOUT = {
 /* Demo certificate details. Replace numbers, issuers and add `file` (image of the certificate) with the real documents. */
 export const CERTS = [
   { group: 'Government licences', items: [
-    { id: 'trade', title: 'Trade Licence', issuer: 'Sreepur Upazila / Union Parishad', kind: 'store', file: '' },
-    { id: 'tin', title: 'Company TIN', issuer: 'NBR Bangladesh', kind: 'label', file: '' },
-    { id: 'bin', title: 'VAT (BIN)', issuer: 'NBR Bangladesh', kind: 'coin', file: '' },
-    { id: 'bsti', title: 'BSTI Certification', issuer: 'Ministry of Industries, BD', kind: 'shield', file: '' },
+    { id: 'trade', title: 'Trade Licence', issuer: 'Sreepur Upazila / Union Parishad', logo: '/img/bd-govt.png', file: '' },
+    { id: 'tin', title: 'Company TIN', issuer: 'NBR Bangladesh', logo: '/img/bd-govt.png', file: '' },
+    { id: 'bin', title: 'VAT (BIN)', issuer: 'NBR Bangladesh', logo: '/img/bd-govt.png', file: '' },
+  ] },
+  { group: 'Quality certifications', items: [
+    { id: 'bsti', title: 'BSTI Certification', issuer: 'Ministry of Industries, BD', logo: '/img/bsti.png', file: '' },
   ] },
 ];
 export const JOURNEY = [
