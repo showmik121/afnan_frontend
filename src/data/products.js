@@ -114,7 +114,7 @@ export const PRODUCTS = [
   {
     id: 'c-mango', brand: 'C', bnBrand: 'সি', name: 'C Mango Drink', bn: 'সি প্রিমিক্স পাউডার · ম্যাঙ্গো',
     cat: 'drink', word: 'MANGO', collection: 'Flavoured drinks', type: 'Mango-flavoured drink powder',
-    bg: '#FFEDB0', deep: '#7A5000', accent: '#F2B705', img: 'c-mango', decor: 'mango',
+    bg: '#FFEDB0', deep: '#7A5000', accent: '#F2B705', img: 'c-mango', scene: '/img/scene-c-mango.webp', scenePacks: true, sceneRatio: '864/1152', decor: 'mango',
     desc: 'Sweet mango flavour with chia seeds and isabgol, ready in one stir.',
     about: 'C Mango is a sweet mango drink powder with chia seeds and isabgol (psyllium husk), plus ascorbic acid (vitamin C). One 10 g sachet makes a 200 ml cup with hot water.',
     chips: ['Chia seeds', 'Isabgol', 'Vitamin C'],
