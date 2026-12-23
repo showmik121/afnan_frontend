@@ -1382,3 +1382,4 @@ form.enq,.enq,.ws-right form{border-radius:28px}
 @media (min-width:901px){
   .ap-fd-photo{width:min(300px,100%)}
 }
+.ap-fd-photo img{height:auto}
