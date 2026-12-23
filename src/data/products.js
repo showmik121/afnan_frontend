@@ -102,7 +102,7 @@ export const PRODUCTS = [
   {
     id: 'c-orange', brand: 'C', bnBrand: 'সি', name: 'C Orange Drink', bn: 'সি প্রিমিক্স পাউডার · অরেঞ্জ',
     cat: 'drink', word: 'ORANGE', collection: 'Flavoured drinks', type: 'Orange-flavoured drink powder',
-    bg: '#FFE2BF', deep: '#A44A00', accent: '#F28C1C', img: 'c-orange', decor: 'orange',
+    bg: '#FFE2BF', deep: '#A44A00', accent: '#F28C1C', img: 'c-orange', scene: '/img/scene-c-orange.webp', scenePacks: true, sceneRatio: '864/1152', decor: 'orange',
     desc: 'A bright orange drink with chia seeds and isabgol. Stir into warm water and refresh.',
     about: 'C Orange is a fruit drink powder with chia seeds and isabgol (psyllium husk), plus ascorbic acid (vitamin C). One 10 g sachet makes a 200 ml cup with hot water.',
     chips: ['Chia seeds', 'Isabgol', 'Vitamin C'],
