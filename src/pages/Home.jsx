@@ -1,135 +1,140 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons.jsx';
-import { COMPANY, PRODUCTS, imgFor, isMulti } from '../data/products.js';
+import ProductCard from '../components/ProductCard.jsx';
+import { COMPANY, PRODUCTS, CATEGORY_LABEL } from '../data/products.js';
 import useReveal from '../hooks/useReveal.js';
-import { Sec, HowTo, STATS, BENEFITS, DSTEPS, CARDS } from './sections.jsx';
+import { HowTo, STATS, CARDS } from './sections.jsx';
 
-/* ---------------- Hero ---------------- */
-// Big-headline hero: packs overlap the headline, garnish scattered around them.
-// [image, x %, y %, width cqw, rotation]
-const GARNISH = [
-  ['leaf-a', 8, 30, 9, -25], ['leaf-b', 22, 6, 11, 15], ['leaf-c', 14, 80, 12, 170],
-  ['mint', 28, 90, 13, -12], ['leaf-d', 70, 92, 10, 35],
-  ['bean-3a', 60, 6, 7, 10], ['bean-2', 80, 34, 6, -40], ['bean-1', 54, 70, 4, 20], ['bean-3b', 76, 86, 6, 160],
-  ['orange-a', 90, 46, 18, 0], ['orange-b', 86, 90, 13, 0], ['leaf-e', 95, 78, 10, 200],
+const LINES = [
+  ['tea', 'Milk tea and kulfi tea'],
+  ['coffee', '3 in 1 coffee'],
+  ['drink', 'Orange and mango drinks'],
 ];
+const lineImg = (c) => (PRODUCTS.find((p) => p.cat === c) || PRODUCTS[0]).scene;
+
 function Hero() {
   return (
-    <section className="zs" id="home">
-      <div className="zs-in">
-        <h1 className="zs-h1">Fresh Tea</h1>
-        <p className="zs-sub">Tea, coffee and fruit drinks in a sachet. Tear, pour, stir — a better cup every day.</p>
-        <Link to="/products" className="zs-shop">Shop now</Link>
-        <div className="zs-stage">
-          {GARNISH.map(([f, x, y, w, r], i) => (
-            <img key={i} className="zs-g" src={`/img/g-${f}.webp`} alt="" aria-hidden="true"
-              style={{ left: `${x}%`, top: `${y}%`, width: `${w}cqw`, rotate: `${r}deg` }} />
-          ))}
-          <img className="zs-group" src="/img/hero-packs.webp" alt="Kara milk tea, Tension kulfi tea, Fu coffee 3 in 1 and C orange drink sachets" width="755" height="769" />
+    <section className="cl-hero" id="home">
+      <div className="cl-wrap cl-hero-in">
+        <div className="cl-hero-copy">
+          <span className="cl-kicker">Affan Food &amp; Beverage</span>
+          <h1>Fresh tea, coffee and drinks. One sachet, one cup.</h1>
+          <p>Tear, pour, stir. A creamy, consistent cup in 30 seconds, with just water.</p>
+          <div className="cl-row">
+            <Link to="/products" className="cl-btn">Discover products</Link>
+            <Link to="/wholesale" className="cl-btn ghost">Become a dealer</Link>
+          </div>
+        </div>
+        <div className="cl-hero-art">
+          <img src="/img/hero-packs.webp" alt="Kara milk tea, Tension kulfi tea, Fu coffee 3 in 1 and C orange drink sachets" width="755" height="769" />
         </div>
       </div>
-      <div className="zs-scallop" aria-hidden="true" />
     </section>
   );
 }
 
-
-const More = ({ to, children }) => <Link to={to} className="more">{children} <ArrowRight size={16} /></Link>;
-
-/* ---------------- Overview teasers: full details live on their own pages ---------------- */
-function AboutTeaser() {
+function Lines() {
   return (
-    <Sec id="about" no="01" label="About us" title="A good cup should be easy. We make it easy.">
-      <div className="st">
-        <figure className="st-visual">
-          <img className="st-img" src="/img/couple.webp" alt="A couple relaxing at home on the sofa with cups of tea and coffee made from Affan premix sachets" width="1344" height="756" loading="lazy" />
-        </figure>
-        <div className="st-copy">
-          <span className="st-eyebrow">Who we are</span>
-          <p className="lead"><strong>{COMPANY.name}</strong> manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur.</p>
-          <p className="st-body">One sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water.</p>
-          <div className="st-stats">
-            {STATS.map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}
-          </div>
-          <More to="/about">More about us</More>
+    <section className="cl-sec tight" id="lines">
+      <div className="cl-wrap">
+        <div className="cl-lines">
+          {LINES.map(([c, d]) => (
+            <Link key={c} to="/products" className="cl-line-t">
+              <span className="cl-line-img"><img src={lineImg(c)} alt="" loading="lazy" /></span>
+              <span className="cl-line-tx"><b>{CATEGORY_LABEL[c]}</b><small>{d}</small><i>Discover <ArrowRight size={14} /></i></span>
+            </Link>
+          ))}
         </div>
       </div>
-    </Sec>
+    </section>
   );
 }
 
-// Banner colours per product: [background, text, button text].
-const BANNER = {
-  tension: ['#1E5B2A', '#FFFFFF', '#1E5B2A'],
-  kara: ['#2B2F33', '#FFFFFF', '#2B2F33'],
-  fu: ['#8E1520', '#FFFFFF', '#8E1520'],
-  'c-orange': ['#F28C1C', '#2E1B1F', '#F28C1C'],
-  'c-mango': ['#F2B705', '#2E1B1F', '#F2B705'],
-};
-// Up to three pack sizes fanned out; single-pack products show one big pack.
-const packsOf = (p) => (isMulti(p) ? p.sizes.filter((s) => !s.bulk).map((s) => imgFor(p, s)) : [imgFor(p)]);
-
-function ProductsTeaser() {
+function Products() {
   return (
-    <Sec id="products" no="02" label="Our products" tone="white" title="Five premixes, one easy cup." sub="Tea, coffee and fruit drinks in a sachet. Pick one to see what is inside.">
-      <div className="pb">
-        {PRODUCTS.map((p, i) => {
-          const [bg, ink, btn] = BANNER[p.id];
-          const packs = packsOf(p);
-          return (
-            <article key={p.id} className={`pb-b${i % 2 ? ' flip' : ''}`} style={{ '--bg': bg, '--ink': ink, '--btn': btn }}>
-              {p.scene ? (
-                <div className="pb-photo"><img src={p.scene} alt={`${p.name} packs`} loading="lazy" /></div>
-              ) : (
-                <div className={`pb-packs n${packs.length}`}>
-                  {packs.map((src, k) => <img key={src} src={src} alt={k ? '' : `${p.name} sachets`} loading="lazy" />)}
-                </div>
-              )}
-              <div className="pb-copy">
-                <span>{p.type}</span>
-                <h3>{p.name}</h3>
-                <p>{p.desc}</p>
-                <Link to={`/products?p=${p.id}`} className="pb-more">More Details <ArrowRight size={16} /></Link>
-              </div>
-            </article>
-          );
-        })}
+    <section className="cl-sec" id="products">
+      <div className="cl-wrap">
+        <header className="cl-head">
+          <h2 className="cl-h2">Our products</h2>
+          <p>Five premixes. Pick one to see what is inside and how to make it.</p>
+        </header>
+        <div className="cl-grid five">
+          {PRODUCTS.map((p) => <ProductCard key={p.id} p={p} />)}
+        </div>
+        <div className="cl-center"><Link to="/products" className="cl-btn ghost">View all products</Link></div>
       </div>
-      <div className="more-row"><More to="/products">View all products</More></div>
-    </Sec>
+    </section>
   );
 }
 
-function WholesaleTeaser() {
+function About() {
   return (
-    <Sec id="wholesale" no="05" label="Wholesale & dealers" tone="paper" title="Sell Affan in your shop, stall or office" sub="Dealer prices on sachets and on Kara and Fu 1 kg packs.">
-      <div className="ws">
-        <div className="ws-left">
-          <figure className="st-visual ws-visual">
-            <img className="ws-photo" src="/img/wholesale-1kg.webp" alt="Kara Milk Tea and Fu Coffee 1 kg packs" width="804" height="760" loading="lazy" />
-          </figure>
-        </div>
-        <div className="ws-right">
-          <ol className="ds">
-            {DSTEPS.map(([t, d], i) => <li key={t}><span>{i + 1}</span><div><h4>{t}</h4><p>{d}</p></div></li>)}
-          </ol>
-          <More to="/wholesale">Become a dealer</More>
+    <section className="cl-sec" id="about">
+      <div className="cl-wrap cl-split">
+        <img className="cl-photo" src="/img/couple.webp" alt="A couple relaxing at home on the sofa with cups of tea and coffee made from Affan premix sachets" width="1344" height="756" loading="lazy" />
+        <div>
+          <span className="cl-kicker">Who we are</span>
+          <h2 className="cl-h2 left">A good cup should be easy.</h2>
+          <p className="cl-lead"><strong>{COMPANY.name}</strong> manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur. One sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water.</p>
+          <ul className="cl-stats">
+            {STATS.map((s) => <li key={s.l}><b>{s.n}</b><span>{s.l}</span></li>)}
+          </ul>
+          <Link to="/about" className="cl-link">More about us <ArrowRight size={16} /></Link>
         </div>
       </div>
-    </Sec>
+    </section>
   );
 }
 
-function ContactTeaser() {
+function Trust() {
   return (
-    <Sec id="contact" no="06" label="Contact" tone="sage" title="Let's talk" sub="Questions about our products, a dealership or an order? We're happy to help.">
-      <div className="ct-cards ct-row">
-        {CARDS.map(({ Icon, t, lines }) => (
-          <div key={t}><span><Icon size={22} /></span><div><h4>{t}</h4>{lines.map((l) => <p key={l}>{l}</p>)}</div></div>
-        ))}
+    <section className="cl-sec tight" id="trust">
+      <div className="cl-wrap cl-trust">
+        <h2>Licensed. Certified.</h2>
+        <ul>{['Trade Licence', 'Company TIN', 'VAT (BIN)', 'BSTI Certification'].map((t) => <li key={t}>{t}</li>)}</ul>
+        <Link to="/quality" className="cl-link">See certificates <ArrowRight size={16} /></Link>
       </div>
-      <div className="more-row"><More to="/contact">Contact us and FAQ</More></div>
-    </Sec>
+    </section>
+  );
+}
+
+function Wholesale() {
+  return (
+    <section className="cl-sec" id="wholesale">
+      <div className="cl-wrap cl-two">
+        <article className="cl-panel">
+          <span className="cl-kicker">For you</span>
+          <h2>At home or in the office</h2>
+          <p>Single-cup sachets of 10 to 20 g. Tear, pour, stir and your cup is ready.</p>
+          <Link to="/products" className="cl-btn">Discover products</Link>
+        </article>
+        <article className="cl-panel dark">
+          <span className="cl-kicker">For your shop</span>
+          <h2>Sell Affan in your shop or stall</h2>
+          <p>Dealer prices on sachets and on Kara and Fu 1 kg packs.</p>
+          <Link to="/wholesale" className="cl-btn light">Become a dealer</Link>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section className="cl-sec alt" id="contact">
+      <div className="cl-wrap">
+        <header className="cl-head">
+          <h2 className="cl-h2">Let&apos;s talk</h2>
+          <p>Questions about our products, a dealership or an order? We are happy to help.</p>
+        </header>
+        <div className="cl-contact">
+          {CARDS.map(({ Icon, t, lines }) => (
+            <div key={t}><span><Icon size={20} /></span><div><h4>{t}</h4>{lines.map((l) => <p key={l}>{l}</p>)}</div></div>
+          ))}
+        </div>
+        <div className="cl-center"><Link to="/contact" className="cl-btn">Contact us and FAQ</Link></div>
+      </div>
+    </section>
   );
 }
 
@@ -138,11 +143,13 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <AboutTeaser />
-      <ProductsTeaser />
+      <Lines />
+      <Products />
       <HowTo />
-      <WholesaleTeaser />
-      <ContactTeaser />
+      <About />
+      <Trust />
+      <Wholesale />
+      <Contact />
     </>
   );
 }

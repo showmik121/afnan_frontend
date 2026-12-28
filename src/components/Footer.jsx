@@ -4,28 +4,15 @@ import { COMPANY, PRODUCTS } from '../data/products.js';
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="f-band" aria-hidden="true">Fresh tea. <i>Brighter days.</i></div>
-      <div className="wrap">
-        <div className="f-cta">
-          <div>
-            <span className="f-cta-kicker">Affan Food &amp; Beverage</span>
-            <h3>Tear a sachet, stir, enjoy.</h3>
-          </div>
-          <div className="f-cta-btns">
-            <Link className="f-btn lime" to="/products">Our products</Link>
-            <Link className="f-btn ghost" to="/wholesale">Become a dealer</Link>
-          </div>
-        </div>
-      </div>
-      <div className="wrap footer-top">
+    <footer className="cl-foot">
+      <div className="cl-wrap cl-foot-top">
         <div>
-          <Link to="/" aria-label="Affan Food & Beverage, home"><img className="flogo" src="/brand/logo-horizontal-light.webp" alt="Affan Food & Beverage" /></Link>
-          <p>Makers of Tension Kulfi Tea, Kara Milk Tea, Fu Coffee 3 in 1 and C drink premixes. Fresh &amp; delicious, made in Gazipur.</p>
-          <div className="social">
-            <a href="#" aria-label="Facebook"><Facebook /></a>
-            <a href="#" aria-label="WhatsApp"><Chat /></a>
-            <a href="#" aria-label="YouTube"><Youtube /></a>
+          <Link to="/" aria-label="Affan Food & Beverage, home"><img className="cl-foot-logo" src="/brand/logo-horizontal.webp" alt="Affan Food & Beverage" /></Link>
+          <p>Tea, coffee and fruit drink premixes. Fresh and delicious, made in Gazipur.</p>
+          <div className="cl-social">
+            <a href="#" aria-label="Facebook"><Facebook size={18} /></a>
+            <a href="#" aria-label="WhatsApp"><Chat size={18} /></a>
+            <a href="#" aria-label="YouTube"><Youtube size={18} /></a>
           </div>
         </div>
         <nav aria-label="Company">
@@ -37,31 +24,28 @@ export default function Footer() {
           <Link to="/contact#faq">FAQ</Link>
           <Link to="/contact">Contact us</Link>
         </nav>
-        <nav aria-label="Brands">
-          <h4>Our brands</h4>
-          {PRODUCTS.map((p) => <Link key={p.id} to={`/products?p=${p.id}`}>{p.name}</Link>)}
+        <nav aria-label="Products">
+          <h4>Products</h4>
+          {PRODUCTS.map((p) => <Link key={p.id} to={`/products/${p.id}`}>{p.name}</Link>)}
         </nav>
         <div>
           <h4>Get in touch</h4>
-          <div className="f-line"><Pin size={16} /><span>{COMPANY.name}<br />{COMPANY.address}</span></div>
-          <div className="f-line"><Phone size={16} />{COMPANY.phone}</div>
-          <div className="f-line"><Mail size={16} />{COMPANY.email}</div>
-          <div className="f-line"><Clock size={16} />{COMPANY.hours}</div>
+          <div className="cl-line"><Pin size={16} /><span>{COMPANY.name}<br />{COMPANY.address}</span></div>
+          <div className="cl-line"><Phone size={16} />{COMPANY.phone}</div>
+          <div className="cl-line"><Mail size={16} />{COMPANY.email}</div>
+          <div className="cl-line"><Clock size={16} />{COMPANY.hours}</div>
         </div>
       </div>
-      <div className="wrap footer-bot">
+      <div className="cl-wrap cl-foot-bot">
         <span>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</span>
-        <div className="f-dev">
-          <img className="f-dev-mark" src="/img/eloris-mark.webp" alt="" width="22" height="22" loading="lazy" />
-          <p>Developed by <strong>Eloris Labs</strong></p>
-          <div className="f-dev-links">
-            <a href="https://www.facebook.com/share/19p2Yd2HA6/" target="_blank" rel="noopener noreferrer" aria-label="Eloris Labs on Facebook"><Facebook size={16} /></a>
-            <a href="https://wa.me/8801828255113" target="_blank" rel="noopener noreferrer" aria-label="Eloris Labs on WhatsApp"><Chat size={16} /></a>
-            <a href="mailto:elorislabs444@gmail.com" aria-label="Email Eloris Labs"><Mail size={16} /></a>
-          </div>
+        <div className="cl-dev">
+          <img src="/img/eloris-mark.webp" alt="" width="20" height="20" loading="lazy" />
+          <span>Developed by <strong>Eloris Labs</strong></span>
+          <a href="https://www.facebook.com/share/19p2Yd2HA6/" target="_blank" rel="noopener noreferrer" aria-label="Eloris Labs on Facebook"><Facebook size={15} /></a>
+          <a href="https://wa.me/8801828255113" target="_blank" rel="noopener noreferrer" aria-label="Eloris Labs on WhatsApp"><Chat size={15} /></a>
+          <a href="mailto:elorislabs444@gmail.com" aria-label="Email Eloris Labs"><Mail size={15} /></a>
         </div>
       </div>
-      <div className="footer-giant" aria-hidden="true">AFFAN</div>
     </footer>
   );
 }

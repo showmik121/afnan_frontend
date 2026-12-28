@@ -7,7 +7,7 @@ const at = (path) => render(<MemoryRouter initialEntries={[path]}><App /></Memor
 
 describe('Inner pages', () => {
   it.each([
-    ['/about', /made in gazipur/i], ['/products', /five premixes/i], ['/mission', /what drives us/i],
+    ['/about', /made in gazipur/i], ['/products', /our products/i], ['/mission', /what drives us/i],
     ['/wholesale', /sell affan/i], ['/quality', /licensed\. certified/i], ['/contact', /let.s talk/i],
   ])('%s has its own h1', (path, name) => {
     at(path);
@@ -21,7 +21,7 @@ describe('Inner pages', () => {
   });
 
   it('products page opens the product named in the link', () => {
-    at('/products?p=kara');
+    at('/products/kara');
     expect(screen.getAllByText(/kara milk tea/i).length).toBeGreaterThan(0);
   });
 
@@ -39,6 +39,6 @@ describe('Inner pages', () => {
 
   it('old URLs redirect', () => {
     at('/shop');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/five premixes/i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/our products/i);
   });
 });

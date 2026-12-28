@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Bag, Close, Menu, Search } from './Icons.jsx';
-import { PRODUCTS, imgFor } from '../data/products.js';
+import { Close, Menu, Search } from './Icons.jsx';
+import { PRODUCTS, CATEGORY_LABEL, imgFor } from '../data/products.js';
 
 export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
-  { to: '/products', label: 'Products' },
+  { to: '/products', label: 'Products', menu: true },
   { to: '/mission', label: 'Mission & vision' },
   { to: '/quality', label: 'Certificates' },
   { to: '/wholesale', label: 'Wholesale' },
   { to: '/contact', label: 'Contact' },
 ];
+const LINES = ['tea', 'coffee', 'drink'];
 
 function Brand() {
   return (
-    <Link to="/" className="brand" aria-label="Affan Food & Beverage, home">
+    <Link to="/" className="cl-brand" aria-label="Affan Food & Beverage, home">
       <img src="/brand/logo-horizontal.webp" alt="Affan Food & Beverage" />
     </Link>
   );
@@ -23,64 +24,58 @@ function Brand() {
 
 export default function Header() {
   const [menu, setMenu] = useState(false);
-  const { pathname } = useLocation();
-  const bar = useRef(null);
   const [find, setFind] = useState(false);
   const [q, setQ] = useState('');
+  const { pathname } = useLocation();
   const box = useRef(null);
   const hits = PRODUCTS.filter((p) => `${p.name} ${p.brand} ${p.bn}`.toLowerCase().includes(q.trim().toLowerCase()));
 
   useEffect(() => {
     if (!find) return undefined;
     const off = (e) => { if (e.key === 'Escape') setFind(false); };
-    const out = (e) => { if (box.current && !box.current.contains(e.target) && !e.target.closest('.hdr-search')) setFind(false); };
+    const out = (e) => { if (box.current && !box.current.contains(e.target) && !e.target.closest('.cl-search-btn')) setFind(false); };
     document.addEventListener('keydown', off); document.addEventListener('mousedown', out); document.addEventListener('touchstart', out);
     return () => { document.removeEventListener('keydown', off); document.removeEventListener('mousedown', out); document.removeEventListener('touchstart', out); };
   }, [find]);
-
   useEffect(() => { document.body.style.overflow = menu ? 'hidden' : ''; }, [menu]);
-
-  // Close the menu and search whenever the page changes.
   useEffect(() => { setMenu(false); setFind(false); }, [pathname]);
-
-  // Scroll progress bar.
-  useEffect(() => {
-    const onScroll = () => {
-      const h = document.documentElement;
-      const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
-      if (bar.current) bar.current.style.transform = `scaleX(${p})`;
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [pathname]);
 
   return (
     <>
-      <header className="header">
-        <div className="wrap">
+      <header className="cl-hdr">
+        <div className="cl-hdr-in">
           <Brand />
-          <ul className="nav" aria-label="Main">
+          <nav aria-label="Main" className="cl-nav">
             {NAV.map((n) => (
-              <li key={n.to}><NavLink to={n.to} end={n.to === '/'} className={({ isActive }) => `nav-link${isActive ? ' on' : ''}`}>{n.label}</NavLink></li>
+              <div key={n.to} className={`cl-nav-i${n.menu ? ' has-dd' : ''}`}>
+                <NavLink to={n.to} end={n.to === '/'} className={({ isActive }) => `cl-nav-a${isActive ? ' on' : ''}`}>{n.label}</NavLink>
+                {n.menu && (
+                  <div className="cl-dd">
+                    {LINES.map((l) => (
+                      <div key={l}>
+                        <b>{CATEGORY_LABEL[l]}</b>
+                        {PRODUCTS.filter((p) => p.cat === l).map((p) => <Link key={p.id} to={`/products/${p.id}`}>{p.name}</Link>)}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
-          </ul>
-          <div className="hdr-actions">
-            <button className="hdr-ic hdr-search" onClick={() => { setFind((v) => !v); setQ(''); }} aria-label="Search products" aria-expanded={find}><Search size={19} /></button>
-            <Link to="/wholesale" className="hdr-ic hdr-bag" aria-label="Wholesale and dealer orders"><Bag size={19} /></Link>
-            <Link to="/contact" className="btn btn-primary hdr-cta">Order Now</Link>
-            <button className="menu-btn" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={20} /></button>
+          </nav>
+          <div className="cl-hdr-r">
+            <button className="cl-ic cl-search-btn" onClick={() => { setFind((v) => !v); setQ(''); }} aria-label="Search products" aria-expanded={find}><Search size={18} /></button>
+            <Link to="/contact" className="cl-btn cl-hdr-cta">Enquire</Link>
+            <button className="cl-ic cl-menu-btn" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={20} /></button>
           </div>
-          <div className="progress" aria-hidden="true"><i ref={bar} /></div>
         </div>
         {find && (
-          <div className="hdr-pw">
-            <div className="hdr-panel" ref={box} role="dialog" aria-label="Search products">
-              <div className="hdr-sbox"><Search size={18} /><input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products — Tension, Kara, Fu…" aria-label="Search products" /></div>
+          <div className="cl-find">
+            <div className="cl-find-in" ref={box} role="dialog" aria-label="Search products">
+              <div className="cl-find-box"><Search size={18} /><input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products: Tension, Kara, Fu…" aria-label="Search products" /></div>
               <ul>
                 {hits.map((p) => (
                   <li key={p.id}>
-                    <Link to={`/products?p=${p.id}`} onClick={() => setFind(false)}>
+                    <Link to={`/products/${p.id}`} onClick={() => setFind(false)}>
                       <img src={imgFor(p)} alt="" /><span><b>{p.name}</b><small>{p.type}</small></span>
                     </Link>
                   </li>
@@ -92,17 +87,22 @@ export default function Header() {
         )}
       </header>
 
-      <div className={`mnav${menu ? ' open' : ''}`} aria-hidden={!menu}>
-        <div className="mnav-h">
+      <div className={`cl-m${menu ? ' open' : ''}`} aria-hidden={!menu}>
+        <div className="cl-m-h">
           <Brand />
-          <button className="icon-btn" onClick={() => setMenu(false)} aria-label="Close menu"><Close size={20} /></button>
+          <button className="cl-ic" onClick={() => setMenu(false)} aria-label="Close menu"><Close size={20} /></button>
         </div>
-        <nav className="mnav-b" aria-label="Mobile">
-          {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'} onClick={() => setMenu(false)}>{n.label}</NavLink>)}
+        <nav className="cl-m-b" aria-label="Mobile">
+          {NAV.map((n) => (
+            <div key={n.to}>
+              <NavLink to={n.to} end={n.to === '/'} onClick={() => setMenu(false)}>{n.label}</NavLink>
+              {n.menu && PRODUCTS.map((p) => <Link key={p.id} className="sub" to={`/products/${p.id}`} onClick={() => setMenu(false)}>{p.name}</Link>)}
+            </div>
+          ))}
         </nav>
-        <div className="mnav-f">
-          <Link to="/products" onClick={() => setMenu(false)} className="btn btn-primary btn-block">Explore products</Link>
-          <Link to="/wholesale" onClick={() => setMenu(false)} className="btn btn-outline btn-block">Become a dealer</Link>
+        <div className="cl-m-f">
+          <Link to="/contact" onClick={() => setMenu(false)} className="cl-btn">Enquire</Link>
+          <Link to="/wholesale" onClick={() => setMenu(false)} className="cl-btn ghost">Become a dealer</Link>
         </div>
       </div>
     </>

@@ -5,6 +5,7 @@ import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import ProductsPage from './pages/ProductsPage.jsx';
+import ProductDetail from './pages/ProductDetail.jsx';
 import MissionPage from './pages/MissionPage.jsx';
 import WholesalePage from './pages/WholesalePage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/products" element={<ProductsPage />} />
+          <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/mission" element={<MissionPage />} />
           <Route path="/wholesale" element={<WholesalePage />} />
           <Route path="/contact" element={<ContactPage />} />
