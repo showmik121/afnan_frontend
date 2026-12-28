@@ -17,7 +17,7 @@
 .hx-stage{--h:clamp(330px,94vw,440px);position:relative;height:calc(var(--h) + 26px);touch-action:pan-y}
 .hx-pack{position:absolute;left:50%;top:24px;height:var(--h);width:calc(var(--h)*.259);margin-left:calc(var(--h)*-.13);padding:0;border:0;background:none;cursor:pointer;
   transform-origin:50% 108%;transform:translateX(calc(var(--o)*38%)) rotate(calc(var(--o)*14deg)) scale(calc(1.04 - var(--a)*.09));transition:transform .7s cubic-bezier(.25,1.25,.4,1)}
-.hx-pack img{display:block;width:100%;height:100%;filter:drop-shadow(0 14px 14px rgba(30,23,99,.28))}
+.hx-pack img{display:block;width:100%;height:100%;filter:drop-shadow(0 14px 14px rgba(42,36,34,.28))}
 .hx-pack[aria-pressed=false]:hover{transform:translateX(calc(var(--o)*38%)) rotate(calc(var(--o)*14deg)) translateY(-14px) scale(calc(1.04 - var(--a)*.09))}
 .hx-pack:focus-visible{outline:3px solid var(--ht);outline-offset:4px;border-radius:8px}
 .hx-bits img{position:absolute;width:clamp(58px,8vw,118px);height:auto}

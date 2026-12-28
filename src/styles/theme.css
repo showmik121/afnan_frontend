@@ -1,9 +1,9 @@
 /* ===== Theme: bright flat colour + chunky rounded type. Loads after every other sheet. ===== */
 :root{
-  --violet:#574CD5;--violet2:#4338B8;--sky:#82D8E7;--sun:#FFD23F;--pink:#FF9DB8;--mint:#22B28F;--ink:#1E1763;--cream:#FFF8EA;--mq:#FFD23F;
+  --violet:#574CD5;--violet2:#574CD5;--sky:#82D8E7;--sun:#FFD23F;--pink:#FF9DB8;--mint:#22B28F;--ink:#2A2422;--cream:#FFF8EA;--mq:#FFD23F;
   --sky-t:#DDF4F8;--sun-t:#FFF1BF;--pink-t:#FFE1EA;--mint-t:#D5F2E8;
   --disp:'Bagel Fat One','Baloo Da 2',system-ui,sans-serif;--head:'Baloo Da 2',system-ui,sans-serif;--body:'DM Sans','Baloo Da 2',system-ui,sans-serif;--serif:var(--disp);
-  --cl-ink:#1E1763;--cl-mut:#544F7D;--cl-line:#E4DFF5;--cl-alt:#FFF8EA;--cl-red:#574CD5;--cl-red2:#4338B8;--red:#574CD5;--wine:#4338B8
+  --cl-ink:#2A2422;--cl-mut:#5F5753;--cl-line:#E4DFF5;--cl-alt:#FFF8EA;--cl-red:#574CD5;--cl-red2:#574CD5;--red:#574CD5;--wine:#574CD5
 }
 body{font-family:var(--body);color:var(--ink)}
 /* display type */
@@ -47,7 +47,7 @@ body :is(.hw h4,.cl-contact h4){font-size:20px!important}
 .cl-line-tx small{font-size:15.5px;color:var(--ink)!important}
 .cl-line-tx i{font:700 16px var(--head)!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)!important}
 .cl-line-packs{position:absolute;right:26px;top:22px;display:flex;rotate:14deg;transition:translate .35s}
-.cl-line-packs img{width:66px;height:auto;margin-left:-8px;filter:drop-shadow(0 8px 8px rgba(30,23,99,.25))}
+.cl-line-packs img{width:66px;height:auto;margin-left:-8px;filter:drop-shadow(0 8px 8px rgba(42,36,34,.25))}
 .cl-line-t:hover .cl-line-packs{translate:0 -12px}
 
 /* sections */
