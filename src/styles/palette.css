@@ -1,3 +1,50 @@
-/* ===== Palette: green leads, with yellow, pink, sky and cream. Light sky is the only blue. ===== */
-.hx[data-f=kara] .cl-btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
-.hx .cl-btn.sun:hover,.hx[data-f=kara] .cl-btn.sun:hover{background:#fff;border-color:#fff;color:var(--ink)}
+/* ===== Three colours: yellow leads, pink and sky support. White, cream and charcoal text are neutral. ===== */
+/* primary button is yellow; on a yellow surface it turns pink */
+.cl-btn{color:var(--ink)}
+.cl-btn:hover{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.btn-navy,.btn-primary,.zh-btn:not(.ghost),form button[type=submit],.more{color:var(--ink)!important}
+.btn-navy:hover,.btn-primary:hover,.zh-btn:not(.ghost):hover,form button[type=submit]:hover,.more:hover{background:var(--pink)!important;border-color:var(--pink)!important}
+.cl-btn.ghost:hover,.ap-ghost:hover{background:var(--sun)!important;border-color:var(--sun)!important;color:var(--ink)!important}
+.hx .cl-btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.hx[data-f=tension] .cl-btn.sun{background:var(--pink);border-color:var(--pink)}
+.hx .cl-btn.sun:hover,.hx[data-f=tension] .cl-btn.sun:hover{background:#fff;border-color:#fff}
+.hx-name:hover{background:var(--pink)}
+.cl-card .cl-btn{background:#fff;border-color:#fff}
+.cl-card:hover .cl-btn{background:var(--ink);border-color:var(--ink);color:#fff}
+.cl-panel:not(.dark) .cl-btn,.fq-help .more{background:var(--pink)!important;border-color:var(--pink)!important}
+.cl-panel:not(.dark) .cl-btn:hover,.fq-help .more:hover{background:#fff!important;border-color:#fff!important}
+/* active nav item: yellow underline, dark label */
+.cl-nav-a.on{border-color:var(--sun)!important}
+.cl-nav-a.on::after,.cl-nav-a:hover::after{background:var(--sun)!important}
+.cl-link{border-color:var(--sun);border-bottom-width:3px}
+
+/* yellow page headers */
+body .ph h1,body .ph.ph-long h1,body .ph.ph-prod h1,.ph p,.ph-long p,.ph.ph-prod p,.ph .ph-crumb,.ph .ph-crumb a{color:var(--ink)!important}
+
+/* sections */
+body .cl-panel.dark{background:var(--sky)}
+body .cl-panel.dark h2{color:var(--ink)!important}.cl-panel.dark p,.cl-panel.dark .cl-kicker{color:var(--ink)!important}
+.cl-panel.dark .cl-btn:hover{background:#fff;border-color:#fff}
+.ap-fd{background:var(--sky);color:var(--ink)}
+.ap-fd blockquote,.ap-fd-name b,.ap-fd-name span,.ap-fd .ap-kicker{color:var(--ink)!important}
+.mvp-cta{background:var(--pink)!important}
+:is(.cl-stats li,.ap-stats div,.st-stats>div):nth-child(2){background:var(--pink-t)!important}
+:is(.cl-stats li,.ap-stats div,.st-stats>div):nth-child(4){background:var(--sun-t)!important}
+.ws-ben>div:nth-child(2),.mvp-val:nth-child(2){background:var(--pink-t)!important}
+.ws-ben>div:nth-child(4),.mvp-val:nth-child(4){background:var(--sun-t)!important}
+.ap-tl li:nth-child(1){background:var(--sun-t)}.ap-tl li:nth-child(2){background:var(--sky-t)}.ap-tl li:nth-child(4){background:var(--sun-t)}
+.ap-facts{background:var(--cream)}
+.mvp-ico,.ct-social a{background:#fff!important}
+.ct-social a{background:var(--sun)!important}
+
+/* footer: main yellow with a pink scalloped edge */
+.cl-foot,.cl-foot-top p,.cl-foot nav a,.cl-foot-bot,.cl-foot .cl-line,.cl-foot .cl-line svg,.cl-foot-bot a,.cl-foot-bot b{color:var(--ink)}
+.cl-foot h4{color:var(--ink)!important}
+.cl-foot nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.cl-foot::before{background:radial-gradient(circle at 24px -4px,var(--pink) 23px,transparent 24px) repeat-x 50% 0/48px 26px}
+.cl-foot-bot{border-top-color:rgba(42,36,34,.22)}
+.cl-social a{background:#fff!important}
+.cl-social a:hover{background:var(--pink)!important}
+.cl-sizes button.on,.cl-sizes button.on b,.cl-sizes button.on span{color:var(--ink)}
+.fq-help :is(.btn-primary,.btn-navy,.zh-btn,a){background:var(--pink)!important;border-color:var(--pink)!important;color:var(--ink)!important}
+.fq-help :is(.btn-primary,.btn-navy,.zh-btn,a):hover{background:#fff!important;border-color:#fff!important}

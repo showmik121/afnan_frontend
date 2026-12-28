@@ -165,14 +165,14 @@ const STEPS = [
   ['Add water', 'Hot water: 80 ml for 12 g, 90 ml for 14 g, 150 ml for 20 g.'],
   ['Stir & enjoy', 'Stir well and your cup is ready in about 30 seconds.'],
 ];
-const INK = '#0E7A5F';
+const INK = '#2A2422';
 const ART = [
   /* Tear */
   <svg key="a" viewBox="0 0 240 170" role="img" aria-label="A sachet with a tear line near the top">
     <image href="/img/tension-12.webp" x="84" y="12" width="40" height="154" transform="rotate(-12 104 89)" />
     <path d="M70 40 L146 26" stroke={INK} strokeWidth="2.5" strokeDasharray="5 4" strokeLinecap="round" />
-    <rect x="150" y="14" width="74" height="26" rx="13" fill={INK} />
-    <text x="187" y="31.5" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FEF7EC" fontFamily="Poppins, sans-serif">Tear here</text>
+    <rect x="150" y="14" width="74" height="26" rx="13" fill="#FFD23F" />
+    <text x="187" y="31.5" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#2A2422" fontFamily="Baloo Da 2, sans-serif">Tear here</text>
   </svg>,
   /* Pour */
   <svg key="b" viewBox="0 0 240 170" role="img" aria-label="Powder pouring from a sachet into a cup">
@@ -185,8 +185,8 @@ const ART = [
     <ellipse cx="122" cy="70" rx="42" ry="4" fill="#E7CFA8" opacity=".7" />
     <path d="M196 14 Q168 40 130 66" fill="none" stroke="#82D8E7" strokeWidth="6" strokeLinecap="round" />
     {[[126, 64], [138, 68], [116, 69]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="2.4" fill="#82D8E7" />)}
-    <rect x="10" y="136" width="58" height="24" rx="12" fill={INK} />
-    <text x="39" y="152" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FEF7EC" fontFamily="Poppins, sans-serif">80 ml</text>
+    <rect x="10" y="136" width="58" height="24" rx="12" fill="#FFD23F" />
+    <text x="39" y="152" textAnchor="middle" fontSize="12" fontWeight="700" fill="#2A2422" fontFamily="Baloo Da 2, sans-serif">80 ml</text>
   </svg>,
   /* Stir & enjoy */
   <svg key="d" viewBox="0 0 240 170" role="img" aria-label="A steaming cup of tea being stirred">
