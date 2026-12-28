@@ -165,7 +165,7 @@ const STEPS = [
   ['Add water', 'Hot water: 80 ml for 12 g, 90 ml for 14 g, 150 ml for 20 g.'],
   ['Stir & enjoy', 'Stir well and your cup is ready in about 30 seconds.'],
 ];
-const INK = '#574CD5';
+const INK = '#0E7A5F';
 const ART = [
   /* Tear */
   <svg key="a" viewBox="0 0 240 170" role="img" aria-label="A sachet with a tear line near the top">
@@ -183,8 +183,8 @@ const ART = [
     <image href="/img/how-cup.webp" x="0" y="0" width="240" height="170" />
     <ellipse cx="122" cy="71" rx="49" ry="6.4" fill="#D8B88A" />
     <ellipse cx="122" cy="70" rx="42" ry="4" fill="#E7CFA8" opacity=".7" />
-    <path d="M196 14 Q168 40 130 66" fill="none" stroke="#7DC0DA" strokeWidth="6" strokeLinecap="round" />
-    {[[126, 64], [138, 68], [116, 69]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="2.4" fill="#7DC0DA" />)}
+    <path d="M196 14 Q168 40 130 66" fill="none" stroke="#82D8E7" strokeWidth="6" strokeLinecap="round" />
+    {[[126, 64], [138, 68], [116, 69]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="2.4" fill="#82D8E7" />)}
     <rect x="10" y="136" width="58" height="24" rx="12" fill={INK} />
     <text x="39" y="152" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FEF7EC" fontFamily="Poppins, sans-serif">80 ml</text>
   </svg>,

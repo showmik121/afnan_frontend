@@ -9,6 +9,7 @@ import './styles/fonts.css';
 import './styles/theme.css';
 import './styles/hero.css';
 import './styles/nonavy.css';
+import './styles/palette.css';
 import './styles/mobile.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(

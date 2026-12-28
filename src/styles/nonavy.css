@@ -1,32 +1,32 @@
 /* ===== No deep blue. --ink is a warm charcoal for text only; fills come from the palette. ===== */
 /* headings on white or cream carry the purple */
 body :is(#products,#about,#contact) .cl-h2,body :is(.ap-copy h1,.ap-cta h2,.qp-head h1,.cl-pd-info h1,.mvp-vhead h2,.fq-sec h2,.ap-jr .sx-head h2),
-body :is(.sx-white,.sx-paper,.sx-cream) .sx-head h2,.cl-sec:has(.cl-grid.four) .cl-h2{color:var(--violet)!important}
+body :is(.sx-white,.sx-paper,.sx-cream) .sx-head h2,.cl-sec:has(.cl-grid.four) .cl-h2{color:var(--green)!important}
 
 /* buttons: purple, yellow or white; hover is yellow */
 .cl-btn:hover{background:var(--sun);border-color:var(--sun);color:var(--ink)}
 .btn-navy:hover,.btn-primary:hover,.zh-btn:not(.ghost):hover,form button[type=submit]:hover,.more:hover{background:var(--sun)!important;border-color:var(--sun)!important;color:var(--ink)!important}
-.cl-btn.ghost,.ap-ghost{color:var(--violet)!important;border-color:var(--violet)!important}
-.cl-btn.ghost:hover,.ap-ghost:hover{background:var(--violet)!important;color:#fff!important}
-.cl-btn.sun{background:var(--violet);border-color:var(--violet);color:#fff}
+.cl-btn.ghost,.ap-ghost{color:var(--green)!important;border-color:var(--green)!important}
+.cl-btn.ghost:hover,.ap-ghost:hover{background:var(--green)!important;color:#fff!important}
+.hx .cl-btn.sun{background:var(--green);border-color:var(--green);color:#fff}
 .hx[data-f=c-mango] .cl-btn.sun{background:#fff;border-color:#fff;color:var(--ink)}
 .hx[data-f=c-mango] .cl-btn.sun:hover{background:var(--sun);border-color:var(--sun)}
 .hx-name:hover{background:var(--sun);color:var(--ink)}
 .cl-card .cl-btn{background:#fff;border-color:#fff;color:var(--ink)}
-.cl-card:hover .cl-btn{background:var(--violet);border-color:var(--violet);color:#fff}
-.cl-panel:not(.dark) .cl-btn{background:var(--violet);border-color:var(--violet)}
+.cl-card:hover .cl-btn{background:var(--green);border-color:var(--green);color:#fff}
+.cl-panel:not(.dark) .cl-btn{background:var(--green);border-color:var(--green)}
 .cl-panel:not(.dark) .cl-btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
-.cl-filter button.on{background:var(--violet)!important;border-color:var(--violet)!important;color:#fff!important}
-.cl-pd-thumbs button.on{border-color:var(--violet)}
+.cl-filter button.on{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
+.cl-pd-thumbs button.on{border-color:var(--green)}
 
 /* closing call on Mission turns yellow so it does not sit on the purple footer */
 .mvp-cta{background:var(--sun)!important;color:var(--ink)!important}
 body .mvp .mvp-cta :is(h2,h3){color:var(--ink)!important}.mvp-cta p{color:var(--ink)!important}
-.mvp-cta .btn-primary{background:var(--violet)!important;border-color:var(--violet)!important;color:#fff!important}
+.mvp-cta .btn-primary{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
 .mvp-cta .btn-primary:hover{background:#fff!important;border-color:#fff!important;color:var(--ink)!important}
 
 /* footer: purple with a scalloped yellow top, same edge as the hero */
-.cl-foot{background:var(--violet);position:relative;padding-top:20px}
+.cl-foot{background:var(--green);position:relative;padding-top:20px}
 .cl-foot::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:radial-gradient(circle at 24px -4px,var(--sun) 23px,transparent 24px) repeat-x 50% 0/48px 26px}
 .cl-foot-top p,.cl-foot nav a,.cl-foot-bot,.cl-foot .cl-line{color:#fff}
 .cl-foot-bot{border-top-color:rgba(255,255,255,.35)}

@@ -1,0 +1,3 @@
+/* ===== Palette: green leads, with yellow, pink, sky and cream. Light sky is the only blue. ===== */
+.hx[data-f=kara] .cl-btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.hx .cl-btn.sun:hover,.hx[data-f=kara] .cl-btn.sun:hover{background:#fff;border-color:#fff;color:var(--ink)}

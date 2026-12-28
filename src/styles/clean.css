@@ -2,7 +2,7 @@
    Clean layer: simple, white, uppercase headings, product-first.
    Loaded after global.css; it wins on equal specificity.
    ========================================================= */
-:root{--serif:var(--head);--cl-ink:#1A1A1A;--cl-mut:#5F5A57;--cl-line:#E7E3DE;--cl-alt:#F7F5F2;--cl-red:#574CD5;--cl-red2:#574CD5}
+:root{--serif:var(--head);--cl-ink:#1A1A1A;--cl-mut:#5F5A57;--cl-line:#E7E3DE;--cl-alt:#F7F5F2;--cl-red:#0E7A5F;--cl-red2:#0E7A5F}
 body{background:#fff;color:var(--cl-ink)}
 .cl-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 
@@ -183,7 +183,7 @@ body{background:#fff;color:var(--cl-ink)}
 .cl-fact p{margin:0 0 10px;line-height:1.75;color:#3b3735}
 .cl-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .cl-steps li{display:flex;align-items:center;gap:12px}
-.cl-steps span{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--violet);color:#fff;font:600 13px var(--head)}
+.cl-steps span{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font:600 13px var(--head)}
 .cl-table{width:100%;border-collapse:collapse;font-size:14.5px}
 .cl-table th{text-align:left;padding:8px 10px 8px 0;font:600 11.5px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--cl-mut);border-bottom:1px solid var(--cl-line)}
 .cl-table td{padding:10px 10px 10px 0;border-bottom:1px solid var(--cl-line)}
