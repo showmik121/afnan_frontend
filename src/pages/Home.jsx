@@ -36,7 +36,7 @@ function Products() {
           <h2 className="cl-h2">Our products</h2>
           <p>Five premixes. Pick one to see what is inside and how to make it.</p>
         </header>
-        <div className="cl-grid five">
+        <div className="cl-grid five rail">
           {PRODUCTS.map((p) => <ProductCard key={p.id} p={p} />)}
         </div>
         <div className="cl-center"><Link to="/products" className="cl-btn ghost">View all products</Link></div>

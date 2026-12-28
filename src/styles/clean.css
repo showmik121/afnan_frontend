@@ -233,8 +233,8 @@ body .sx-no{font:600 11.5px var(--head);letter-spacing:.14em;text-transform:uppe
 .fq details{border:1px solid var(--cl-line)!important;border-radius:6px!important}
 .fq-help{background:var(--cl-alt)!important;border:1px solid var(--cl-line)!important;border-radius:6px!important}
 .fq-help h3,.fq-help h3{font-family:var(--head)!important;font-weight:600!important;font-size:20px;letter-spacing:.04em}
-form.enq,.enq,.ws-right form,.ct-v2 .enq{border-radius:6px!important}
-.ct-block,.ct-v2 .ct-block{border-radius:6px!important}
+
+
 body h1,body h2,body h3,body h4{color:var(--cl-ink)}
 
 /* About page */
