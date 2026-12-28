@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App.jsx';
 
@@ -8,7 +8,7 @@ const mount = () => render(<MemoryRouter><App /></MemoryRouter>);
 describe('Home page', () => {
   it('renders the hero headline and main sections', () => {
     mount();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/fresh tea/i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/happy cup/i);
     for (const id of ['about', 'products', 'how', 'wholesale', 'contact', 'lines', 'trust']) {
       expect(document.getElementById(id), `#${id}`).toBeTruthy();
     }
@@ -30,5 +30,12 @@ describe('Home page', () => {
     for (const t of ['Tear', 'Pour', 'Add water', 'Stir & enjoy']) {
       expect(screen.getByRole('heading', { name: t })).toBeInTheDocument();
     }
+  });
+
+  it('switches the hero flavour when a pack is picked', () => {
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: 'Show C Mango Drink' }));
+    expect(document.querySelector('.hx').dataset.f).toBe('c-mango');
+    expect(screen.getByRole('button', { name: 'Show C Mango Drink' })).toHaveAttribute('aria-pressed', 'true');
   });
 });

@@ -2,7 +2,7 @@
    Clean layer: simple, white, uppercase headings, product-first.
    Loaded after global.css; it wins on equal specificity.
    ========================================================= */
-:root{--serif:var(--head);--cl-ink:#1A1A1A;--cl-mut:#5F5A57;--cl-line:#E7E3DE;--cl-alt:#F7F5F2;--cl-red:#C33F4B;--cl-red2:#A8303C}
+:root{--serif:var(--head);--cl-ink:#1A1A1A;--cl-mut:#5F5A57;--cl-line:#E7E3DE;--cl-alt:#F7F5F2;--cl-red:#574CD5;--cl-red2:#574CD5}
 body{background:#fff;color:var(--cl-ink)}
 .cl-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 

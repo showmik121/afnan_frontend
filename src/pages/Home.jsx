@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons.jsx';
+import Hero from '../components/Hero.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { COMPANY, PRODUCTS, CATEGORY_LABEL } from '../data/products.js';
 import useReveal from '../hooks/useReveal.js';
@@ -10,41 +11,6 @@ const LINES = [
   ['coffee', '3 in 1 coffee'],
   ['drink', 'Orange and mango drinks'],
 ];
-const lineImg = (c) => (PRODUCTS.find((p) => p.cat === c) || PRODUCTS[0]).scene;
-
-function Hero() {
-  return (
-    <section className="cl-hero" id="home">
-      <div className="cl-wrap cl-hero-in">
-        <div className="cl-hero-copy">
-          <span className="cl-kicker">Affan Food &amp; Beverage</span>
-          <h1>Fresh tea, coffee and drinks. One sachet, one cup.</h1>
-          <p>Tear, pour, stir. A creamy, consistent cup in 30 seconds, with just water.</p>
-          <div className="cl-row">
-            <Link to="/products" className="cl-btn">Discover products</Link>
-            <Link to="/wholesale" className="cl-btn ghost">Become a dealer</Link>
-          </div>
-        </div>
-        <div className="cl-hero-art">
-          <img src="/img/hero-packs.webp" alt="Kara milk tea, Tension kulfi tea, Fu coffee 3 in 1 and C orange drink sachets" width="755" height="769" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const PERKS = [['30 sec', 'Ready in half a minute'], ['Just water', 'No kettle, no strainer'], ['5 premixes', 'Tea, coffee and drinks'], ['Made in Gazipur', 'Fresh from our factory']];
-
-function Perks() {
-  return (
-    <section className="cl-perks" aria-label="Why Affan">
-      <ul className="cl-wrap">
-        {PERKS.map(([b, t]) => <li key={b}><b>{b}</b><span>{t}</span></li>)}
-      </ul>
-    </section>
-  );
-}
-
 function Lines() {
   return (
     <section className="cl-sec tight" id="lines">
@@ -52,7 +18,7 @@ function Lines() {
         <div className="cl-lines">
           {LINES.map(([c, d]) => (
             <Link key={c} to="/products" className="cl-line-t" data-c={c}>
-              <span className="cl-line-img"><img src={lineImg(c)} alt="" loading="lazy" /></span>
+              <span className="cl-line-packs" aria-hidden="true">{PRODUCTS.filter((p) => p.cat === c).map((p) => <img key={p.id} src={`/img/${p.img}.webp`} alt="" loading="lazy" />)}</span>
               <span className="cl-line-tx"><b>{CATEGORY_LABEL[c]}</b><small>{d}</small><i>Discover <ArrowRight size={14} /></i></span>
             </Link>
           ))}
@@ -155,7 +121,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Perks />
       <Lines />
       <Products />
       <HowTo />

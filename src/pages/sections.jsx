@@ -165,7 +165,7 @@ const STEPS = [
   ['Add water', 'Hot water: 80 ml for 12 g, 90 ml for 14 g, 150 ml for 20 g.'],
   ['Stir & enjoy', 'Stir well and your cup is ready in about 30 seconds.'],
 ];
-const INK = '#C33F4B';
+const INK = '#574CD5';
 const ART = [
   /* Tear */
   <svg key="a" viewBox="0 0 240 170" role="img" aria-label="A sachet with a tear line near the top">

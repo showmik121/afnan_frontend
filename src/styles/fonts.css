@@ -1,0 +1,8 @@
+/* Self-hosted fonts (all SIL Open Font License). */
+@font-face{font-family:'Bagel Fat One';src:url(/fonts/bagel-fat-one.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'DM Sans';src:url(/fonts/dm-sans.woff2) format('woff2');font-weight:100 1000;font-style:normal;font-display:swap;}
+@font-face{font-family:'Baloo Da 2';src:url(/fonts/baloo-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap;}
+@font-face{font-family:'Baloo Da 2';src:url(/fonts/baloo-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Baloo Da 2';src:url(/fonts/baloo-bn-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+@font-face{font-family:'Baloo Da 2';src:url(/fonts/baloo-bn-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+@font-face{font-family:'Baloo Da 2';src:url(/fonts/baloo-bn-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
