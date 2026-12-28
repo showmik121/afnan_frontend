@@ -1,0 +1,106 @@
+/* ===== Food colour layer: warm cream, tea green, coffee brown, mango gold, brand red ===== */
+:root{--gold:#F6B73C;--gold2:#FFD27A;--cream:#FFF6E4;--cream2:#FFEBC8;--tea:#2F7D3F;--tea-t:#E4F1DF;--coffee:#4A2C1D;--coffee2:#2B1A12;--orange:#F28C1C;--red:#C33F4B;--red-t:#FBE3E5;--gold-t:#FFF0CC;--or-t:#FFE5CC}
+
+/* buttons: brand red, gold on dark */
+.cl-btn{background:var(--red);border-color:var(--red)}
+.cl-btn:hover{background:var(--coffee);border-color:var(--coffee)}
+.cl-btn.ghost{background:transparent;color:var(--coffee);border-color:var(--coffee)}
+.cl-btn.ghost:hover{background:var(--coffee);color:#fff}
+.cl-btn.light{background:var(--gold);border-color:var(--gold);color:var(--coffee2)}
+.cl-btn.light:hover{background:#fff;border-color:#fff;color:var(--coffee2)}
+.cl-card:hover .cl-btn{background:var(--coffee);border-color:var(--coffee)}
+.btn-navy,.btn-primary,.zh-btn:not(.ghost),.enq button[type=submit],form button[type=submit],.more{background:var(--red)!important;border-color:var(--red)!important}
+.btn-navy:hover,.btn-primary:hover,.zh-btn:not(.ghost):hover,form button[type=submit]:hover,.more:hover{background:var(--coffee)!important;border-color:var(--coffee)!important}
+body .cl-hdr .cl-btn{background:var(--red)}
+
+/* hero: warm golden gradient with a glowing disc behind the packs */
+.cl-hero{background:radial-gradient(900px 500px at 85% 20%,#FFE6A8,transparent 70%),linear-gradient(135deg,var(--cream) 0%,var(--cream2) 100%)}
+.cl-hero-art::before{background:radial-gradient(circle at 35% 30%,#fff,#FFD98A 58%,#F6B73C)!important;box-shadow:0 0 0 14px rgba(255,255,255,.45),0 0 0 30px rgba(246,183,60,.22)}
+.cl-hero h1{color:var(--coffee)}
+.cl-hero h1::first-line{color:var(--coffee)}
+.cl-kicker{color:var(--red)}
+
+/* benefit strip */
+.cl-perks{background:var(--red);color:#fff}
+.cl-perks ul{list-style:none;margin:0 auto;padding-top:16px;padding-bottom:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.cl-perks li{display:flex;flex-direction:column;gap:2px;padding-left:12px;border-left:3px solid var(--gold)}
+.cl-perks b{font:700 15px var(--head);letter-spacing:.04em;text-transform:uppercase}
+.cl-perks span{font-size:12.5px;color:rgba(255,255,255,.85)}
+@media(min-width:760px){.cl-perks ul{grid-template-columns:repeat(4,minmax(0,1fr))}.cl-perks b{font-size:17px}}
+
+/* three lines: tea = green, coffee = brown, drinks = orange */
+.cl-line-t{border:0;color:#fff}
+.cl-line-t[data-c=tea]{background:linear-gradient(135deg,#2F7D3F,#1F5A2B)}
+.cl-line-t[data-c=coffee]{background:linear-gradient(135deg,#6A4029,#3C2216)}
+.cl-line-t[data-c=drink]{background:linear-gradient(135deg,#F7A12B,#E4780F)}
+.cl-line-t:hover{border-color:transparent}
+.cl-line-tx b,.cl-line-tx small,.cl-line-tx i{color:#fff!important}
+.cl-line-tx small{opacity:.88}
+.cl-line-img{border-radius:50%;width:84px;height:84px;border:3px solid rgba(255,255,255,.85)}
+
+/* section rhythm: cream products, red how-to, cream trust/contact, tinted wholesale */
+#products{background:var(--cream)}
+#how{background:var(--tea)!important}
+#how .sx-head h2,#how .sx-head p{color:#fff!important}
+#how .hw li{background:#fff!important;border:0!important;box-shadow:0 14px 26px -18px rgba(0,0,0,.5)}
+#how .hw li>span{background:var(--red)!important}
+#trust{background:var(--gold-t)}
+#trust .cl-trust{border-color:rgba(74,44,29,.18)}
+#trust .cl-trust li{background:#fff;border-color:transparent;font-weight:600;color:var(--coffee)}
+#about .cl-stats li{background:var(--tea-t)}
+#about .cl-stats li:nth-child(2){background:var(--gold-t)}#about .cl-stats li:nth-child(3){background:var(--or-t)}#about .cl-stats li:nth-child(4){background:var(--red-t)}
+#wholesale .cl-panel:not(.dark){background:var(--gold);color:var(--coffee2)}
+#wholesale .cl-panel:not(.dark) h2{color:var(--coffee2)}
+#wholesale .cl-panel:not(.dark) p{color:#5b3b12}
+#wholesale .cl-panel:not(.dark) .cl-kicker{color:var(--red)}
+#wholesale .cl-panel:not(.dark) .cl-btn{background:var(--coffee);border-color:var(--coffee)}
+#wholesale .cl-panel.dark{background:linear-gradient(135deg,var(--coffee),var(--coffee2))}
+#wholesale .cl-panel.dark .cl-kicker{color:var(--gold)}
+#contact{background:var(--cream)}
+#contact .cl-contact>div{background:#fff}
+
+/* product cards: category colour accents */
+.cl-card{background:#fff;border-radius:8px;padding:10px 10px 12px;box-shadow:0 1px 0 rgba(74,44,29,.06),0 10px 24px -20px rgba(74,44,29,.5);border-top:4px solid var(--acc,var(--red))}
+.cl-card-line{color:var(--acc,var(--red));filter:brightness(.82)}
+.cl-card[data-c=tea]{--acc:#2E8B3A}.cl-card[data-c=coffee]{--acc:#C3242F}.cl-card[data-c=drink]{--acc:#F28C1C}
+.cl-card:hover h3{color:var(--acc)}
+.cl-card-foot b{color:var(--coffee)}
+
+/* inner pages */
+.ph,.ph.ph-prod,.ph-long{background:linear-gradient(135deg,var(--cream),var(--cream2))!important;border-bottom:4px solid var(--gold)}
+.ph h1,.ph-long h1,.ph.ph-prod h1{color:var(--coffee)!important}
+.ap-stats div:nth-child(1),.st-stats>div:nth-child(1){background:var(--tea-t)!important;border-left-color:var(--tea)}
+.ap-stats div:nth-child(2),.st-stats>div:nth-child(2){background:var(--gold-t)!important;border-left-color:var(--gold)}
+.ap-stats div:nth-child(3),.st-stats>div:nth-child(3){background:var(--or-t)!important;border-left-color:var(--orange)}
+.ap-stats div:nth-child(4),.st-stats>div:nth-child(4){background:var(--red-t)!important;border-left-color:var(--red)}
+.ap-facts{background:var(--cream)}
+.ap-tl li{border-top:4px solid var(--gold)}.ap-tl li:nth-child(2){border-top-color:var(--tea)}.ap-tl li:nth-child(3){border-top-color:var(--orange)}.ap-tl li:nth-child(4){border-top-color:var(--red)}
+.ap-fd{background:linear-gradient(135deg,var(--coffee),var(--coffee2));color:#fff}
+.ap-fd blockquote,.ap-fd-name b{color:#fff}.ap-fd-name span{color:#f0dcc6}.ap-fd .ap-kicker{color:var(--gold)}
+.ws-ben>div:nth-child(1),.ct-cards>div:nth-child(1){background:var(--tea-t)!important}
+.ws-ben>div:nth-child(2),.ct-cards>div:nth-child(2){background:var(--gold-t)!important}
+.ws-ben>div:nth-child(3),.ct-cards>div:nth-child(3){background:var(--or-t)!important}
+.ws-ben>div:nth-child(4),.ct-cards>div:nth-child(4){background:var(--red-t)!important}
+.fq-help{background:var(--gold-t)!important;border-color:transparent!important}
+.sx-paper,.ct-v2,.sx-cream{background:var(--cream)}
+
+/* product page */
+.cl-pd-info .cl-kicker{color:var(--acc,var(--red))}
+.cl-sizes button.on{background:var(--red);border-color:var(--red)}
+.cl-price strong{color:var(--red)}
+.cl-chips li{background:var(--gold-t);border-color:transparent;color:var(--coffee)}
+.cl-pd-img{background:var(--bg)}
+.cl-fact h2{color:var(--coffee)}
+
+/* footer: deep coffee brown with a cream logo chip */
+.cl-foot{background:var(--coffee2);border-top:6px solid var(--gold);color:#f3e6d3}
+.cl-foot h4{color:var(--gold)}
+.cl-foot-top p,.cl-foot nav a,.cl-foot-bot{color:#dcc9b2}
+.cl-foot nav a:hover{color:var(--gold)}
+.cl-foot-logo{background:var(--cream);padding:8px 12px;border-radius:8px;height:60px}
+.cl-foot-bot{border-top-color:rgba(255,255,255,.12)}
+.cl-foot .cl-line,.cl-foot .cl-line svg{color:#f3e6d3}
+.cl-foot .cl-line svg{color:var(--gold)}
+.cl-social a{background:rgba(255,255,255,.1)!important;color:#fff!important;border-color:transparent!important}
+.cl-social a:hover{background:var(--gold)!important;color:var(--coffee2)!important}
+.cl-foot-bot a,.cl-foot-bot b{color:#fff}

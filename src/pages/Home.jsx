@@ -33,13 +33,25 @@ function Hero() {
   );
 }
 
+const PERKS = [['30 sec', 'Ready in half a minute'], ['Just water', 'No kettle, no strainer'], ['5 premixes', 'Tea, coffee and drinks'], ['Made in Gazipur', 'Fresh from our factory']];
+
+function Perks() {
+  return (
+    <section className="cl-perks" aria-label="Why Affan">
+      <ul className="cl-wrap">
+        {PERKS.map(([b, t]) => <li key={b}><b>{b}</b><span>{t}</span></li>)}
+      </ul>
+    </section>
+  );
+}
+
 function Lines() {
   return (
     <section className="cl-sec tight" id="lines">
       <div className="cl-wrap">
         <div className="cl-lines">
           {LINES.map(([c, d]) => (
-            <Link key={c} to="/products" className="cl-line-t">
+            <Link key={c} to="/products" className="cl-line-t" data-c={c}>
               <span className="cl-line-img"><img src={lineImg(c)} alt="" loading="lazy" /></span>
               <span className="cl-line-tx"><b>{CATEGORY_LABEL[c]}</b><small>{d}</small><i>Discover <ArrowRight size={14} /></i></span>
             </Link>
@@ -143,6 +155,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Perks />
       <Lines />
       <Products />
       <HowTo />
