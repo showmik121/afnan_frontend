@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
-import Motion from './components/Motion.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
@@ -31,7 +30,6 @@ export default function App() {
 
   return (
     <>
-      <Motion />
       <Header />
       <main>
         <Routes>
