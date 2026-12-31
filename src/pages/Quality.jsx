@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Close } from '../components/Icons.jsx';
+import { Check, Close } from '../components/Icons.jsx';
 import { CERTS } from '../data/products.js';
 import useReveal from '../hooks/useReveal.js';
 
@@ -35,18 +35,24 @@ function Card({ c }) {
 export default function Quality() {
   useReveal([]);
   const [open, setOpen] = useState(null);
+  const total = CERTS.reduce((n, g) => n + g.items.length, 0);
   return (
     <div className="page">
       <section className="sx sx-paper qp" id="quality">
         <div className="wrap">
           <header className="qp-head reveal">
-            <h1>Licences and certificates</h1>
-            <p>The registrations Affan Food &amp; Beverage needs to make and sell food in Bangladesh.</p>
+            <span className="ap-kicker">Licences &amp; certificates</span>
+            <h1>Licensed. Certified. Trusted.</h1>
+            <p>Affan Food &amp; Beverage holds the trade, tax and quality registrations required to make and sell food in Bangladesh. Every document is active and up to date.</p>
+            <ul className="qp-pills" aria-label="Summary">
+              <li><Check size={15} /> {total} documents</li>
+              <li><Check size={15} /> All active</li>
+            </ul>
           </header>
 
           {CERTS.map((g) => (
             <div className="qp-grp reveal" key={g.group}>
-              <h2><span>{g.group}</span></h2>
+              <h2><i className="qp-dot" /><span>{g.group}</span><em>{g.items.length} {g.items.length === 1 ? 'doc' : 'docs'}</em></h2>
               <ul className="qp-grid">
                 {g.items.map((c) => {
                   return (

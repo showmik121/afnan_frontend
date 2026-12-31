@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Chat, Facebook, Mail, Youtube } from './Icons.jsx';
+import { Chat, Clock, Facebook, Mail, Phone, Pin, Youtube } from './Icons.jsx';
 import { COMPANY, PRODUCTS } from '../data/products.js';
 
 export default function Footer() {
@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="cl-wrap cl-foot-top">
         <div>
           <Link to="/" aria-label="Affan Food & Beverage, home"><img className="cl-foot-logo" src="/brand/logo-horizontal.webp" alt="Affan Food & Beverage" /></Link>
-          <p>Tea, coffee and fruit drink premixes. Made in Tengra, Sreepur.</p>
+          <p>Tea, coffee and fruit drink premixes. Fresh and delicious, made in Gazipur.</p>
           <div className="cl-social">
             <a href="#" aria-label="Facebook"><Facebook size={18} /></a>
             <a href="#" aria-label="WhatsApp"><Chat size={18} /></a>
@@ -29,11 +29,11 @@ export default function Footer() {
           {PRODUCTS.map((p) => <Link key={p.id} to={`/products/${p.id}`}>{p.name}</Link>)}
         </nav>
         <div>
-          <h4>Find us</h4>
-          <div className="cl-line"><span>{COMPANY.name}<br />{COMPANY.address}</span></div>
-          <div className="cl-line">{COMPANY.phone}</div>
-          <div className="cl-line">{COMPANY.email}</div>
-          <div className="cl-line">{COMPANY.hours}</div>
+          <h4>Get in touch</h4>
+          <div className="cl-line"><Pin size={16} /><span>{COMPANY.name}<br />{COMPANY.address}</span></div>
+          <div className="cl-line"><Phone size={16} />{COMPANY.phone}</div>
+          <div className="cl-line"><Mail size={16} />{COMPANY.email}</div>
+          <div className="cl-line"><Clock size={16} />{COMPANY.hours}</div>
         </div>
       </div>
       <div className="cl-wrap cl-foot-bot">

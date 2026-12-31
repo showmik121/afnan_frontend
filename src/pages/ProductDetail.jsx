@@ -42,9 +42,11 @@ export default function ProductDetail() {
             </div>
 
             <div className="cl-pd-info">
+              <span className="cl-kicker">{CATEGORY_LABEL[p.cat]} · {p.collection}</span>
               <h1>{p.name}</h1>
               <p className="cl-bn" lang="bn">{p.bn}</p>
               <p className="cl-lead">{p.about}</p>
+              <ul className="cl-chips">{p.chips.map((c) => <li key={c}>{c}</li>)}</ul>
 
               {p.sizes.length > 1 && (
                 <div className="cl-sizes" role="radiogroup" aria-label="Choose pack size">
@@ -102,7 +104,7 @@ export default function ProductDetail() {
 
       <section className="cl-sec alt">
         <div className="cl-wrap">
-          <h2 className="cl-h2">The others</h2>
+          <h2 className="cl-h2">You may also like</h2>
           <div className="cl-grid four">
             {more.map((x) => <ProductCard key={x.id} p={x} />)}
           </div>

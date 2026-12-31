@@ -1,0 +1,54 @@
+/* ===== 3D motion layer (beeit-style). Switched off for prefers-reduced-motion. ===== */
+@media (prefers-reduced-motion:no-preference){
+  /* 3D reveal: rises and un-tilts as it enters the screen */
+  .mo{opacity:0;--ty:46px;--rx0:16deg;--s:.97;
+    transform:perspective(1100px) translate3d(0,var(--ty),0) rotateX(calc(var(--rx,0deg) + var(--rx0))) rotateY(var(--ry,0deg)) scale(var(--s));
+    transform-origin:50% 100%;
+    transition:opacity .8s ease var(--d,0s),transform .9s cubic-bezier(.2,.75,.2,1) var(--d,0s)}
+  .mo.in{opacity:1;--ty:0px;--rx0:0deg;--s:1}
+  .mo.settled{--d:0s}
+  .mo.settled{transition:opacity .4s ease,transform .35s cubic-bezier(.2,.75,.2,1),box-shadow .35s ease,border-color .2s}
+
+  /* pointer tilt with depth + glare on cards */
+  .cl-card,.cl-line-t,.cl-panel,.hw li,.ap-tl li,.ws-ben>div,.ct-cards>div{transform-style:preserve-3d;will-change:transform}
+  .cl-card.tilting,.cl-line-t.tilting,.hw li.tilting,.ap-tl li.tilting,.ws-ben>div.tilting,.ct-cards>div.tilting{box-shadow:0 26px 40px -26px rgba(26,26,26,.45)}
+  .cl-card-img{transform:translateZ(0);transition:transform .35s cubic-bezier(.2,.75,.2,1);position:relative}
+  .cl-card.tilting .cl-card-img{transform:translateZ(34px)}
+  .cl-card-img img{transition:transform .6s cubic-bezier(.2,.75,.2,1)}
+  .cl-card:hover .cl-card-img img{transform:scale(1.07)}
+  .cl-card-img::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 62%)}
+  .cl-card.tilting .cl-card-img::after{opacity:1}
+  .cl-card h3,.cl-card-foot{transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+  .cl-card.tilting h3{transform:translateZ(22px)}
+  .cl-card.tilting .cl-card-foot{transform:translateZ(16px)}
+  .cl-line-t.tilting .cl-line-img{transform:translateZ(26px)}
+  .cl-line-img{transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+
+  /* hero: packs swing in, then follow the pointer and drift with scroll */
+  .cl-hero{perspective:1200px;overflow:hidden;position:relative}
+  .cl-hero-art{position:relative;transform-style:preserve-3d}
+  .cl-hero-art::before{content:"";position:absolute;left:50%;top:50%;width:78%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff,#efe7dd 60%,#e7ddd0);
+    transform:translate(-50%,-50%) translate3d(calc(var(--px,0)*-18px),calc(var(--py,0)*-14px),0);transition:transform .4s ease}
+  .cl-hero-art img{position:relative;animation:cl-swing 1.3s cubic-bezier(.2,.75,.2,1) both;
+    transform:translate3d(0,calc(var(--sy,0)*-.06px),60px) rotateY(calc(var(--px,0)*9deg)) rotateX(calc(var(--py,0)*-7deg));
+    transition:transform .25s ease-out;filter:drop-shadow(0 30px 26px rgba(26,26,26,.28))}
+  @keyframes cl-swing{from{opacity:0;transform:perspective(1000px) translate3d(0,40px,-120px) rotateY(-38deg) rotateX(10deg)}to{opacity:1}}
+  .cl-hero-copy>*{animation:cl-rise .9s cubic-bezier(.2,.75,.2,1) both}
+  .cl-hero-copy>:nth-child(2){animation-delay:.1s}.cl-hero-copy>:nth-child(3){animation-delay:.2s}.cl-hero-copy>:nth-child(4){animation-delay:.3s}
+  @keyframes cl-rise{from{opacity:0;transform:translate3d(0,30px,0)}to{opacity:1;transform:none}}
+
+  /* product page image follows the pointer in 3D */
+  .cl-pd-media{perspective:1100px}
+  .cl-pd-img{transform:rotateY(calc(var(--px,0)*7deg)) rotateX(calc(var(--py,0)*-5deg));transition:transform .25s ease-out;box-shadow:0 28px 40px -28px rgba(26,26,26,.5)}
+
+  /* buttons lift; header gets a shadow once you scroll */
+  .cl-btn{transition:background .2s,border-color .2s,color .2s,transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s}
+  .cl-btn:hover{transform:translateY(-3px);box-shadow:0 12px 20px -12px rgba(26,26,26,.6)}
+  body .cl-hdr{transition:box-shadow .3s}
+  body.scrolled .cl-hdr{box-shadow:0 10px 24px -18px rgba(26,26,26,.5)}
+
+  /* scroll-driven depth on section photos */
+  .ap-photo img,.cl-panel img{will-change:transform}
+}

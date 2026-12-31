@@ -8,7 +8,7 @@ const at = (path) => render(<MemoryRouter initialEntries={[path]}><App /></Memor
 describe('Inner pages', () => {
   it.each([
     ['/about', /made in gazipur/i], ['/products', /our products/i], ['/mission', /what drives us/i],
-    ['/wholesale', /sell affan/i], ['/quality', /licences and certificates/i], ['/contact', /let.s talk/i],
+    ['/wholesale', /sell affan/i], ['/quality', /licensed\. certified/i], ['/contact', /let.s talk/i],
   ])('%s has its own h1', (path, name) => {
     at(path);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(name);
