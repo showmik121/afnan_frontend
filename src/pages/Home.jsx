@@ -1,45 +1,69 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from '../components/Icons.jsx';
 import Hero from '../components/Hero.jsx';
-import ProductCard from '../components/ProductCard.jsx';
-import { COMPANY, PRODUCTS, CATEGORY_LABEL } from '../data/products.js';
-import useReveal from '../hooks/useReveal.js';
-import { HowTo, STATS, CARDS } from './sections.jsx';
+import { PRODUCTS, tk } from '../data/products.js';
 
-const LINES = [
-  ['tea', 'Milk tea and kulfi tea'],
-  ['coffee', '3 in 1 coffee'],
-  ['drink', 'Orange and mango drinks'],
-];
-function Lines() {
+const by = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
+
+function Words({ id, children }) {
+  const p = by[id];
   return (
-    <section className="cl-sec tight" id="lines">
-      <div className="cl-wrap">
-        <div className="cl-lines">
-          {LINES.map(([c, d]) => (
-            <Link key={c} to="/products" className="cl-line-t" data-c={c}>
-              <span className="cl-line-packs" aria-hidden="true">{PRODUCTS.filter((p) => p.cat === c).map((p) => <img key={p.id} src={`/img/${p.img}.webp`} alt="" loading="lazy" />)}</span>
-              <span className="cl-line-tx"><b>{CATEGORY_LABEL[c]}</b><small>{d}</small><i>Discover <ArrowRight size={14} /></i></span>
-            </Link>
-          ))}
+    <div className="nv-words">
+      <h3><Link to={`/products/${id}`}>{p.name}</Link></h3>
+      <p className="nv-bn" lang="bn">{p.bn}</p>
+      <p>{children}</p>
+      <p className="nv-price">From {tk(Math.min(...p.sizes.map((z) => z.price)))}. <Link to={`/products/${id}`}>See the pack</Link></p>
+    </div>
+  );
+}
+
+// Each product gets its own composition rather than a repeated card.
+function Range() {
+  return (
+    <section className="nv-range" id="products" aria-label="Our products">
+      <div className="nv-tension">
+        <img src="/img/scene-tension-2.webp" alt="Three Tension Kulfi Tea sachets with milk splashing behind them" width="864" height="1152" loading="lazy" />
+        <Words id="tension">Milk tea that tastes of kulfi. Full-cream milk, strong tea and a little cardamom.</Words>
+      </div>
+
+      <div className="nv-kara">
+        <Words id="kara">The strong, milky cup you get at a tong stall. In sachets for home, and a 1 kg bag if you run the stall.</Words>
+        <div className="nv-stand">
+          <img className="nv-turn" src="/img/kara-1kg.webp" alt="Kara Milk Tea 1 kg bag" width="610" height="1180" loading="lazy" />
+          <img className="nv-turn b" src="/img/kara.webp" alt="Kara Milk Tea sachet" width="300" height="1159" loading="lazy" />
+        </div>
+      </div>
+
+      <div className="nv-fu">
+        <div className="nv-lay">
+          <img className="nv-turn" src="/img/fu.webp" alt="Fu Coffee 3 in 1 sachet" width="300" height="1159" loading="lazy" />
+          <img className="bean one" src="/img/g-bean-3a.webp" alt="" loading="lazy" />
+          <img className="bean two" src="/img/g-bean-1.webp" alt="" loading="lazy" />
+          <img className="bean three" src="/img/g-bean-3b.webp" alt="" loading="lazy" />
+        </div>
+        <Words id="fu">Coffee, creamer and sugar in one sachet. Or as the pack puts it, <span lang="bn">একের ভিতরে তিন</span>.</Words>
+      </div>
+
+      <div className="nv-fruit">
+        <div>
+          <img src="/img/scene-c-orange.webp" alt="C Orange sachet with cut oranges" width="864" height="1152" loading="lazy" />
+          <Words id="c-orange">Orange with chia seeds and isabgol.</Words>
+        </div>
+        <div>
+          <img src="/img/scene-c-mango.webp" alt="C Mango sachet with ripe mango" width="864" height="1152" loading="lazy" />
+          <Words id="c-mango">The same drink, made with mango.</Words>
         </div>
       </div>
     </section>
   );
 }
 
-function Products() {
+function How() {
   return (
-    <section className="cl-sec" id="products">
-      <div className="cl-wrap">
-        <header className="cl-head">
-          <h2 className="cl-h2">Our products</h2>
-          <p>Five premixes. Pick one to see what is inside and how to make it.</p>
-        </header>
-        <div className="cl-grid five rail">
-          {PRODUCTS.map((p) => <ProductCard key={p.id} p={p} />)}
-        </div>
-        <div className="cl-center"><Link to="/products" className="cl-btn ghost">View all products</Link></div>
+    <section className="nv-how" id="how">
+      <img src="/img/mission-mug.webp" alt="Two hands around a warm mug" width="832" height="1247" loading="lazy" />
+      <div>
+        <h2>Tear it open, tip it in a cup, add hot water and stir.</h2>
+        <p>80&nbsp;ml of water for a 12&nbsp;g sachet, 90&nbsp;ml for 14&nbsp;g, 150&nbsp;ml for 20&nbsp;g. Orange and mango are 10&nbsp;g and take 200 ml.</p>
       </div>
     </section>
   );
@@ -47,87 +71,38 @@ function Products() {
 
 function About() {
   return (
-    <section className="cl-sec" id="about">
-      <div className="cl-wrap cl-split">
-        <img className="cl-photo" src="/img/couple.webp" alt="A couple relaxing at home on the sofa with cups of tea and coffee made from Affan premix sachets" width="1344" height="756" loading="lazy" />
-        <div>
-          <span className="cl-kicker">Who we are</span>
-          <h2 className="cl-h2 left">A good cup should be easy.</h2>
-          <p className="cl-lead"><strong>{COMPANY.name}</strong> manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur. One sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water.</p>
-          <ul className="cl-stats">
-            {STATS.map((s) => <li key={s.l}><b>{s.n}</b><span>{s.l}</span></li>)}
-          </ul>
-          <Link to="/about" className="cl-link">More about us <ArrowRight size={16} /></Link>
-        </div>
+    <section className="nv-about" id="about">
+      <img src="/img/factory.webp" alt="The Affan factory beside the road in Tengra, Sreepur, seen from above" width="1344" height="756" loading="lazy" />
+      <div>
+        <h2>We mix and pack everything in Tengra, Sreepur.</h2>
+        <p>Affan Food &amp; Beverage started with milk tea in 2018. The coffee and the fruit drinks came later, but they all still leave from the same building.</p>
+        <p><Link to="/about">About the company</Link></p>
       </div>
     </section>
   );
 }
 
-function Trust() {
+function Shops() {
   return (
-    <section className="cl-sec tight" id="trust">
-      <div className="cl-wrap cl-trust">
-        <h2>Licensed. Certified.</h2>
-        <ul>{['Trade Licence', 'Company TIN', 'VAT (BIN)', 'BSTI Certification'].map((t) => <li key={t}>{t}</li>)}</ul>
-        <Link to="/quality" className="cl-link">See certificates <ArrowRight size={16} /></Link>
+    <section className="nv-shop" id="wholesale">
+      <div>
+        <h2>Got a shop, a tong or an office pantry?</h2>
+        <p>We sell to dealers. A 1 kg bag of Kara or Fu makes between 50 and 83 cups, depending on the cup.</p>
+        <Link to="/wholesale" className="cl-btn">Ask for dealer prices</Link>
       </div>
-    </section>
-  );
-}
-
-function Wholesale() {
-  return (
-    <section className="cl-sec" id="wholesale">
-      <div className="cl-wrap cl-two">
-        <article className="cl-panel">
-          <span className="cl-kicker">For you</span>
-          <h2>At home or in the office</h2>
-          <p>Single-cup sachets of 10 to 20 g. Tear, pour, stir and your cup is ready.</p>
-          <Link to="/products" className="cl-btn">Discover products</Link>
-        </article>
-        <article className="cl-panel dark">
-          <span className="cl-kicker">For your shop</span>
-          <h2>Sell Affan in your shop or stall</h2>
-          <p>Dealer prices on sachets and on Kara and Fu 1 kg packs.</p>
-          <Link to="/wholesale" className="cl-btn light">Become a dealer</Link>
-        </article>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section className="cl-sec alt" id="contact">
-      <div className="cl-wrap">
-        <header className="cl-head">
-          <h2 className="cl-h2">Let&apos;s talk</h2>
-          <p>Questions about our products, a dealership or an order? We are happy to help.</p>
-        </header>
-        <div className="cl-contact">
-          {CARDS.map(({ Icon, t, lines }) => (
-            <div key={t}><span><Icon size={20} /></span><div><h4>{t}</h4>{lines.map((l) => <p key={l}>{l}</p>)}</div></div>
-          ))}
-        </div>
-        <div className="cl-center"><Link to="/contact" className="cl-btn">Contact us and FAQ</Link></div>
-      </div>
+      <img src="/img/wholesale-1kg.webp" alt="Kara Milk Tea and Fu Coffee 1 kg bags side by side" width="804" height="760" loading="lazy" />
     </section>
   );
 }
 
 export default function Home() {
-  useReveal([]);
   return (
     <>
       <Hero />
-      <Lines />
-      <Products />
-      <HowTo />
+      <Range />
+      <How />
       <About />
-      <Trust />
-      <Wholesale />
-      <Contact />
+      <Shops />
     </>
   );
 }

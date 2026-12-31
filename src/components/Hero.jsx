@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PRODUCTS } from '../data/products.js';
 
@@ -13,22 +13,13 @@ const BITS = {
 // Giant pale word behind the packs.
 const WORD = { tension: 'Kulfi', kara: 'Milk tea', fu: 'Coffee', 'c-orange': 'Orange', 'c-mango': 'Mango' };
 const N = PRODUCTS.length;
-const calm = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 export default function Hero() {
   const [i, setI] = useState(0);
-  const [play, setPlay] = useState(() => !calm());
-  const [hold, setHold] = useState(false);
   const x0 = useRef(null);
   const p = PRODUCTS[i];
 
-  useEffect(() => {
-    if (!play || hold) return undefined;
-    const t = setInterval(() => setI((v) => (v + 1) % N), 4200);
-    return () => clearInterval(t);
-  }, [play, hold]);
-
-  const pick = (k) => { setPlay(false); setI((k + N) % N); };
+  const pick = (k) => { setI((k + N) % N); };
   const swipeEnd = (e) => {
     if (x0.current === null) return;
     const dx = e.changedTouches[0].clientX - x0.current;
@@ -42,19 +33,16 @@ export default function Hero() {
         <span className="hx-word" key={`w-${p.id}`} aria-hidden="true">{WORD[p.id]}</span>
         <div className="cl-wrap hx-in">
           <div className="hx-copy">
-            <p className="hx-eye">Made in Gazipur</p>
             <h1>A happy cup in 30 seconds</h1>
-            <p>Tea, coffee and fruit drinks in one small sachet. Just add water.</p>
+            <p>Tea, coffee and fruit drinks in single sachets, made in Sreepur, Gazipur.</p>
             <div className="hx-cta">
-              <Link to="/products" className="cl-btn sun">Explore flavours</Link>
-              <Link to="/wholesale" className="cl-btn rim">Become a dealer</Link>
+              <Link to="/products" className="cl-btn sun">See all five</Link>
+              <Link to="/wholesale" className="hx-txt">Selling it? Dealer prices</Link>
             </div>
           </div>
 
           <div
             className="hx-stage"
-            onMouseEnter={() => setHold(true)}
-            onMouseLeave={() => setHold(false)}
             onTouchStart={(e) => { x0.current = e.touches[0].clientX; }}
             onTouchEnd={swipeEnd}
           >
@@ -79,14 +67,10 @@ export default function Hero() {
           <Link to={`/products/${p.id}`} className="hx-name">{p.name}<span aria-hidden="true">→</span></Link>
           <div className="hx-ctl">
             <button type="button" aria-label="Previous flavour" onClick={() => pick(i - 1)}>←</button>
-            <button type="button" aria-label={play ? 'Pause flavours' : 'Play flavours'} onClick={() => setPlay(!play)}><i className={play ? 'pause' : 'play'} /></button>
             <button type="button" aria-label="Next flavour" onClick={() => pick(i + 1)}>→</button>
           </div>
         </div>
       </section>
-      <div className="mq" aria-hidden="true">
-        <div>{[0, 1, 2, 3].map((n) => <span key={n}>Tear <i /> Pour <i /> Stir <i /> Sip happy <i /> </span>)}</div>
-      </div>
     </>
   );
 }

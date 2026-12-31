@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import EnquiryForm from '../components/EnquiryForm.jsx';
-import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Facebook, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck, Youtube } from '../components/Icons.jsx';
-import { ABOUT, COMPANY, FOUNDER, JOURNEY, PRODUCTS } from '../data/products.js';
+import { ArrowRight, Chat, Clock, Facebook, Mail, Phone, Pin, Plus, Youtube } from '../components/Icons.jsx';
+import { ABOUT, COMPANY, FOUNDER, JOURNEY } from '../data/products.js';
 
 /* ---------------- Section frame ---------------- */
 export function Sec({ id, no, label, title, sub, tone = 'paper', children, center, hideHead }) {
@@ -22,13 +22,6 @@ export function Sec({ id, no, label, title, sub, tone = 'paper', children, cente
   );
 }
 
-export const STATS = [
-  { n: String(PRODUCTS.length), l: 'Premix products' },
-  { n: '3', l: 'Sachet sizes' },
-  { n: '1 kg', l: 'Packs for shops' },
-  { n: '1', l: 'Sachet, one cup' },
-];
-
 function FounderPhoto() {
   const [bad, setBad] = useState(false);
   if (!FOUNDER.photo || bad) return <span className="ap-av" role="img" aria-label={FOUNDER.name}>{FOUNDER.initials}</span>;
@@ -42,8 +35,7 @@ export function About() {
         <div className="wrap">
           <div className="ap-split">
             <div className="ap-copy reveal">
-              <span className="ap-kicker">Our company</span>
-              <h1>Made in Gazipur, made for every cup.</h1>
+              <h1>Made in Gazipur, since 2018</h1>
               <p className="ap-lead">{COMPANY.name} manufactures, packs and markets tea, coffee and fruit-drink premixes from Tengra, Sreepur, Gazipur.</p>
               <p>Since 2018 our whole production line has stood in Tengra, close to the main road for easy transport and smooth distribution. Every sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water, at home, in the office or at the tong stall.</p>
               <p>Kara Milk Tea, Tension Kulfi Tea, Fu Coffee 3 in 1, C Orange and C Mango come in 12 g, 14 g and 20 g sachets, and Kara and Fu also in 1 kg packs for shops. As demand grows, the factory keeps improving its capacity.</p>
@@ -57,11 +49,6 @@ export function About() {
               <figcaption><Pin size={16} /> Our factory, Tengra, Sreepur</figcaption>
             </figure>
           </div>
-
-          <div className="ap-stats reveal">
-            {STATS.map((x) => <div key={x.l}><b>{x.n}</b><span>{x.l}</span></div>)}
-          </div>
-
           <div className="ap-facts reveal">
             <h3>Company details</h3>
             <dl>{ABOUT.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -82,7 +69,6 @@ export function About() {
         <div className="wrap">
           <figure className="ap-fd-photo reveal"><FounderPhoto /></figure>
           <div className="ap-fd-copy reveal">
-            <span className="ap-kicker">Founder</span>
             <blockquote>{FOUNDER.quote}</blockquote>
             <p className="ap-fd-name"><b>{FOUNDER.name}</b><span>{FOUNDER.role}</span></p>
           </div>
@@ -105,10 +91,10 @@ export function About() {
 
 /* ---------------- Mission & vision ---------------- */
 const VALUES = [
-  { Icon: Shield, t: 'Quality', d: 'Careful mixing and measured portions, so every sachet tastes the same.' },
-  { Icon: Cup, t: 'Taste', d: 'Flavours made for Bangladeshi taste: strong, milky and sweet.' },
-  { Icon: Coin, t: 'Affordable', d: 'Small sachets for everyone, 1 kg packs for shops that serve hundreds.' },
-  { Icon: Label, t: 'Trust', d: 'Clear labels with ingredients, batch number and dates on every pack.' },
+  { t: 'Quality', d: 'Careful mixing and measured portions, so every sachet tastes the same.' },
+  { t: 'Taste', d: 'Flavours made for Bangladeshi taste: strong, milky and sweet.' },
+  { t: 'Affordable', d: 'Small sachets for everyone, 1 kg packs for shops that serve hundreds.' },
+  { t: 'Trust', d: 'Clear labels with ingredients, batch number and dates on every pack.' },
 ];
 export function Mission() {
   return (
@@ -117,111 +103,37 @@ export function Mission() {
         <article className="mvp-row reveal">
           <img className="mvp-photo" src="/img/mission-mug.webp" alt="Two hands wrapped around a warm mug" loading="lazy" />
           <div className="mvp-copy">
-            <span className="mvp-eyebrow"><Target size={16} /> Our mission</span>
+            <h2>Our mission</h2>
             <p className="mvp-lead">To bring a rich, consistent and affordable cup of tea and coffee to every home, office and tong stall in Bangladesh.</p>
-            <ul className="mvp-pts">
-              <li>Same taste in every sachet</li>
-              <li>Prices a tong stall can afford</li>
-              <li>Made in Gazipur</li>
-            </ul>
-          </div>
+            </div>
         </article>
         <article className="mvp-row flip reveal">
           <img className="mvp-photo" src="/img/story-tea.webp" alt="" loading="lazy" />
           <div className="mvp-copy">
-            <span className="mvp-eyebrow"><Eye size={16} /> Our vision</span>
+            <h2>Our vision</h2>
             <p className="mvp-lead">To become Bangladesh's most loved premix brand, trusted for quality and taste in every sachet.</p>
-            <ul className="mvp-pts">
-              <li>Quality people can taste</li>
-              <li>Labels people can trust</li>
-              <li>A pack for every kind of shop</li>
-            </ul>
-          </div>
+            </div>
         </article>
-        <div className="mvp-vhead reveal"><span className="mvp-eyebrow">What we stand for</span><h2>Four promises on every pack</h2></div>
+        <div className="mvp-vhead reveal"><h2>What goes on the pack has to be true</h2></div>
         <div className="mvp-vals">
-          {VALUES.map(({ Icon, t, d }, i) => (
+          {VALUES.map(({ t, d }) => (
             <div className="mvp-val reveal" key={t}>
-              <span className="mvp-no">0{i + 1}</span>
-              <span className="mvp-ico"><Icon size={22} /></span>
               <h4>{t}</h4>
               <p>{d}</p>
             </div>
           ))}
-        </div>
-        <div className="mvp-cta reveal">
-          <div><h3>Taste the promise</h3><p>Five premixes, ready in 30 seconds.</p></div>
-          <Link className="btn btn-primary" to="/products">See our products <ArrowRight size={16} /></Link>
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------------- How it works ---------------- */
-const STEPS = [
-  ['Tear', 'Tear open a sachet at the notch.'],
-  ['Pour', 'Empty it into your cup.'],
-  ['Add water', 'Hot water: 80 ml for 12 g, 90 ml for 14 g, 150 ml for 20 g.'],
-  ['Stir & enjoy', 'Stir well and your cup is ready in about 30 seconds.'],
-];
-const INK = '#2B1D14';
-const ART = [
-  /* Tear */
-  <svg key="a" viewBox="0 0 240 170" role="img" aria-label="A sachet with a tear line near the top">
-    <image href="/img/tension-12.webp" x="84" y="12" width="40" height="154" transform="rotate(-12 104 89)" />
-    <path d="M70 40 L146 26" stroke={INK} strokeWidth="2.5" strokeDasharray="5 4" strokeLinecap="round" />
-    <rect x="150" y="14" width="74" height="26" rx="13" fill="#D7263D" />
-    <text x="187" y="31.5" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FBF3EE" fontFamily="Inter, sans-serif">Tear here</text>
-  </svg>,
-  /* Pour */
-  <svg key="b" viewBox="0 0 240 170" role="img" aria-label="Powder pouring from a sachet into a cup">
-    <image href="/img/how-pour.webp" x="0" y="0" width="240" height="170" preserveAspectRatio="xMidYMid slice" />
-  </svg>,
-  /* Add water */
-  <svg key="c" viewBox="0 0 240 170" role="img" aria-label="Hot water being poured into a cup">
-    <image href="/img/how-cup.webp" x="0" y="0" width="240" height="170" />
-    <ellipse cx="122" cy="71" rx="49" ry="6.4" fill="#D8B88A" />
-    <ellipse cx="122" cy="70" rx="42" ry="4" fill="#E7CFA8" opacity=".7" />
-    <path d="M196 14 Q168 40 130 66" fill="none" stroke="#D9C2B8" strokeWidth="6" strokeLinecap="round" />
-    {[[126, 64], [138, 68], [116, 69]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="2.4" fill="#D9C2B8" />)}
-    <rect x="10" y="136" width="58" height="24" rx="12" fill="#D7263D" />
-    <text x="39" y="152" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FBF3EE" fontFamily="Inter, sans-serif">80 ml</text>
-  </svg>,
-  /* Stir & enjoy */
-  <svg key="d" viewBox="0 0 240 170" role="img" aria-label="A steaming cup of tea being stirred">
-    <image href="/img/how-cup.webp" x="0" y="0" width="240" height="170" />
-    <ellipse cx="122" cy="71" rx="49" ry="6.4" fill="#B98552" />
-    <ellipse cx="122" cy="70" rx="36" ry="3.4" fill="#F1D9B0" opacity=".85" />
-    {[100, 122, 144].map((x, i) => <path key={x} d={`M${x} ${58 - i * 3} q-6 -8 0 -16 q6 -8 0 -16`} fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" opacity=".3" />)}
-    <path d="M186 18 L126 70" stroke="#9AA5AD" strokeWidth="4" strokeLinecap="round" />
-    <ellipse cx="125" cy="71" rx="6" ry="3" fill="#9AA5AD" />
-  </svg>,
-];
-const TINT = ['#F7F7F9', '#F7F7F9', '#F7F7F9', '#F7F7F9'];
-export function HowTo() {
-  return (
-    <Sec id="how" no="04" label="How to make" tone="sage" center title="Four steps. Thirty seconds.">
-      <ol className="hw">
-        {STEPS.map(([t, d], i) => (
-          <li key={t}>
-            <figure className="hw-art" style={{ background: TINT[i] }}>{ART[i]}</figure>
-            <span>{i + 1}</span>
-            <h4>{t}</h4>
-            <p>{d}</p>
-          </li>
-        ))}
-      </ol>
-    </Sec>
-  );
-}
-
 /* ---------------- Wholesale ---------------- */
 const BENEFITS = [
-  { Icon: Coin, t: 'Dealer pricing', d: 'Special prices on sachets and 1 kg packs for registered dealers.' },
-  { Icon: Box, t: '1 kg wholesale packs', d: 'Kara Milk Tea and Fu Coffee in 1 kg packs — about 50 to 83 cups each.' },
-  { Icon: Store, t: 'Fast-moving sachets', d: '12 g, 14 g and 20 g sachets that sell at every counter.' },
-  { Icon: Truck, t: 'Delivery to your shop', d: 'We deliver stock to your shop — just tell us your area.' },
+  { t: 'Dealer pricing', d: 'Special prices on sachets and 1 kg packs for registered dealers.' },
+  { t: '1 kg wholesale packs', d: 'Kara Milk Tea and Fu Coffee in 1 kg packs, about 50 to 83 cups each.' },
+  { t: 'Fast-moving sachets', d: '12 g, 14 g and 20 g sachets that sell at every counter.' },
+  { t: 'Delivery to your shop', d: 'We deliver stock to your shop. Just tell us your area.' },
 ];
 const DSTEPS = [
   ['Send an enquiry', 'Fill in the form with your shop, area and monthly quantity.'],
@@ -238,7 +150,7 @@ export function Wholesale({ hideHead }) {
             <img className="ws-photo" src="/img/wholesale-1kg.webp" alt="Kara Milk Tea and Fu Coffee 1 kg packs" width="804" height="760" loading="lazy" />
           </figure>
           <div className="ws-ben">
-            {BENEFITS.map(({ Icon, t, d }) => <div key={t}><span><Icon size={20} /></span><div><h4>{t}</h4><p>{d}</p></div></div>)}
+            {BENEFITS.map(({ t, d }) => <div key={t}><div><h4>{t}</h4><p>{d}</p></div></div>)}
           </div>
         </div>
         <div className="ws-right">
@@ -269,7 +181,6 @@ export function Faq() {
           {FAQS.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}<Plus size={18} /></summary><p>{a}</p></details>)}
         </div>
         <aside className="fq-help">
-          <span><Chat size={22} /></span>
           <h3>Still have a question?</h3>
           <p>Call, WhatsApp or send us a message. Our team replies within one working day.</p>
           <Link to="/contact" className="zh-btn">Contact us <ArrowRight size={16} /></Link>
@@ -280,11 +191,6 @@ export function Faq() {
 }
 
 /* ---------------- Contact ---------------- */
-const CARDS = [
-  { Icon: Pin, t: 'Visit us', lines: [COMPANY.name, COMPANY.address] },
-  { Icon: Phone, t: 'Call or WhatsApp', lines: [COMPANY.phone, `WhatsApp: ${COMPANY.whatsapp}`] },
-  { Icon: Mail, t: 'Email us', lines: [COMPANY.email, 'We reply within one working day'] },
-];
 export function Contact({ hideHead }) {
   return (
     <Sec id="contact" hideHead={hideHead} no="07" label="Contact" tone="sage" title="Let's talk" sub="Questions about our products, a dealership or an order? We're happy to help.">
@@ -316,4 +222,3 @@ export function Contact({ hideHead }) {
   );
 }
 
-export { BENEFITS, DSTEPS, CARDS };
