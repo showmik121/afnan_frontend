@@ -10,6 +10,8 @@ const BITS = {
   'c-orange': ['g-orange-a', 'g-mint', 'g-orange-b'],
   'c-mango': ['g-mint', 'g-leaf-e', 'g-leaf-d'],
 };
+// Giant pale word behind the packs.
+const WORD = { tension: 'Kulfi', kara: 'Milk tea', fu: 'Coffee', 'c-orange': 'Orange', 'c-mango': 'Mango' };
 const N = PRODUCTS.length;
 const calm = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -37,8 +39,10 @@ export default function Hero() {
   return (
     <>
       <section className="hx" id="home" data-f={p.id}>
+        <span className="hx-word" key={`w-${p.id}`} aria-hidden="true">{WORD[p.id]}</span>
         <div className="cl-wrap hx-in">
           <div className="hx-copy">
+            <p className="hx-eye">Made in Gazipur</p>
             <h1>A happy cup in 30 seconds</h1>
             <p>Tea, coffee and fruit drinks in one small sachet. Just add water.</p>
             <div className="hx-cta">
@@ -68,7 +72,6 @@ export default function Hero() {
                 </button>
               );
             })}
-            <span className="hx-burst" aria-hidden="true"><b>Just add</b><b>water</b></span>
           </div>
         </div>
 
