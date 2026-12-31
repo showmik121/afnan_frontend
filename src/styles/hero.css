@@ -14,11 +14,11 @@
 .cl-btn.rim{background:transparent;border-color:currentColor;color:inherit}
 .cl-btn.sun:hover,.hx .cl-btn.rim:hover,.hx[data-f=kara] .cl-btn.sun:hover{background:#fff;border-color:#fff;color:var(--ink)}
 
-.hx-stage{--h:clamp(330px,94vw,440px);position:relative;height:calc(var(--h) + 26px);touch-action:pan-y}
+.hx-stage{--sx:38%;--rt:14deg;--h:clamp(330px,94vw,440px);position:relative;height:calc(var(--h) + 26px);touch-action:pan-y}
 .hx-pack{position:absolute;left:50%;top:24px;height:var(--h);width:calc(var(--h)*.259);margin-left:calc(var(--h)*-.13);padding:0;border:0;background:none;cursor:pointer;
-  transform-origin:50% 108%;transform:translateX(calc(var(--o)*38%)) rotate(calc(var(--o)*14deg)) scale(calc(1.04 - var(--a)*.09));transition:transform .7s cubic-bezier(.25,1.25,.4,1)}
+  transform-origin:50% 108%;transform:translateX(calc(var(--o)*var(--sx))) rotate(calc(var(--o)*var(--rt))) scale(calc(1.04 - var(--a)*.09));transition:transform .7s cubic-bezier(.25,1.25,.4,1)}
 .hx-pack img{display:block;width:100%;height:100%;filter:drop-shadow(0 14px 14px rgba(43,29,20,.28))}
-.hx-pack[aria-pressed=false]:hover{transform:translateX(calc(var(--o)*38%)) rotate(calc(var(--o)*14deg)) translateY(-14px) scale(calc(1.04 - var(--a)*.09))}
+.hx-pack[aria-pressed=false]:hover{transform:translateX(calc(var(--o)*var(--sx))) rotate(calc(var(--o)*var(--rt))) translateY(-14px) scale(calc(1.04 - var(--a)*.09))}
 .hx-pack:focus-visible{outline:3px solid var(--ht);outline-offset:4px;border-radius:8px}
 .hx-bits img{position:absolute;width:clamp(58px,8vw,118px);height:auto}
 .hx-bits img:nth-child(1){left:1%;top:4%;rotate:-18deg}

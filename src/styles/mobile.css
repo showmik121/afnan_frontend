@@ -120,3 +120,26 @@ form.panel h2{font:700 26px/1.2 var(--head)!important}
   .cl-line-t:hover .cl-line-packs{translate:none}
   .cl-btn:hover{transform:none;box-shadow:none}
 }
+
+/* hero on phones and tablets: the whole five-pack fan is sized from the screen width, so no pack is cut */
+@media(max-width:899px) and (orientation:portrait),(max-width:599px){
+  .hx-in{padding-top:28px;gap:10px;text-align:center;justify-items:center}
+  .hx-copy p:not(.hx-eye){margin-inline:auto;max-width:30ch;font-size:16.5px}
+  .hx h1{font-size:clamp(42px,13vw,84px);line-height:1}
+  .hx-cta{justify-content:center}
+  .hx-stage{--sx:33%;--rt:9deg;--h:min(calc((100vw - 28px)*.88),480px);width:100%;height:calc(var(--h) + 34px)}
+  .hx-pack{left:50%;top:18px}
+  .hx-bits img{width:clamp(44px,13vw,84px)}
+  .hx-bits img:nth-child(1){left:0;top:auto;bottom:16%}
+  .hx-bits img:nth-child(2){right:0;top:auto;bottom:22%}
+  .hx-bits img:nth-child(3){right:14%;bottom:0}
+  .hx-word{left:0;right:0;text-align:center;bottom:92px;font-size:25vw;line-height:.8}
+  .hx-bar{padding-top:8px;padding-bottom:24px}
+}
+@media(max-width:899px){.hx-word{display:none}}
+/* small laptops and landscape tablets: tighter fan so the outer packs stay inside the screen */
+@media(min-width:900px) and (max-width:1399px){
+  .hx-stage{--sx:32%;--rt:10deg;--h:clamp(340px,37vw,520px);height:calc(var(--h) + 44px)}
+  .hx-pack{left:50%}
+}
+@media(min-width:1400px){.hx-stage{height:calc(var(--h) + 50px)}}
