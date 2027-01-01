@@ -1,13 +1,9 @@
 [build]
   command = "npm run build"
-  publish = "client/dist"
+  publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
-
-[functions]
-  directory = "server/netlify/functions"
-  node_bundler = "esbuild"
 
 [[headers]]
   for = "/admin"
@@ -19,7 +15,7 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
-# The API function declares its own /api path; everything else is the single-page app.
+# Every address is the single-page app.
 [[redirects]]
   from = "/*"
   to = "/index.html"

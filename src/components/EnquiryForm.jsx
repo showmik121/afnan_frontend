@@ -1,3 +1,4 @@
+import { apiUrl } from '../data/apiUrl.js';
 import { useState } from 'react';
 import { useProducts } from '../data/catalogue.jsx';
 
@@ -31,7 +32,7 @@ export default function EnquiryForm({ dealer = false }) {
     row.hp_field = f.hp_field;
     setStatus('sending');
     try {
-      const res = await fetch(`/api/${formName}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(row) });
+      const res = await fetch(apiUrl(`/api/${formName}`), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(row) });
       if (res.status === 429) { setStatus('limited'); return; }
       if (!res.ok) throw new Error(res.status);
       setStatus('sent');

@@ -1,3 +1,4 @@
+import { apiUrl } from './apiUrl.js';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { COMPANY, ABOUT, FOUNDER, JOURNEY, CERTS } from './products.js';
 
@@ -16,7 +17,7 @@ export function SettingsProvider({ children }) {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/settings')
+    fetch(apiUrl('/api/settings'))
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status))))
       .then(({ settings }) => {
         if (active) setState({ ...DEFAULTS, ...settings, company: company({ ...DEFAULTS.company, ...settings.company }) });

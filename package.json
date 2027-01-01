@@ -1,24 +1,32 @@
 {
-  "name": "affan-food",
+  "name": "affan-food-frontend",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Affan Food & Beverage website: React client and API server",
-  "workspaces": [
-    "client",
-    "server"
-  ],
   "scripts": {
-    "dev": "concurrently -n server,client \"npm run dev -w server\" \"npm run dev -w client\"",
-    "build": "npm run build -w client",
-    "start": "npm start -w server",
-    "preview": "npm run preview -w client",
-    "test": "npm test --workspaces"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^31.1.0",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.9"
   },
+  "description": "Affan Food & Beverage website",
   "engines": {
-    "node": ">=22.22.2"
+    "node": ">=22"
   }
 }

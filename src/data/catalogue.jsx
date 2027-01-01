@@ -1,3 +1,4 @@
+import { apiUrl } from './apiUrl.js';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { PRODUCTS } from './products.js';
 
@@ -12,7 +13,7 @@ export function CatalogueProvider({ children }) {
   useEffect(() => {
     let active = true;
     const done = (products) => { if (active) setState({ products, loading: false }); };
-    fetch('/api/products')
+    fetch(apiUrl('/api/products'))
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status))))
       .then(({ products }) => done(Array.isArray(products) && products.length ? products : PRODUCTS))
       .catch(() => done(PRODUCTS));
