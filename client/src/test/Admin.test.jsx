@@ -38,10 +38,10 @@ describe('Admin', () => {
 
   it('opens the dashboard for an admin and signs out', async () => {
     auth.getSession.mockResolvedValue({ data: { session } });
-    answer(200, { user: { email: 'boss@affan.test', role: 'admin' } });
+    answer(200, { user: { email: 'boss@affan.test', role: 'admin' }, items: [], total: 0, page: 1, pageSize: 25 });
     open('/admin');
     expect(await screen.findByText('boss@affan.test')).toBeInTheDocument();
-    expect(fetch).toHaveBeenCalledWith('/api/admin/me', { headers: { Authorization: 'Bearer tok' } });
+    expect(fetch).toHaveBeenCalledWith('/api/admin/me', { method: 'GET', headers: { Authorization: 'Bearer tok' } });
     await userEvent.click(screen.getByRole('button', { name: 'Sign out' }));
     expect(await screen.findByRole('heading', { name: 'Admin sign in' })).toBeInTheDocument();
   });

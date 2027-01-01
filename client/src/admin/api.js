@@ -1,0 +1,10 @@
+// Calls to /api/admin with the signed-in user's token. Throws an Error that carries the HTTP status.
+export async function adminFetch(token, path, { method = 'GET', body } = {}) {
+  const res = await fetch(`/api/admin${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${token}`, ...(body && { 'Content-Type': 'application/json' }) },
+    ...(body && { body: JSON.stringify(body) }),
+  });
+  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+  return res.json();
+}

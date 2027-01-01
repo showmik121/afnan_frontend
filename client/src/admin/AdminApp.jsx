@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { supabase } from './supabaseClient.js';
 import Login from './Login.jsx';
@@ -26,7 +26,8 @@ export default function AdminApp() {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  const expire = () => { setNotice('Your session ended. Please sign in again.'); supabase.auth.signOut(); };
+  // Stable, so the inbox does not reload on every render.
+  const expire = useCallback(() => { setNotice('Your session ended. Please sign in again.'); supabase.auth.signOut(); }, []);
   const signOut = () => { setNotice(''); supabase.auth.signOut(); };
 
   if (session === undefined) return <main className="adm"><p role="status">Loading…</p></main>;

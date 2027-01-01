@@ -2,8 +2,9 @@ import { handleRequest } from '../../src/router.js';
 import { getSupabase, adminDeps } from '../../src/supabase.js';
 
 export default async (req) => {
+  const url = new URL(req.url);
   const { status, body } = await handleRequest(
-    { method: req.method, path: new URL(req.url).pathname, text: await req.text(), authorization: req.headers.get('authorization') },
+    { method: req.method, path: url.pathname, query: url.search, text: await req.text(), authorization: req.headers.get('authorization') },
     getSupabase,
     adminDeps,
   );

@@ -54,6 +54,9 @@ netlify.toml         # build and hosting settings
 `/admin` uses Supabase Auth. There is no sign-up page: create the user in the Supabase dashboard, then add
 them to `admin_users`. Admin routes (`/api/admin/*`) need that user's token.
 
+The inbox (new, contacted, closed, spam; notes; CSV export) needs migration `0005`. Messages are never
+deleted from the app: mark them as spam.
+
 The server needs `SUPABASE_SECRET_KEY`: set it in Netlify, and in `server/.env` for local runs.
 
 ## Before going live
