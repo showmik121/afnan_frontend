@@ -16,7 +16,7 @@ export default function Footer() {
           </div>
         </div>
         <nav aria-label="Company">
-          <h4>Company</h4>
+          <h4>Information</h4>
           <Link to="/about">About us</Link>
           <Link to="/mission">Mission &amp; vision</Link>
           <Link to="/quality">Licences &amp; certificates</Link>
@@ -25,8 +25,9 @@ export default function Footer() {
           <Link to="/contact">Contact us</Link>
         </nav>
         <nav aria-label="Products">
-          <h4>Products</h4>
+          <h4>Shop by</h4>
           {PRODUCTS.map((p) => <Link key={p.id} to={`/products/${p.id}`}>{p.name}</Link>)}
+          <Link to="/products?cat=bulk">1 kg packs</Link>
         </nav>
         <div>
           <h4>Get in touch</h4>

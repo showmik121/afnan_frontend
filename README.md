@@ -12,7 +12,7 @@ Built with **React 18 + Vite 5 + React Router 6**. No UI framework — hand-writ
 | `/` | One-page scrolling site: Home, Our story, Products (details), Mission & vision, How to make, Wholesale, FAQ, Contact |
 
 Section anchors: `/#home`, `/#story`, `/#products`, `/#mission`, `/#how`, `/#wholesale`, `/#faq`, `/#contact`.
-There is no cart or checkout — visitors enquire through the contact and dealer forms.
+Visitors add packs to a cart (kept in the browser) and send the order from `/checkout`. Orders are saved to `contact_messages` with the topic "Website order"; no payment is taken on the site.
 All images are local: real pack photos in `client/public/img`, the hero art (`hero-bg.webp`, `hero-ring.webp`) and the logo in `client/public/brand`. No external image hosts.
 
 Old URLs (`/shop`, `/about`, `/cart`, `/wholesale`, `/faq`, …) redirect to the matching section.

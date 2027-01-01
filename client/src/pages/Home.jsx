@@ -1,133 +1,70 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from '../components/Icons.jsx';
-import Hero from '../components/Hero.jsx';
-import ProductCard from '../components/ProductCard.jsx';
-import { COMPANY, PRODUCTS, CATEGORY_LABEL } from '../data/products.js';
+import Banner from '../components/Banner.jsx';
+import { Row, SkuCard, WideCard } from '../components/Shop.jsx';
+import { PRODUCTS, SKUS, byId, skuOf } from '../data/products.js';
 import useReveal from '../hooks/useReveal.js';
-import { HowTo, STATS, CARDS } from './sections.jsx';
+import { HowTo } from './sections.jsx';
 
-const LINES = [
-  ['tea', 'Milk tea and kulfi tea'],
-  ['coffee', '3 in 1 coffee'],
-  ['drink', 'Orange and mango drinks'],
+const CATS = [
+  ['Milk tea', '/products/kara', 'kara'], ['Kulfi tea', '/products/tension', 'tension'], ['Coffee', '/products?cat=coffee', 'fu'],
+  ['Orange drink', '/products/c-orange', 'c-orange'], ['Mango drink', '/products/c-mango', 'c-mango'], ['1 kg packs', '/products?cat=bulk', 'kara-1kg'],
 ];
-function Lines() {
-  return (
-    <section className="cl-sec tight" id="lines">
-      <div className="cl-wrap">
-        <div className="cl-lines">
-          {LINES.map(([c, d]) => (
-            <Link key={c} to="/products" className="cl-line-t" data-c={c}>
-              <span className="cl-line-packs" aria-hidden="true">{PRODUCTS.filter((p) => p.cat === c).map((p) => <img key={p.id} src={`/img/${p.img}.webp`} alt="" loading="lazy" />)}</span>
-              <span className="cl-line-tx"><b>{CATEGORY_LABEL[c]}</b><small>{d}</small><i>Discover <ArrowRight size={14} /></i></span>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Products() {
-  return (
-    <section className="cl-sec" id="products">
-      <div className="cl-wrap">
-        <header className="cl-head">
-          <h2 className="cl-h2">Our products</h2>
-          <p>Five premixes. Pick one to see what is inside and how to make it.</p>
-        </header>
-        <div className="cl-grid five rail">
-          {PRODUCTS.map((p) => <ProductCard key={p.id} p={p} />)}
-        </div>
-        <div className="cl-center"><Link to="/products" className="cl-btn ghost">View all products</Link></div>
-      </div>
-    </section>
-  );
-}
-
-function About() {
-  return (
-    <section className="cl-sec" id="about">
-      <div className="cl-wrap cl-split">
-        <img className="cl-photo" src="/img/couple.webp" alt="A couple relaxing at home on the sofa with cups of tea and coffee made from Affan premix sachets" width="1344" height="756" loading="lazy" />
-        <div>
-          <span className="cl-kicker">Who we are</span>
-          <h2 className="cl-h2 left">A good cup should be easy.</h2>
-          <p className="cl-lead"><strong>{COMPANY.name}</strong> manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur. One sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water.</p>
-          <ul className="cl-stats">
-            {STATS.map((s) => <li key={s.l}><b>{s.n}</b><span>{s.l}</span></li>)}
-          </ul>
-          <Link to="/about" className="cl-link">More about us <ArrowRight size={16} /></Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Trust() {
-  return (
-    <section className="cl-sec tight" id="trust">
-      <div className="cl-wrap cl-trust">
-        <h2>Licensed. Certified.</h2>
-        <ul>{['Trade Licence', 'Company TIN', 'VAT (BIN)', 'BSTI Certification'].map((t) => <li key={t}>{t}</li>)}</ul>
-        <Link to="/quality" className="cl-link">See certificates <ArrowRight size={16} /></Link>
-      </div>
-    </section>
-  );
-}
-
-function Wholesale() {
-  return (
-    <section className="cl-sec" id="wholesale">
-      <div className="cl-wrap cl-two">
-        <article className="cl-panel">
-          <span className="cl-kicker">For you</span>
-          <h2>At home or in the office</h2>
-          <p>Single-cup sachets of 10 to 20 g. Tear, pour, stir and your cup is ready.</p>
-          <Link to="/products" className="cl-btn">Discover products</Link>
-        </article>
-        <article className="cl-panel dark">
-          <span className="cl-kicker">For your shop</span>
-          <h2>Sell Affan in your shop or stall</h2>
-          <p>Dealer prices on sachets and on Kara and Fu 1 kg packs.</p>
-          <Link to="/wholesale" className="cl-btn light">Become a dealer</Link>
-        </article>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section className="cl-sec alt" id="contact">
-      <div className="cl-wrap">
-        <header className="cl-head">
-          <h2 className="cl-h2">Let&apos;s talk</h2>
-          <p>Questions about our products, a dealership or an order? We are happy to help.</p>
-        </header>
-        <div className="cl-contact">
-          {CARDS.map(({ Icon, t, lines }) => (
-            <div key={t}><span><Icon size={20} /></span><div><h4>{t}</h4>{lines.map((l) => <p key={l}>{l}</p>)}</div></div>
-          ))}
-        </div>
-        <div className="cl-center"><Link to="/contact" className="cl-btn">Contact us and FAQ</Link></div>
-      </div>
-    </section>
-  );
-}
+const PICKS = ['tension-14', 'kara-14', 'fu-14', 'c-orange-10'];
+const BRANDS = [['tension', 'Tension'], ['kara', 'Kara'], ['fu', 'Fu'], ['c-orange', 'C']];
+const sachets = (...cats) => SKUS.filter(({ p, s }) => cats.includes(p.cat) && !s.bulk);
 
 export default function Home() {
   useReveal([]);
   return (
-    <>
-      <Hero />
-      <Lines />
-      <Products />
+    <div className="sh-home">
+      <Banner />
+
+      <section className="sh-sec" id="categories">
+        <div className="cl-wrap">
+          <h2 className="sh-title">Featured categories</h2>
+          <div className="sh-cats">
+            {CATS.map(([t, to, img]) => <Link key={t} to={to}><span><img src={`/img/${img}.webp`} alt="" loading="lazy" /></span>{t}</Link>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="sh-sec" id="products">
+        <div className="cl-wrap">
+          <h2 className="sh-title">Our top picks</h2>
+          <div className="sh-wides">{PICKS.map((k) => <WideCard key={k} sku={skuOf(k)} photo={skuOf(k).p.scene} />)}</div>
+        </div>
+      </section>
+
+      <section className="sh-sec" id="brands">
+        <div className="cl-wrap">
+          <h2 className="sh-title">Our brands</h2>
+          <div className="sh-brands">
+            {BRANDS.map(([id, n]) => <Link key={id} to={n === 'C' ? '/products?cat=drink' : `/products/${id}`}><b lang="bn">{byId(id).bnBrand}</b><span>{n}</span></Link>)}
+          </div>
+        </div>
+      </section>
+
+      <Row title="Milk tea and kulfi tea" to="/products?cat=tea">{sachets('tea').map((k) => <SkuCard key={k.key} sku={k} />)}</Row>
+
+      <section className="sh-sec" id="bulk">
+        <div className="cl-wrap">
+          <header className="sh-head"><h2>1 kg packs</h2><span><Link to="/products?cat=bulk">View all</Link></span></header>
+          <div className="sh-wides">{SKUS.filter(({ s }) => s.bulk).map((k) => <WideCard key={k.key} sku={k} />)}</div>
+        </div>
+      </section>
+
+      <Row title="Coffee and fruit drinks" to="/products">{sachets('coffee', 'drink').map((k) => <SkuCard key={k.key} sku={k} />)}</Row>
+
+      <section className="sh-sec" id="wholesale">
+        <div className="cl-wrap">
+          <div className="sh-strip">
+            <div><h2>Sell Affan in your shop or stall</h2><p>Dealer prices on all {PRODUCTS.length} products and on 1 kg bags.</p></div>
+            <Link to="/wholesale" className="cl-btn">Become a dealer</Link>
+          </div>
+        </div>
+      </section>
+
       <HowTo />
-      <About />
-      <Trust />
-      <Wholesale />
-      <Contact />
-    </>
+    </div>
   );
 }

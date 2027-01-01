@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App.jsx';
@@ -9,7 +9,7 @@ describe('Home page', () => {
   it('renders the hero headline and main sections', () => {
     mount();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/happy cup/i);
-    for (const id of ['about', 'products', 'how', 'wholesale', 'contact', 'lines', 'trust']) {
+    for (const id of ['categories', 'products', 'brands', 'bulk', 'wholesale', 'how']) {
       expect(document.getElementById(id), `#${id}`).toBeTruthy();
     }
   });
@@ -32,10 +32,31 @@ describe('Home page', () => {
     }
   });
 
-  it('switches the hero flavour when a pack is picked', () => {
+  it('adds a pack to the cart and sends the order', async () => {
+    localStorage.clear();
+    globalThis.fetch = vi.fn().mockResolvedValue({ ok: true });
     mount();
-    fireEvent.click(screen.getByRole('button', { name: 'Show C Mango Drink' }));
-    expect(document.querySelector('.hx').dataset.f).toBe('c-mango');
-    expect(screen.getByRole('button', { name: 'Show C Mango Drink' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Add Kara Milk Tea 12 g sachet to cart' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'One more Kara Milk Tea 12 g sachet' })[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'Open cart, 2 items' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Place order' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Place order' }));
+    expect(screen.getByText('Please enter your delivery address')).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Rahim' } });
+    fireEvent.change(screen.getByLabelText('Mobile number'), { target: { value: '01712345678' } });
+    fireEvent.change(screen.getByLabelText('Delivery address'), { target: { value: 'Kapasia' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Place order' }));
+    expect(await screen.findByRole('heading', { name: 'We got your order' })).toBeInTheDocument();
+    const body = JSON.parse(fetch.mock.calls[0][1].body);
+    expect(body).toMatchObject({ name: 'Rahim', phone: '01712345678', topic: 'Website order', subject: '2 items, ৳20' });
+    expect(body.msg).toContain('2 x Kara Milk Tea (12 g sachet) = ৳20');
+    expect(localStorage.getItem('affan-cart')).toBe('{}');
+  });
+
+  it('search finds packs by name and size', () => {
+    mount();
+    fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'fu 1 kg' } });
+    expect(document.querySelectorAll('.sh-search li a')).toHaveLength(1);
   });
 });

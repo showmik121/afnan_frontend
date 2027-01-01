@@ -1,16 +1,18 @@
-import { useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
-import ProductCard from '../components/ProductCard.jsx';
-import { PRODUCTS, CATEGORY_LABEL, byId, imgFor, sizeLabel, tk } from '../data/products.js';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { AddButton, BuyNow, SkuCard } from '../components/Shop.jsx';
+import { PRODUCTS, CATEGORY_LABEL, byId, skuOf, imgFor, sizeLabel, tk } from '../data/products.js';
 
 const packLabel = (z) => (z.bulk ? '1 kg' : `${z.g} g`);
 
 export default function ProductDetail() {
   const { id } = useParams();
   const p = byId(id);
-  const [si, setSi] = useState(0);
+  const [sp, setSp] = useSearchParams();
   if (!p) return <Navigate to="/products" replace />;
-  const s = p.sizes[Math.min(si, p.sizes.length - 1)];
+  const si = Math.max(0, p.sizes.findIndex((z) => String(z.g) === sp.get('size')));
+  const setSi = (i) => setSp({ size: p.sizes[i].g }, { replace: true, preventScrollReset: true });
+  const s = p.sizes[si];
+  const sku = skuOf(`${p.id}-${s.g}`);
   const steps = s.bulk
     ? ['Take one level serving, about 12 to 20 g.', 'Add hot water to a cup and mix in the serving.', 'Stir well and enjoy.']
     : ['Pour the sachet into a cup.', `Add ${s.ml} ml ${s.hot ? 'hot ' : ''}water.`, 'Stir well and enjoy.'];
@@ -62,10 +64,9 @@ export default function ProductDetail() {
                 <span>MRP, {sizeLabel(s)}. {s.bulk ? 'About 50 to 83 cups.' : `Makes 1 cup, ${s.ml} ml.`}</span>
               </div>
               <div className="cl-pd-cta">
-                <Link to="/contact" className="cl-btn">Enquire about this</Link>
-                <Link to="/wholesale" className="cl-btn ghost">For your shop</Link>
+                <AddButton sku={sku} /><BuyNow sku={sku} />
               </div>
-              <p className="cl-note">Sample prices. The final MRP is printed on every pack.</p>
+              <p className="cl-note">Sample prices. The final MRP is printed on every pack. <Link to="/wholesale">Buying for a shop?</Link></p>
             </div>
           </div>
 
@@ -105,9 +106,7 @@ export default function ProductDetail() {
       <section className="cl-sec alt">
         <div className="cl-wrap">
           <h2 className="cl-h2">You may also like</h2>
-          <div className="cl-grid four">
-            {more.map((x) => <ProductCard key={x.id} p={x} />)}
-          </div>
+          <div className="sh-grid">{more.map((x) => <SkuCard key={x.id} sku={skuOf(`${x.id}-${x.sizes[0].g}`)} />)}</div>
         </div>
       </section>
     </div>

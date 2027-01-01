@@ -135,4 +135,13 @@ export const tk = (n) => '৳' + Number(n).toLocaleString('en-IN');
 export const SKUS = PRODUCTS.flatMap((p) => p.sizes.map((s) => ({ p, s, key: `${p.id}-${s.g}` })));
 export const skuOf = (key) => SKUS.find((x) => x.key === key);
 
+// Every word of the query has to appear in the pack's English or Bangla details.
+export const findSkus = (q) => {
+  const words = q.toLowerCase().trim().split(/\s+/);
+  return SKUS.filter(({ p, s }) => {
+    const text = `${p.name} ${p.brand} ${p.bn} ${p.type} ${p.cat} ${sizeLabel(s)}`.toLowerCase();
+    return words.every((w) => text.includes(w));
+  });
+};
+
 export const CATEGORY_LABEL = { tea: 'Tea', coffee: 'Coffee', drink: 'Flavoured drink' };

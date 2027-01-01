@@ -8,8 +8,6 @@ body :is(.sx-white,.sx-paper,.sx-cream) .sx-head h2,.cl-sec:has(.cl-grid.four) .
 .btn-navy:hover,.btn-primary:hover,.zh-btn:not(.ghost):hover,form button[type=submit]:hover,.more:hover{background:var(--sun)!important;border-color:var(--sun)!important;color:var(--ink)!important}
 .cl-btn.ghost,.ap-ghost{color:var(--ink)!important;border-color:var(--ink)!important}
 .cl-btn.ghost:hover,.ap-ghost:hover{background:#F3CDB3!important;color:var(--ink)!important}
-.hx .cl-btn.sun{background:#F3CDB3;border-color:#F3CDB3;color:var(--ink)}
-.hx-name:hover{background:var(--sun);color:var(--ink)}
 .cl-card .cl-btn{background:#fff;border-color:#fff;color:var(--ink)}
 .cl-card:hover .cl-btn{background:#F3CDB3;border-color:#F3CDB3;color:var(--ink)}
 .cl-panel:not(.dark) .cl-btn{background:#F3CDB3;border-color:#F3CDB3}

@@ -25,25 +25,6 @@ body form.panel h2{font-size:30px!important}
 .cl-nav-a.on::after,.cl-nav-a:hover::after{background:var(--straw)!important}
 
 /* hero: warm gradient per flavour, huge pale word behind the packs */
-.hx{--ac:var(--straw);--hb:#F7E1DD;--h2:#EFC9C3;background:linear-gradient(170deg,var(--hb),var(--h2))}
-.hx[data-f=kara]{--ac:var(--rasp);--hb:#F8E1E0;--h2:#EEC3CC}
-.hx[data-f=fu]{--ac:var(--straw);--hb:#F7E1DD;--h2:#EBBDB8}
-.hx[data-f=c-orange]{--ac:var(--pump);--hb:#F9DFCF;--h2:#EDBE9B}
-.hx[data-f=c-mango]{--ac:var(--pump);--hb:#F9E3CC;--h2:#EFC695}
-.hx-in,.hx-bar{position:relative}
-.hx-in{z-index:2}
-.hx-word{position:absolute;z-index:1;right:-1vw;bottom:5%;font:400 clamp(110px,27vw,430px)/.8 var(--disp);letter-spacing:-.02em;white-space:nowrap;color:var(--ac);opacity:.13;pointer-events:none}
-.hx h1{letter-spacing:-.015em}
-.hx-eye{margin:0 0 14px!important;max-width:none!important}
-.hx-copy p:not(.hx-eye){font-weight:400;color:#5C483D}
-.hx-name{background:#FBF3EE;font:600 14.5px var(--head)}
-.hx-name:hover{background:var(--ink);color:#FBF3EE}
-.hx-ctl button{border-width:1.5px}
-.hx-ctl button:hover{background:var(--ink);border-color:var(--ink);color:#FBF3EE}
-.hx-bar{padding-bottom:28px}
-.mq,.hx:not([data-f=tension])+.mq{background:transparent;color:var(--straw);padding:14px 0 6px}
-.mq span{text-transform:uppercase;font-size:clamp(34px,5vw,70px)}
-.mq i{width:.2em;height:.2em;background:var(--pump)}
 
 /* tiles and cards sit on cream; the category sets the accent */
 .cl-line-t[data-c=tea]{--a:var(--straw-x);background:linear-gradient(150deg,#F4CBC7,#EBB3AF)}

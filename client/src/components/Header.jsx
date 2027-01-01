@@ -1,110 +1,115 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Close, Menu, Search } from './Icons.jsx';
-import { PRODUCTS, CATEGORY_LABEL, imgFor } from '../data/products.js';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Bag, ChevronDown, Close, Menu, Phone, Search, Store } from './Icons.jsx';
+import { PRODUCTS, findSkus, imgFor, sizeLabel, tk } from '../data/products.js';
+import { useCart } from '../context/Cart.jsx';
 
-export const NAV = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/products', label: 'Products', menu: true },
+const SHOP = [
+  { to: '/products', label: 'All products' },
+  { to: '/products?cat=tea', label: 'Tea', cat: 'tea' },
+  { to: '/products?cat=coffee', label: 'Coffee' },
+  { to: '/products?cat=drink', label: 'Fruit drinks', cat: 'drink' },
+  { to: '/products?cat=bulk', label: '1 kg packs' },
+];
+const MORE = [
+  { to: '/about', label: 'About us' },
   { to: '/mission', label: 'Mission & vision' },
   { to: '/quality', label: 'Certificates' },
-  { to: '/wholesale', label: 'Wholesale' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/contact#faq', label: 'FAQ' },
 ];
-const LINES = ['tea', 'coffee', 'drink'];
+const COMPANY_NAV = [{ to: '/about', label: 'About' }, { to: '/mission', label: 'Mission & vision' }, { to: '/quality', label: 'Certificates' }];
 
-function Brand() {
+const Brand = () => <Link to="/" className="sh-brand" aria-label="Affan Food & Beverage, home"><img src="/brand/logo-horizontal.webp" alt="Affan Food & Beverage" /></Link>;
+
+function SearchBox() {
+  const [q, setQ] = useState('');
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  const go = useNavigate();
+  const loc = useLocation();
+  const hits = q.trim() ? findSkus(q).slice(0, 6) : [];
+  useEffect(() => { setOpen(false); }, [loc]);
+  useEffect(() => {
+    const out = (e) => { if (!box.current?.contains(e.target)) setOpen(false); };
+    document.addEventListener('pointerdown', out);
+    return () => document.removeEventListener('pointerdown', out);
+  }, []);
   return (
-    <Link to="/" className="cl-brand" aria-label="Affan Food & Beverage, home">
-      <img src="/brand/logo-horizontal.webp" alt="Affan Food & Beverage" />
-    </Link>
+    <form className="sh-search" role="search" ref={box} onSubmit={(e) => { e.preventDefault(); if (q.trim()) go(`/products?q=${encodeURIComponent(q.trim())}`); }} onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }}>
+      <input id="site-search" type="search" autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} placeholder="Search products" aria-label="Search products" />
+      <button aria-label="Search"><Search size={20} /></button>
+      {open && q.trim() && (
+        <ul>
+          {hits.map(({ p, s, key }) => <li key={key}><Link to={`/products/${p.id}?size=${s.g}`}><img src={imgFor(p, s)} alt="" /><span>{p.name}<small>{sizeLabel(s)}</small></span><b>{tk(s.price)}</b></Link></li>)}
+          {!hits.length && <li className="none">No product found</li>}
+        </ul>
+      )}
+    </form>
   );
 }
 
 export default function Header() {
   const [menu, setMenu] = useState(false);
-  const [find, setFind] = useState(false);
-  const [q, setQ] = useState('');
-  const { pathname } = useLocation();
-  const box = useRef(null);
-  const hits = PRODUCTS.filter((p) => `${p.name} ${p.brand} ${p.bn}`.toLowerCase().includes(q.trim().toLowerCase()));
-
+  const { count, setOpen } = useCart();
+  const loc = useLocation();
+  const here = loc.pathname + loc.search;
+  useEffect(() => { setMenu(false); }, [loc]);
   useEffect(() => {
-    if (!find) return undefined;
-    const off = (e) => { if (e.key === 'Escape') setFind(false); };
-    const out = (e) => { if (box.current && !box.current.contains(e.target) && !e.target.closest('.cl-search-btn')) setFind(false); };
-    document.addEventListener('keydown', off); document.addEventListener('mousedown', out); document.addEventListener('touchstart', out);
-    return () => { document.removeEventListener('keydown', off); document.removeEventListener('mousedown', out); document.removeEventListener('touchstart', out); };
-  }, [find]);
-  useEffect(() => { document.body.style.overflow = menu ? 'hidden' : ''; }, [menu]);
-  useEffect(() => { setMenu(false); setFind(false); }, [pathname]);
+    if (!menu) return undefined;
+    document.body.style.overflow = 'hidden';
+    const esc = (e) => { if (e.key === 'Escape') setMenu(false); };
+    document.addEventListener('keydown', esc);
+    return () => { document.body.style.overflow = ''; document.removeEventListener('keydown', esc); };
+  }, [menu]);
+  const focusSearch = () => { window.scrollTo({ top: 0 }); document.getElementById('site-search')?.focus(); };
 
   return (
     <>
-      <header className="cl-hdr">
-        <div className="cl-hdr-in">
+      <header className="sh-top">
+        <div className="cl-wrap">
           <Brand />
-          <nav aria-label="Main" className="cl-nav">
-            {NAV.map((n) => (
-              <div key={n.to} className={`cl-nav-i${n.menu ? ' has-dd' : ''}`}>
-                <NavLink to={n.to} end={n.to === '/'} className={({ isActive }) => `cl-nav-a${isActive ? ' on' : ''}`}>{n.label}</NavLink>
-                {n.menu && (
-                  <div className="cl-dd">
-                    {LINES.map((l) => (
-                      <div key={l}>
-                        <b>{CATEGORY_LABEL[l]}</b>
-                        {PRODUCTS.filter((p) => p.cat === l).map((p) => <Link key={p.id} to={`/products/${p.id}`}>{p.name}</Link>)}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </nav>
-          <div className="cl-hdr-r">
-            <button className="cl-ic cl-search-btn" onClick={() => { setFind((v) => !v); setQ(''); }} aria-label="Search products" aria-expanded={find}><Search size={18} /></button>
-            <Link to="/contact" className="cl-btn cl-hdr-cta">Enquire</Link>
-            <button className="cl-ic cl-menu-btn" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={20} /></button>
+          <SearchBox />
+          <div className="sh-icons">
+            <Link to="/wholesale"><Store size={23} />Wholesale</Link>
+            <Link to="/contact"><Phone size={23} />Contact</Link>
+            <button type="button" onClick={() => setOpen(true)}><Bag size={23} /><i>{count}</i>Cart</button>
+            <div className="sh-more"><button type="button" aria-haspopup="true"><Menu size={23} />More</button><div>{MORE.map((m) => <Link key={m.to} to={m.to}>{m.label}</Link>)}</div></div>
           </div>
         </div>
-        {find && (
-          <div className="cl-find">
-            <div className="cl-find-in" ref={box} role="dialog" aria-label="Search products">
-              <div className="cl-find-box"><Search size={18} /><input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products: Tension, Kara, Fu…" aria-label="Search products" /></div>
-              <ul>
-                {hits.map((p) => (
-                  <li key={p.id}>
-                    <Link to={`/products/${p.id}`} onClick={() => setFind(false)}>
-                      <img src={imgFor(p)} alt="" /><span><b>{p.name}</b><small>{p.type}</small></span>
-                    </Link>
-                  </li>
-                ))}
-                {!hits.length && <li className="none">No product found. <Link to="/contact" onClick={() => setFind(false)}>Ask us</Link></li>}
-              </ul>
-            </div>
-          </div>
-        )}
       </header>
 
-      <div className={`cl-m${menu ? ' open' : ''}`} aria-hidden={!menu}>
-        <div className="cl-m-h">
-          <Brand />
-          <button className="cl-ic" onClick={() => setMenu(false)} aria-label="Close menu"><Close size={20} /></button>
-        </div>
-        <nav className="cl-m-b" aria-label="Mobile">
-          {NAV.map((n) => (
-            <div key={n.to}>
-              <NavLink to={n.to} end={n.to === '/'} onClick={() => setMenu(false)}>{n.label}</NavLink>
-              {n.menu && PRODUCTS.map((p) => <Link key={p.id} className="sub" to={`/products/${p.id}`} onClick={() => setMenu(false)}>{p.name}</Link>)}
-            </div>
+      <nav className="sh-nav" aria-label="Main">
+        <ul className="cl-wrap">
+          {SHOP.map((n) => (
+            <li key={n.to}>
+              <Link to={n.to} className={here === n.to ? 'on' : ''}>{n.label}{n.cat && <ChevronDown size={15} />}</Link>
+              {n.cat && <div>{PRODUCTS.filter((p) => p.cat === n.cat).map((p) => <Link key={p.id} to={`/products/${p.id}`}>{p.name}</Link>)}</div>}
+            </li>
           ))}
-        </nav>
-        <div className="cl-m-f">
-          <Link to="/contact" onClick={() => setMenu(false)} className="cl-btn">Enquire</Link>
-          <Link to="/wholesale" onClick={() => setMenu(false)} className="cl-btn ghost">Become a dealer</Link>
+          <li className="gap" />
+          {COMPANY_NAV.map((n) => <li key={n.to}><NavLink to={n.to} className={({ isActive }) => (isActive ? 'on' : '')}>{n.label}</NavLink></li>)}
+        </ul>
+      </nav>
+
+      {menu && (
+        <div className="sh-menu" role="dialog" aria-modal="true" aria-label="Menu">
+          <header><Brand /><button type="button" onClick={() => setMenu(false)} aria-label="Close menu"><Close size={22} /></button></header>
+          <div>
+            <h2>Shop</h2>
+            {SHOP.map((n) => <Link key={n.to} to={n.to}>{n.label}</Link>)}
+            <h2>Affan</h2>
+            {[{ to: '/wholesale', label: 'Wholesale' }, ...MORE, { to: '/contact', label: 'Contact' }].map((n) => <Link key={n.to} to={n.to}>{n.label}</Link>)}
+          </div>
         </div>
-      </div>
+      )}
+
+      <nav className="sh-tabs" aria-label="Quick links">
+        <NavLink to="/" end><Store size={21} />Home</NavLink>
+        <button type="button" onClick={() => setMenu(true)}><Menu size={21} />Menu</button>
+        <button type="button" className="mid" onClick={() => { setMenu(false); setOpen(true); }}><Bag size={22} /><i>{count}</i>Cart</button>
+        <button type="button" onClick={() => { setMenu(false); focusSearch(); }}><Search size={21} />Search</button>
+        <NavLink to="/contact"><Phone size={21} />Contact</NavLink>
+      </nav>
     </>
   );
 }

@@ -2,6 +2,9 @@ import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
+import { CartDrawer } from './components/Shop.jsx';
+import { CartProvider } from './context/Cart.jsx';
+import Checkout from './pages/Checkout.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import ProductsPage from './pages/ProductsPage.jsx';
@@ -15,7 +18,7 @@ import NotFound from './pages/NotFound.jsx';
 // Old URLs now point at the matching page.
 const MOVED = {
   '/shop': '/products', '/certificates': '/quality', '/licenses': '/quality', '/brands': '/products', '/faq': '/contact#faq',
-  '/cart': '/', '/checkout': '/',
+  '/cart': '/checkout',
 };
 
 export default function App() {
@@ -29,7 +32,7 @@ export default function App() {
   }, [pathname, hash]);
 
   return (
-    <>
+    <CartProvider>
       <Header />
       <main>
         <Routes>
@@ -37,6 +40,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/:id" element={<ProductDetail />} />
+          <Route path="/checkout" element={<Checkout />} />
           <Route path="/mission" element={<MissionPage />} />
           <Route path="/wholesale" element={<WholesalePage />} />
           <Route path="/contact" element={<ContactPage />} />
@@ -49,6 +53,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-    </>
+      <CartDrawer />
+    </CartProvider>
   );
 }

@@ -1,34 +1,37 @@
 import { useState } from 'react';
-import { Navigate, useSearchParams } from 'react-router-dom';
-import PageHead from '../components/PageHead.jsx';
-import ProductCard from '../components/ProductCard.jsx';
-import useReveal from '../hooks/useReveal.js';
-import { PRODUCTS } from '../data/products.js';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { SkuCard } from '../components/Shop.jsx';
+import { PRODUCTS, SKUS, findSkus } from '../data/products.js';
 
-const CATS = [['all', 'All'], ['tea', 'Tea'], ['coffee', 'Coffee'], ['drink', 'Drinks']];
+const CATS = [['', 'All products'], ['tea', 'Tea'], ['coffee', 'Coffee'], ['drink', 'Fruit drinks'], ['bulk', '1 kg packs']];
+const SORT = { '': null, low: (a, b) => a.s.price - b.s.price, high: (a, b) => b.s.price - a.s.price };
 
 export default function ProductsPage() {
-  useReveal([]);
   const [sp] = useSearchParams();
-  const [cat, setCat] = useState('all');
+  const [sort, setSort] = useState('');
   const old = sp.get('p');
   if (old && PRODUCTS.some((x) => x.id === old)) return <Navigate to={`/products/${old}`} replace />;
-  const shown = PRODUCTS.filter((x) => cat === 'all' || x.cat === cat);
+  const q = (sp.get('q') || '').trim();
+  const cat = CATS.some(([k]) => k === sp.get('cat')) ? sp.get('cat') : '';
+  let shown = q ? findSkus(q) : SKUS.filter(({ p, s }) => !cat || (cat === 'bulk' ? s.bulk : p.cat === cat));
+  if (SORT[sort]) shown = [...shown].sort(SORT[sort]);
+  const title = q ? `Results for “${q}”` : cat ? CATS.find(([k]) => k === cat)[1] : 'Our products';
+
   return (
-    <div className="page">
-      <PageHead title="Our products" sub="Tea, coffee and fruit drinks in a sachet. Choose one to see what is inside and how to make it." crumb={false} />
-      <section className="cl-sec" id="products">
-        <div className="cl-wrap">
-          <div className="cl-filter" role="group" aria-label="Filter by type">
-            {CATS.map(([k, l]) => (
-              <button key={k} className={cat === k ? 'on' : ''} aria-pressed={cat === k} onClick={() => setCat(k)}>{l}</button>
-            ))}
-          </div>
-          <div className="cl-grid">
-            {shown.map((p) => <ProductCard key={p.id} p={p} />)}
-          </div>
-        </div>
-      </section>
+    <div className="page cl-wrap sh-list" id="products">
+      <nav aria-label="Categories">
+        <h2>Categories</h2>
+        {CATS.map(([k, l]) => <Link key={l} to={k ? `/products?cat=${k}` : '/products'} className={!q && k === cat ? 'on' : ''} aria-current={!q && k === cat ? 'page' : undefined}>{l}</Link>)}
+      </nav>
+      <div>
+        <header>
+          <h1>{title}</h1>
+          <label>Sort by <select value={sort} onChange={(e) => setSort(e.target.value)}><option value="">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
+        </header>
+        {shown.length
+          ? <div className="sh-grid">{shown.map((k) => <SkuCard key={k.key} sku={k} />)}</div>
+          : <p className="sh-empty">Nothing matches “{q}”. Try Tension, Kara, Fu, orange or mango, or <Link to="/contact">ask us</Link>.</p>}
+      </div>
     </div>
   );
 }
