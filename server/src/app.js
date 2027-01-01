@@ -1,15 +1,16 @@
 import express from 'express';
 import { handleRequest, tooLarge, MAX_BODY_BYTES } from './router.js';
 import { fail } from './http.js';
+import { adminDeps as supabaseAdminDeps } from './supabase.js';
 
-export function createApp(getDb) {
+export function createApp(getDb, adminDeps = supabaseAdminDeps) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.text({ type: () => true, limit: MAX_BODY_BYTES }));
 
   app.use(async (req, res) => {
     const text = typeof req.body === 'string' ? req.body : '';
-    const result = await handleRequest({ method: req.method, path: req.path, text }, getDb);
+    const result = await handleRequest({ method: req.method, path: req.path, text, authorization: req.get('authorization') }, getDb, adminDeps);
     res.status(result.status).json(result.body);
   });
 

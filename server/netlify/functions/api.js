@@ -11,6 +11,6 @@ export default async (req) => {
 
 // Netlify answers 429 by itself once one IP passes the limit.
 export const config = {
-  path: '/api/*',
+  path: ['/api/contact', '/api/dealer'],
   rateLimit: { windowLimit: 5, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 };

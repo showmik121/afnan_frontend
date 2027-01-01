@@ -9,6 +9,16 @@
   directory = "server/netlify/functions"
   node_bundler = "esbuild"
 
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # The API function declares its own /api path; everything else is the single-page app.
 [[redirects]]
   from = "/*"

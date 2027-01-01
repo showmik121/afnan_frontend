@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -11,6 +11,9 @@ import WholesalePage from './pages/WholesalePage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import Quality from './pages/Quality.jsx';
 import NotFound from './pages/NotFound.jsx';
+
+// Loaded on demand, so visitors never download the admin code.
+const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
 
 // Old URLs now point at the matching page.
 const MOVED = {
@@ -27,6 +30,15 @@ export default function App() {
     }
     if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
+
+  // The admin area has its own layout: no public header or footer.
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return (
+      <Suspense fallback={<p role="status">Loading…</p>}>
+        <Routes><Route path="/admin/*" element={<AdminApp />} /></Routes>
+      </Suspense>
+    );
+  }
 
   return (
     <>

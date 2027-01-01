@@ -79,14 +79,14 @@ describe('API', () => {
 describe('Netlify function', () => {
   const send = (path, body) => handler(new Request('http://site' + path, { method: 'POST', body: JSON.stringify(body) }));
 
-  it('covers every API path with a per-IP rate limit', () => {
-    expect(config.path).toBe('/api/*');
+  it('covers both form paths with a per-IP rate limit', () => {
+    expect(config.path).toEqual(['/api/contact', '/api/dealer']);
     expect(config.rateLimit.aggregateBy).toContain('ip');
   });
 
   it('routes like Express does', async () => {
     vi.stubEnv('SUPABASE_SECRET_KEY', 'test-key'); // both requests stop before any network call
-    expect((await send('/api/nothing/here', {})).status).toBe(404);
+    expect((await send('/api/nothing', {})).status).toBe(404);
     expect((await send('/api/contact', {})).status).toBe(400);
     vi.unstubAllEnvs();
   });
