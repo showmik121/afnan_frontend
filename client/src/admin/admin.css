@@ -38,3 +38,16 @@
   .adm-table td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}
   .adm-table td::before{content:attr(data-label);color:var(--muted);flex:none}
 }
+.adm-nav{display:flex;gap:8px;margin:18px 0}
+.adm-nav button[aria-pressed="true"]{background:var(--ink)!important;color:var(--white)!important}
+.adm-products{list-style:none;margin:0;padding:0}
+.adm-products li{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.adm-info{flex:1 1 180px;display:grid;justify-items:start;overflow-wrap:anywhere}
+.adm-thumb{width:56px;height:72px;object-fit:contain}
+.adm-colours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+.adm-size{border:1px solid var(--line);border-radius:var(--radius);padding:4px 12px 14px;margin:14px 0}
+.adm-check{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px}
+.adm-drawer h3{margin-top:22px}
+.adm-drawer .fld input[type="color"]{padding:4px}
+.adm-drawer .fld input[type="file"]{height:auto;padding:10px}
+.adm-drawer .adm-size .btn,.adm-drawer form>.btn-outline{width:auto;margin-top:12px}

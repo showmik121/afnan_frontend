@@ -1,8 +1,10 @@
 // Every API request goes through here, from both Express and the Netlify function.
 import { saveEnquiry } from './enquiries.js';
 import { requireAdmin } from './auth.js';
+import { publicProducts, adminProducts, saveProduct, setHidden, reorderProducts } from './catalogue.js';
 import { countNew, listEnquiries, updateEnquiry, exportEnquiries } from './inbox.js';
 import { fail } from './http.js';
+import { storageUrl } from './supabase.js';
 
 export const MAX_BODY_BYTES = 20 * 1024;
 
@@ -16,7 +18,29 @@ const readJson = (text) => {
   }
 };
 
-async function handleAdmin({ method, path, query, text, authorization }, adminDeps) {
+async function handleProducts({ method, path, text }, db, storageUrl) {
+  const id = /^\/api\/admin\/products\/([a-z0-9-]{1,40})$/.exec(path)?.[1];
+  const withBody = (run) => {
+    if (Buffer.byteLength(text) > MAX_BODY_BYTES) return tooLarge();
+    const { body, error } = readJson(text);
+    return error || run(body);
+  };
+  if (path === '/api/admin/products') {
+    if (method === 'GET') return adminProducts(db);
+    if (method === 'POST') return withBody((body) => saveProduct(db, body, storageUrl));
+  } else if (id) {
+    if (method === 'PUT') return withBody((body) => saveProduct(db, body, storageUrl, id));
+    if (method === 'PATCH') return withBody((body) => setHidden(db, id, body));
+  } else if (path === '/api/admin/product-order') {
+    if (method === 'PUT') return withBody((body) => reorderProducts(db, body));
+  } else {
+    return fail(404, 'not_found', 'Not found');
+  }
+  return fail(405, 'method_not_allowed', 'Method not allowed');
+}
+
+async function handleAdmin(request, adminDeps) {
+  const { method, path, query, text, authorization } = request;
   // Access is checked first, so strangers cannot probe which admin paths exist.
   const access = await requireAdmin(authorization, adminDeps);
   if (access.error) return access.error;
@@ -25,6 +49,8 @@ async function handleAdmin({ method, path, query, text, authorization }, adminDe
 
   if (path === '/api/admin/me') return get(() => ({ status: 200, body: { user: { email: user.email, role: user.role } } }));
   if (path === '/api/admin/counts') return get(() => countNew(db));
+
+  if (path.startsWith('/api/admin/product')) return handleProducts(request, db, storageUrl());
 
   const [, kind, rest] = /^\/api\/admin\/(contact|dealer)(?:\/(export\.csv|\d{1,15}))?$/.exec(path) || [];
   if (!kind) return fail(404, 'not_found', 'Not found');
@@ -42,6 +68,7 @@ export async function handleRequest(request, getDb, adminDeps) {
   const { method, path, text } = request;
   try {
     if (path.startsWith('/api/admin/')) return await handleAdmin(request, adminDeps);
+    if (path === '/api/products') return method === 'GET' ? await publicProducts(getDb()) : fail(405, 'method_not_allowed', 'Use GET');
 
     const type = /^\/api\/(contact|dealer)\/?$/.exec(path)?.[1];
     if (!type) return fail(404, 'not_found', 'Not found');

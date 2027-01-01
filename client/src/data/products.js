@@ -65,7 +65,7 @@ export const PAYMENTS = {
 export const PRODUCTS = [
   {
     id: 'tension', brand: 'Tension', bnBrand: 'টেনশন', name: 'Tension Kulfi Tea', bn: 'টেনশন কুলফি টি প্রিমিক্স',
-    cat: 'tea', word: 'TENSION', collection: 'Kulfi tea collection', type: 'Kulfi-flavoured milk tea premix',
+    heroWord: 'Kulfi', cat: 'tea', word: 'TENSION', collection: 'Kulfi tea collection', type: 'Kulfi-flavoured milk tea premix',
     bg: '#FBF3EE', deep: '#1E5B2A', accent: '#2E8B3A', img: 'tension', decor: 'tea', scene: '/img/scene-tension-2.webp', scenePacks: true, sceneRatio: '864/1152',
     desc: 'The taste of kulfi in a hot cup of tea. Rich, creamy and refreshing, with a hint of cardamom.',
     about: 'Tension brings the taste of kulfi into a cup of milk tea. Full-cream milk powder gives it body, instant tea gives it strength and cardamom gives it the classic kulfi aroma. Every sachet makes one cup with just water.',
@@ -77,7 +77,7 @@ export const PRODUCTS = [
   },
   {
     id: 'kara', brand: 'KARA', bnBrand: 'কড়া', name: 'Kara Milk Tea', bn: 'কড়া মিল্ক টি প্রিমিক্স',
-    cat: 'tea', word: 'KARA', collection: 'Milk tea collection', type: 'Milk tea premix',
+    heroWord: 'Milk tea', cat: 'tea', word: 'KARA', collection: 'Milk tea collection', type: 'Milk tea premix',
     bg: '#ECEAE4', deep: '#2B2F33', accent: '#6B6F73', img: 'kara', decor: 'milk', scene: '/img/scene-kara.webp', scenePacks: true, sceneRatio: '864/1152',
     desc: 'Strong, milky, tong-stall style tea. The cup that starts every Bangladeshi morning.',
     about: 'Kara is everyday milk tea, made strong and creamy the way it is served at the tong stall. It comes in single-cup sachets for home and office, and in a 1 kg pack for shops and tea stalls.',
@@ -89,7 +89,7 @@ export const PRODUCTS = [
   },
   {
     id: 'fu', brand: 'FU', bnBrand: 'ফু', name: 'Fu Coffee 3 in 1', bn: 'ফু কফি প্রিমিক্স',
-    cat: 'coffee', word: 'COFFEE', collection: 'Coffee collection', type: '3-in-1 coffee premix',
+    heroWord: 'Coffee', cat: 'coffee', word: 'COFFEE', collection: 'Coffee collection', type: '3-in-1 coffee premix',
     bg: '#F3D9D3', deep: '#8E1520', accent: '#C3242F', img: 'fu', scene: '/img/scene-fu.webp', scenePacks: true, sceneRatio: '864/1152', decor: 'coffee',
     desc: 'Coffee, creamer and sugar, perfectly balanced. “Three in one”, ready in seconds.',
     about: 'Fu is a 3-in-1 coffee: instant coffee, creamer and sugar mixed in the right balance, so every cup tastes the same. As the pack says, একের ভিতরে তিন. Available in sachets and a 1 kg pack.',
@@ -101,7 +101,7 @@ export const PRODUCTS = [
   },
   {
     id: 'c-orange', brand: 'C', bnBrand: 'সি', name: 'C Orange Drink', bn: 'সি প্রিমিক্স পাউডার · অরেঞ্জ',
-    cat: 'drink', word: 'ORANGE', collection: 'Flavoured drinks', type: 'Orange-flavoured drink powder',
+    heroWord: 'Orange', cat: 'drink', word: 'ORANGE', collection: 'Flavoured drinks', type: 'Orange-flavoured drink powder',
     bg: '#FFE2BF', deep: '#A44A00', accent: '#F28C1C', img: 'c-orange', scene: '/img/scene-c-orange.webp', scenePacks: true, sceneRatio: '864/1152', decor: 'orange',
     desc: 'A bright orange drink with chia seeds and isabgol. Stir into warm water and refresh.',
     about: 'C Orange is a fruit drink powder with chia seeds and isabgol (psyllium husk), plus ascorbic acid (vitamin C). One 10 g sachet makes a 200 ml cup with hot water.',
@@ -113,7 +113,7 @@ export const PRODUCTS = [
   },
   {
     id: 'c-mango', brand: 'C', bnBrand: 'সি', name: 'C Mango Drink', bn: 'সি প্রিমিক্স পাউডার · ম্যাঙ্গো',
-    cat: 'drink', word: 'MANGO', collection: 'Flavoured drinks', type: 'Mango-flavoured drink powder',
+    heroWord: 'Mango', cat: 'drink', word: 'MANGO', collection: 'Flavoured drinks', type: 'Mango-flavoured drink powder',
     bg: '#FFEDB0', deep: '#7A5000', accent: '#F2B705', img: 'c-mango', scene: '/img/scene-c-mango.webp', scenePacks: true, sceneRatio: '864/1152', decor: 'mango',
     desc: 'Sweet mango flavour with chia seeds and isabgol, ready in one stir.',
     about: 'C Mango is a sweet mango drink powder with chia seeds and isabgol (psyllium husk), plus ascorbic acid (vitamin C). One 10 g sachet makes a 200 ml cup with hot water.',
@@ -125,10 +125,14 @@ export const PRODUCTS = [
   },
 ];
 
-export const byId = (id) => PRODUCTS.find((p) => p.id === id);
 export const isMulti = (p) => p.sizes.filter((s) => !s.bulk).length > 1;
-export const imgFor = (p, s) =>
-  '/img/' + (s && s.bulk ? `${p.img}-1kg` : isMulti(p) ? `${p.img}-${s ? s.g : 20}` : p.img) + '.webp';
+// Products from the database carry their picture paths; the bundled ones follow the file naming below.
+export const imgFor = (p, s) => {
+  const stored = s ? s.image || p.image : p.image;
+  if (stored) return stored;
+  return '/img/' + (s && s.bulk ? `${p.img}-1kg` : isMulti(p) ? `${p.img}-${s ? s.g : 20}` : p.img) + '.webp';
+};
+export const packFor = (p) => p.packImage || `/img/${p.img}.webp`;
 export const sizeLabel = (s) => (s.bulk ? '1 kg pack' : `${s.g} g sachet`);
 export const tk = (n) => '৳' + Number(n).toLocaleString('en-IN');
 

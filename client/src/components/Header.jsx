@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Close, Menu, Search } from './Icons.jsx';
-import { PRODUCTS, CATEGORY_LABEL, imgFor } from '../data/products.js';
+import { CATEGORY_LABEL, imgFor } from '../data/products.js';
+import { useProducts } from '../data/catalogue.jsx';
 
 export const NAV = [
   { to: '/', label: 'Home' },
@@ -27,8 +28,9 @@ export default function Header() {
   const [find, setFind] = useState(false);
   const [q, setQ] = useState('');
   const { pathname } = useLocation();
+  const { products } = useProducts();
   const box = useRef(null);
-  const hits = PRODUCTS.filter((p) => `${p.name} ${p.brand} ${p.bn}`.toLowerCase().includes(q.trim().toLowerCase()));
+  const hits = products.filter((p) => `${p.name} ${p.brand} ${p.bn || ''}`.toLowerCase().includes(q.trim().toLowerCase()));
 
   useEffect(() => {
     if (!find) return undefined;
@@ -54,7 +56,7 @@ export default function Header() {
                     {LINES.map((l) => (
                       <div key={l}>
                         <b>{CATEGORY_LABEL[l]}</b>
-                        {PRODUCTS.filter((p) => p.cat === l).map((p) => <Link key={p.id} to={`/products/${p.id}`}>{p.name}</Link>)}
+                        {products.filter((p) => p.cat === l).map((p) => <Link key={p.id} to={`/products/${p.id}`}>{p.name}</Link>)}
                       </div>
                     ))}
                   </div>
@@ -96,7 +98,7 @@ export default function Header() {
           {NAV.map((n) => (
             <div key={n.to}>
               <NavLink to={n.to} end={n.to === '/'} onClick={() => setMenu(false)}>{n.label}</NavLink>
-              {n.menu && PRODUCTS.map((p) => <Link key={p.id} className="sub" to={`/products/${p.id}`} onClick={() => setMenu(false)}>{p.name}</Link>)}
+              {n.menu && products.map((p) => <Link key={p.id} className="sub" to={`/products/${p.id}`} onClick={() => setMenu(false)}>{p.name}</Link>)}
             </div>
           ))}
         </nav>

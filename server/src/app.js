@@ -11,7 +11,7 @@ export function createApp(getDb, adminDeps = supabaseAdminDeps) {
   app.use(async (req, res) => {
     const text = typeof req.body === 'string' ? req.body : '';
     const result = await handleRequest({ method: req.method, path: req.path, query: req.originalUrl.split('?')[1] || '', text, authorization: req.get('authorization') }, getDb, adminDeps);
-    res.status(result.status).json(result.body);
+    res.status(result.status).set(result.headers || {}).json(result.body);
   });
 
   // Body parsing errors from express.text

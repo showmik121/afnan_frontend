@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PRODUCTS } from '../data/products.js';
+import { packFor } from '../data/products.js';
+import { useProducts } from '../data/catalogue.jsx';
 
-// Cut-out ingredients that surround the packs for each flavour.
+// Cut-out ingredients that surround the packs, by the product's decor.
 const BITS = {
-  tension: ['g-leaf-a', 'g-mint', 'g-leaf-c'],
-  kara: ['g-leaf-a', 'g-leaf-b', 'g-leaf-d'],
-  fu: ['g-bean-3a', 'g-bean-1', 'g-bean-3b'],
-  'c-orange': ['g-orange-a', 'g-mint', 'g-orange-b'],
-  'c-mango': ['g-mint', 'g-leaf-e', 'g-leaf-d'],
+  tea: ['g-leaf-a', 'g-mint', 'g-leaf-c'],
+  milk: ['g-leaf-a', 'g-leaf-b', 'g-leaf-d'],
+  coffee: ['g-bean-3a', 'g-bean-1', 'g-bean-3b'],
+  orange: ['g-orange-a', 'g-mint', 'g-orange-b'],
+  mango: ['g-mint', 'g-leaf-e', 'g-leaf-d'],
 };
-// Giant pale word behind the packs.
-const WORD = { tension: 'Kulfi', kara: 'Milk tea', fu: 'Coffee', 'c-orange': 'Orange', 'c-mango': 'Mango' };
-const N = PRODUCTS.length;
 const calm = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 export default function Hero() {
@@ -20,13 +18,15 @@ export default function Hero() {
   const [play, setPlay] = useState(() => !calm());
   const [hold, setHold] = useState(false);
   const x0 = useRef(null);
-  const p = PRODUCTS[i];
+  const { products } = useProducts();
+  const N = products.length;
+  const p = products[i % N]; // the list can shrink when the database one arrives
 
   useEffect(() => {
     if (!play || hold) return undefined;
     const t = setInterval(() => setI((v) => (v + 1) % N), 4200);
     return () => clearInterval(t);
-  }, [play, hold]);
+  }, [play, hold, N]);
 
   const pick = (k) => { setPlay(false); setI((k + N) % N); };
   const swipeEnd = (e) => {
@@ -39,7 +39,7 @@ export default function Hero() {
   return (
     <>
       <section className="hx" id="home" data-f={p.id}>
-        <span className="hx-word" key={`w-${p.id}`} aria-hidden="true">{WORD[p.id]}</span>
+        <span className="hx-word" key={`w-${p.id}`} aria-hidden="true">{p.heroWord}</span>
         <div className="cl-wrap hx-in">
           <div className="hx-copy">
             <p className="hx-eye">Made in Gazipur</p>
@@ -59,16 +59,16 @@ export default function Hero() {
             onTouchEnd={swipeEnd}
           >
             <div className="hx-bits" key={p.id} aria-hidden="true">
-              {BITS[p.id].map((b) => <img key={b} src={`/img/${b}.webp`} alt="" />)}
+              {(BITS[p.decor] || []).map((b) => <img key={b} src={`/img/${b}.webp`} alt="" />)}
             </div>
-            {PRODUCTS.map((q, k) => {
+            {products.map((q, k) => {
               const d = ((k - i + N + 2) % N) - 2;
               return (
                 <button
                   key={q.id} type="button" className="hx-pack" aria-label={`Show ${q.name}`} aria-pressed={k === i}
                   style={{ '--o': d, '--a': Math.abs(d), zIndex: 5 - Math.abs(d) }} onClick={() => pick(k)}
                 >
-                  <img src={`/img/${q.img}.webp`} alt="" width="300" height="1159" />
+                  <img src={packFor(q)} alt="" width="300" height="1159" />
                 </button>
               );
             })}

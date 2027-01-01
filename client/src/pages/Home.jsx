@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons.jsx';
 import Hero from '../components/Hero.jsx';
 import ProductCard from '../components/ProductCard.jsx';
-import { COMPANY, PRODUCTS, CATEGORY_LABEL } from '../data/products.js';
+import { COMPANY, CATEGORY_LABEL, packFor } from '../data/products.js';
+import { useProducts } from '../data/catalogue.jsx';
 import useReveal from '../hooks/useReveal.js';
-import { HowTo, STATS, CARDS } from './sections.jsx';
+import { HowTo, useStats, CARDS } from './sections.jsx';
 
 const LINES = [
   ['tea', 'Milk tea and kulfi tea'],
@@ -12,13 +13,14 @@ const LINES = [
   ['drink', 'Orange and mango drinks'],
 ];
 function Lines() {
+  const { products } = useProducts();
   return (
     <section className="cl-sec tight" id="lines">
       <div className="cl-wrap">
         <div className="cl-lines">
           {LINES.map(([c, d]) => (
             <Link key={c} to="/products" className="cl-line-t" data-c={c}>
-              <span className="cl-line-packs" aria-hidden="true">{PRODUCTS.filter((p) => p.cat === c).map((p) => <img key={p.id} src={`/img/${p.img}.webp`} alt="" loading="lazy" />)}</span>
+              <span className="cl-line-packs" aria-hidden="true">{products.filter((p) => p.cat === c).map((p) => <img key={p.id} src={packFor(p)} alt="" loading="lazy" />)}</span>
               <span className="cl-line-tx"><b>{CATEGORY_LABEL[c]}</b><small>{d}</small><i>Discover <ArrowRight size={14} /></i></span>
             </Link>
           ))}
@@ -29,15 +31,16 @@ function Lines() {
 }
 
 function Products() {
+  const { products } = useProducts();
   return (
     <section className="cl-sec" id="products">
       <div className="cl-wrap">
         <header className="cl-head">
           <h2 className="cl-h2">Our products</h2>
-          <p>Five premixes. Pick one to see what is inside and how to make it.</p>
+          <p>{products.length === 5 ? 'Five' : products.length} premixes. Pick one to see what is inside and how to make it.</p>
         </header>
         <div className="cl-grid five rail">
-          {PRODUCTS.map((p) => <ProductCard key={p.id} p={p} />)}
+          {products.map((p) => <ProductCard key={p.id} p={p} />)}
         </div>
         <div className="cl-center"><Link to="/products" className="cl-btn ghost">View all products</Link></div>
       </div>
@@ -46,6 +49,7 @@ function Products() {
 }
 
 function About() {
+  const stats = useStats();
   return (
     <section className="cl-sec" id="about">
       <div className="cl-wrap cl-split">
@@ -55,7 +59,7 @@ function About() {
           <h2 className="cl-h2 left">A good cup should be easy.</h2>
           <p className="cl-lead"><strong>{COMPANY.name}</strong> manufactures, packs and markets tea, coffee and drink premixes from Tengra, Sreepur, Gazipur. One sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water.</p>
           <ul className="cl-stats">
-            {STATS.map((s) => <li key={s.l}><b>{s.n}</b><span>{s.l}</span></li>)}
+            {stats.map((s) => <li key={s.l}><b>{s.n}</b><span>{s.l}</span></li>)}
           </ul>
           <Link to="/about" className="cl-link">More about us <ArrowRight size={16} /></Link>
         </div>

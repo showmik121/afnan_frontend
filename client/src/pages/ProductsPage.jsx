@@ -3,7 +3,7 @@ import { Navigate, useSearchParams } from 'react-router-dom';
 import PageHead from '../components/PageHead.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import useReveal from '../hooks/useReveal.js';
-import { PRODUCTS } from '../data/products.js';
+import { useProducts } from '../data/catalogue.jsx';
 
 const CATS = [['all', 'All'], ['tea', 'Tea'], ['coffee', 'Coffee'], ['drink', 'Drinks']];
 
@@ -11,9 +11,10 @@ export default function ProductsPage() {
   useReveal([]);
   const [sp] = useSearchParams();
   const [cat, setCat] = useState('all');
+  const { products } = useProducts();
   const old = sp.get('p');
-  if (old && PRODUCTS.some((x) => x.id === old)) return <Navigate to={`/products/${old}`} replace />;
-  const shown = PRODUCTS.filter((x) => cat === 'all' || x.cat === cat);
+  if (old && products.some((x) => x.id === old)) return <Navigate to={`/products/${old}`} replace />;
+  const shown = products.filter((x) => cat === 'all' || x.cat === cat);
   return (
     <div className="page">
       <PageHead title="Our products" sub="Tea, coffee and fruit drinks in a sachet. Choose one to see what is inside and how to make it." crumb={false} />

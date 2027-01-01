@@ -1,20 +1,23 @@
 import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard.jsx';
-import { PRODUCTS, CATEGORY_LABEL, byId, imgFor, sizeLabel, tk } from '../data/products.js';
+import { CATEGORY_LABEL, imgFor, sizeLabel, tk } from '../data/products.js';
+import { useProducts } from '../data/catalogue.jsx';
 
 const packLabel = (z) => (z.bulk ? '1 kg' : `${z.g} g`);
 
 export default function ProductDetail() {
   const { id } = useParams();
-  const p = byId(id);
+  const { products, loading } = useProducts();
+  const p = products.find((x) => x.id === id);
   const [si, setSi] = useState(0);
-  if (!p) return <Navigate to="/products" replace />;
+  // A product added in the admin is unknown until the database list arrives.
+  if (!p) return loading ? <div className="page"><p className="cl-wrap" role="status">Loading…</p></div> : <Navigate to="/products" replace />;
   const s = p.sizes[Math.min(si, p.sizes.length - 1)];
   const steps = s.bulk
     ? ['Take one level serving, about 12 to 20 g.', 'Add hot water to a cup and mix in the serving.', 'Stir well and enjoy.']
     : ['Pour the sachet into a cup.', `Add ${s.ml} ml ${s.hot ? 'hot ' : ''}water.`, 'Stir well and enjoy.'];
-  const more = PRODUCTS.filter((x) => x.id !== p.id).slice(0, 4);
+  const more = products.filter((x) => x.id !== p.id).slice(0, 4);
 
   return (
     <div className="page" key={p.id}>

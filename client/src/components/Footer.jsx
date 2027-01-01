@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Chat, Clock, Facebook, Mail, Phone, Pin, Youtube } from './Icons.jsx';
-import { COMPANY, PRODUCTS } from '../data/products.js';
+import { COMPANY } from '../data/products.js';
+import { useProducts } from '../data/catalogue.jsx';
 
 export default function Footer() {
+  const { products } = useProducts();
   return (
     <footer className="cl-foot">
       <div className="cl-wrap cl-foot-top">
@@ -26,7 +28,7 @@ export default function Footer() {
         </nav>
         <nav aria-label="Products">
           <h4>Products</h4>
-          {PRODUCTS.map((p) => <Link key={p.id} to={`/products/${p.id}`}>{p.name}</Link>)}
+          {products.map((p) => <Link key={p.id} to={`/products/${p.id}`}>{p.name}</Link>)}
         </nav>
         <div>
           <h4>Get in touch</h4>

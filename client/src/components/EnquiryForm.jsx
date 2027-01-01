@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PRODUCTS } from '../data/products.js';
+import { useProducts } from '../data/catalogue.jsx';
 
 const PHONE_RE = /^01[3-9]\d{8}$/;
 
@@ -7,6 +7,7 @@ const PHONE_RE = /^01[3-9]\d{8}$/;
 export default function EnquiryForm({ dealer = false }) {
   const [f, setF] = useState({ name: '', email: '', phone: '', topic: 'Others', subject: '', shop: '', area: '', biz: 'Tea stall', qty: 'Under 10 kg', msg: '', hp_field: '' });
   const [errors, setErrors] = useState({});
+  const { products } = useProducts();
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed | limited
   const formName = dealer ? 'dealer' : 'contact';
   const id = (k) => `${formName}-${k}`;
@@ -59,7 +60,7 @@ export default function EnquiryForm({ dealer = false }) {
         {!dealer && (
           <>
             {fld('email', 'Email address (optional)', <input id={id('email')} name="email" maxLength={200} type="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? `${id('email')}-err` : undefined} placeholder="you@example.com" value={f.email} onChange={set('email')} />)}
-            {fld('topic', 'Your query is for', <select id={id('topic')} name="topic" value={f.topic} onChange={set('topic')}><option>Others</option>{PRODUCTS.map((x) => <option key={x.id}>{x.name}</option>)}<option>Becoming a dealer</option></select>)}
+            {fld('topic', 'Your query is for', <select id={id('topic')} name="topic" value={f.topic} onChange={set('topic')}><option>Others</option>{products.map((x) => <option key={x.id}>{x.name}</option>)}<option>Becoming a dealer</option></select>)}
             {fld('subject', 'Subject', <input id={id('subject')} name="subject" maxLength={200} placeholder="What is this about?" value={f.subject} onChange={set('subject')} />)}
           </>
         )}

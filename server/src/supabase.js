@@ -6,6 +6,7 @@ const DEFAULT_PUBLISHABLE_KEY = 'sb_publishable__w8dnzMPWep4y-J8vDlsvw_r93kh57p'
 const NO_SESSION = { persistSession: false, autoRefreshToken: false };
 
 const url = () => process.env.SUPABASE_URL || DEFAULT_URL;
+export const storageUrl = url;
 const publishableKey = () => process.env.SUPABASE_PUBLISHABLE_KEY || DEFAULT_PUBLISHABLE_KEY;
 let secretClient;
 

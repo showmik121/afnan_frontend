@@ -57,6 +57,9 @@ them to `admin_users`. Admin routes (`/api/admin/*`) need that user's token.
 The inbox (new, contacted, closed, spam; notes; CSV export) needs migration `0005`. Messages are never
 deleted from the app: mark them as spam.
 
+Products and prices are managed in `/admin` once migrations `0006` and `0007` have run. `products.js` stays as
+the fallback the site shows if the database cannot be reached. The seeded prices are samples.
+
 The server needs `SUPABASE_SECRET_KEY`: set it in Netlify, and in `server/.env` for local runs.
 
 ## Before going live

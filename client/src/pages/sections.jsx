@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Facebook, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck, Youtube } from '../components/Icons.jsx';
-import { ABOUT, COMPANY, FOUNDER, JOURNEY, PRODUCTS } from '../data/products.js';
+import { ABOUT, COMPANY, FOUNDER, JOURNEY } from '../data/products.js';
+import { useProducts } from '../data/catalogue.jsx';
 
 /* ---------------- Section frame ---------------- */
 export function Sec({ id, no, label, title, sub, tone = 'paper', children, center, hideHead }) {
@@ -22,8 +23,8 @@ export function Sec({ id, no, label, title, sub, tone = 'paper', children, cente
   );
 }
 
-export const STATS = [
-  { n: String(PRODUCTS.length), l: 'Premix products' },
+export const useStats = () => [
+  { n: String(useProducts().products.length), l: 'Premix products' },
   { n: '3', l: 'Sachet sizes' },
   { n: '1 kg', l: 'Packs for shops' },
   { n: '1', l: 'Sachet, one cup' },
@@ -36,6 +37,7 @@ function FounderPhoto() {
 }
 
 export function About() {
+  const stats = useStats();
   return (
     <>
       <section className="sx sx-paper ap-co" id="about">
@@ -59,7 +61,7 @@ export function About() {
           </div>
 
           <div className="ap-stats reveal">
-            {STATS.map((x) => <div key={x.l}><b>{x.n}</b><span>{x.l}</span></div>)}
+            {stats.map((x) => <div key={x.l}><b>{x.n}</b><span>{x.l}</span></div>)}
           </div>
 
           <div className="ap-facts reveal">

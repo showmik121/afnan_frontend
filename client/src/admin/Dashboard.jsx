@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { adminFetch } from './api.js';
 import Inbox from './Inbox.jsx';
+import Products from './Products.jsx';
 
-// The protected admin layout. Product screens go next to the inbox later.
+// The protected admin layout.
 export default function Dashboard({ token, onExpired, onSignOut }) {
   const [state, setState] = useState({ status: 'loading' });
+  const [view, setView] = useState('Inbox');
 
   const load = useCallback(async () => {
     try {
@@ -35,10 +37,13 @@ export default function Dashboard({ token, onExpired, onSignOut }) {
   return (
     <div className="adm-dash">
       <div className="adm-row">
-        <div><h1>Inbox</h1><p className="adm-muted">Signed in as <b>{state.user.email}</b></p></div>
+        <div><h1>{view}</h1><p className="adm-muted">Signed in as <b>{state.user.email}</b></p></div>
         {signOut}
       </div>
-      <Inbox token={token} onExpired={onExpired} />
+      <nav className="adm-nav" aria-label="Admin sections">
+        {['Inbox', 'Products'].map((name) => <button type="button" key={name} className="btn btn-outline" aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}
+      </nav>
+      {view === 'Inbox' ? <Inbox token={token} onExpired={onExpired} /> : <Products token={token} onExpired={onExpired} />}
     </div>
   );
 }

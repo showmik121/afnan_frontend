@@ -5,6 +5,9 @@ export async function adminFetch(token, path, { method = 'GET', body } = {}) {
     headers: { Authorization: `Bearer ${token}`, ...(body && { 'Content-Type': 'application/json' }) },
     ...(body && { body: JSON.stringify(body) }),
   });
-  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+  if (!res.ok) {
+    const message = await res.json().then((data) => data?.error?.message, () => null);
+    throw Object.assign(new Error(message || 'Could not reach the server. Try again.'), { status: res.status });
+  }
   return res.json();
 }
