@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PRODUCTS } from '../data/products.js';
+import { supabase } from '../lib/supabase.js';
 
 const PHONE_RE = /^01[3-9]\d{8}$/;
 
@@ -24,14 +25,13 @@ export default function EnquiryForm({ dealer = false }) {
       document.getElementById(id(Object.keys(er)[0]))?.focus();
       return;
     }
-    // Netlify Forms: the matching hidden form lives in index.html.
     const keys = dealer ? ['name', 'phone', 'shop', 'area', 'biz', 'qty', 'msg'] : ['name', 'email', 'phone', 'topic', 'subject', 'msg'];
-    const body = new URLSearchParams({ 'form-name': formName, 'bot-field': '' });
-    keys.forEach((k) => body.append(k, f[k]));
+    const row = Object.fromEntries(keys.map((k) => [k, f[k].trim()]));
+    row.phone = row.phone.replace(/\D/g, '');
     setStatus('sending');
     try {
-      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
-      if (!res.ok) throw new Error(res.status);
+      const { error } = await supabase.from(dealer ? 'dealer_enquiries' : 'contact_messages').insert(row);
+      if (error) throw error;
       setStatus('sent');
       setF({ ...f, name: '', email: '', phone: '', subject: '', shop: '', area: '', msg: '' });
     } catch {
@@ -49,24 +49,24 @@ export default function EnquiryForm({ dealer = false }) {
     <form className="panel" onSubmit={submit} noValidate>
       <h2>{dealer ? 'Dealer enquiry' : 'Send us a message'}</h2>
       <div className="fgrid">
-        {fld('name', 'Your name', <input id={id('name')} name="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id('name')}-err` : undefined} placeholder="Full name" value={f.name} onChange={set('name')} />)}
+        {fld('name', 'Your name', <input id={id('name')} name="name" maxLength={100} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id('name')}-err` : undefined} placeholder="Full name" value={f.name} onChange={set('name')} />)}
         {fld('phone', 'Mobile number', <input id={id('phone')} name="phone" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${id('phone')}-err` : undefined} type="tel" inputMode="numeric" placeholder="01XXXXXXXXX" value={f.phone} onChange={set('phone')} />)}
         {!dealer && (
           <>
-            {fld('email', 'Email address (optional)', <input id={id('email')} name="email" type="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? `${id('email')}-err` : undefined} placeholder="you@example.com" value={f.email} onChange={set('email')} />)}
+            {fld('email', 'Email address (optional)', <input id={id('email')} name="email" maxLength={200} type="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? `${id('email')}-err` : undefined} placeholder="you@example.com" value={f.email} onChange={set('email')} />)}
             {fld('topic', 'Your query is for', <select id={id('topic')} name="topic" value={f.topic} onChange={set('topic')}><option>Others</option>{PRODUCTS.map((x) => <option key={x.id}>{x.name}</option>)}<option>Becoming a dealer</option></select>)}
-            {fld('subject', 'Subject', <input id={id('subject')} name="subject" placeholder="What is this about?" value={f.subject} onChange={set('subject')} />)}
+            {fld('subject', 'Subject', <input id={id('subject')} name="subject" maxLength={200} placeholder="What is this about?" value={f.subject} onChange={set('subject')} />)}
           </>
         )}
         {dealer && (
           <>
-            {fld('shop', 'Shop / business name', <input id={id('shop')} name="shop" aria-invalid={!!errors.shop} aria-describedby={errors.shop ? `${id('shop')}-err` : undefined} placeholder="e.g. Rahim Tea Stall" value={f.shop} onChange={set('shop')} />)}
-            {fld('area', 'District & area', <input id={id('area')} name="area" aria-invalid={!!errors.area} aria-describedby={errors.area ? `${id('area')}-err` : undefined} placeholder="e.g. Gazipur, Sreepur" value={f.area} onChange={set('area')} />)}
+            {fld('shop', 'Shop / business name', <input id={id('shop')} name="shop" maxLength={200} aria-invalid={!!errors.shop} aria-describedby={errors.shop ? `${id('shop')}-err` : undefined} placeholder="e.g. Rahim Tea Stall" value={f.shop} onChange={set('shop')} />)}
+            {fld('area', 'District & area', <input id={id('area')} name="area" maxLength={200} aria-invalid={!!errors.area} aria-describedby={errors.area ? `${id('area')}-err` : undefined} placeholder="e.g. Gazipur, Sreepur" value={f.area} onChange={set('area')} />)}
             {fld('biz', 'Business type', <select id={id('biz')} name="biz" aria-invalid={!!errors.biz} aria-describedby={errors.biz ? `${id('biz')}-err` : undefined} value={f.biz} onChange={set('biz')}><option>Tea stall</option><option>Grocery / retail shop</option><option>Restaurant / office</option><option>Distributor</option></select>)}
             {fld('qty', 'Monthly quantity', <select id={id('qty')} name="qty" aria-invalid={!!errors.qty} aria-describedby={errors.qty ? `${id('qty')}-err` : undefined} value={f.qty} onChange={set('qty')}><option>Under 10 kg</option><option>10–50 kg</option><option>50 kg or more</option></select>)}
           </>
         )}
-        <div className="fld full"><label htmlFor={id('msg')}>{dealer ? 'Message' : 'Your query'}</label><textarea id={id('msg')} name="msg" rows={4} placeholder={dealer ? 'Which products and sizes do you need?' : 'How can we help?'} value={f.msg} onChange={set('msg')} /></div>
+        <div className="fld full"><label htmlFor={id('msg')}>{dealer ? 'Message' : 'Your query'}</label><textarea id={id('msg')} name="msg" maxLength={2000} rows={4} placeholder={dealer ? 'Which products and sizes do you need?' : 'How can we help?'} value={f.msg} onChange={set('msg')} /></div>
       </div>
       <button className="btn btn-primary" type="submit" disabled={status === 'sending'} style={{ marginTop: 20, minHeight: 52 }}>
         {status === 'sending' ? 'Sending…' : dealer ? 'Request dealer price' : 'Send message'}
