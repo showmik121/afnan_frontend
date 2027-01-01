@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Close } from '../components/Icons.jsx';
-import { CERTS } from '../data/products.js';
+import { useSettings } from '../data/settings.jsx';
 import useReveal from '../hooks/useReveal.js';
 
 
@@ -35,7 +35,8 @@ function Card({ c }) {
 export default function Quality() {
   useReveal([]);
   const [open, setOpen] = useState(null);
-  const total = CERTS.reduce((n, g) => n + g.items.length, 0);
+  const groups = useSettings().certs.filter((g) => g.items.length);
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
   return (
     <div className="page">
       <section className="sx sx-paper qp" id="quality">
@@ -50,14 +51,16 @@ export default function Quality() {
             </ul>
           </header>
 
-          {CERTS.map((g) => (
+          {groups.map((g) => (
             <div className="qp-grp reveal" key={g.group}>
               <h2><i className="qp-dot" /><span>{g.group}</span><em>{g.items.length} {g.items.length === 1 ? 'doc' : 'docs'}</em></h2>
               <ul className="qp-grid">
                 {g.items.map((c) => {
                   return (
                     <li key={c.id}>
-                      {c.file
+                      {/\.pdf$/i.test(c.file)
+                        ? <a className="qp-c" href={c.file} target="_blank" rel="noreferrer" aria-label={`View ${c.title} (PDF)`}><Card c={c} /></a>
+                        : c.file
                         ? <button className="qp-c" onClick={() => setOpen(c)} aria-label={`View ${c.title}`}><Card c={c} /></button>
                         : <div className="qp-c"><Card c={c} /></div>}
                     </li>

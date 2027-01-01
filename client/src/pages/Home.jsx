@@ -3,9 +3,10 @@ import { ArrowRight } from '../components/Icons.jsx';
 import Hero from '../components/Hero.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { COMPANY, CATEGORY_LABEL, packFor } from '../data/products.js';
+import { useSettings } from '../data/settings.jsx';
 import { useProducts } from '../data/catalogue.jsx';
 import useReveal from '../hooks/useReveal.js';
-import { HowTo, useStats, CARDS } from './sections.jsx';
+import { HowTo, useStats, useCards } from './sections.jsx';
 
 const LINES = [
   ['tea', 'Milk tea and kulfi tea'],
@@ -69,11 +70,14 @@ function About() {
 }
 
 function Trust() {
+  const { certs } = useSettings();
+  const titles = certs.flatMap((g) => g.items.map((c) => c.title));
+  if (!titles.length) return null;
   return (
     <section className="cl-sec tight" id="trust">
       <div className="cl-wrap cl-trust">
         <h2>Licensed. Certified.</h2>
-        <ul>{['Trade Licence', 'Company TIN', 'VAT (BIN)', 'BSTI Certification'].map((t) => <li key={t}>{t}</li>)}</ul>
+        <ul>{titles.map((t) => <li key={t}>{t}</li>)}</ul>
         <Link to="/quality" className="cl-link">See certificates <ArrowRight size={16} /></Link>
       </div>
     </section>
@@ -102,6 +106,7 @@ function Wholesale() {
 }
 
 function Contact() {
+  const cards = useCards();
   return (
     <section className="cl-sec alt" id="contact">
       <div className="cl-wrap">
@@ -110,7 +115,7 @@ function Contact() {
           <p>Questions about our products, a dealership or an order? We are happy to help.</p>
         </header>
         <div className="cl-contact">
-          {CARDS.map(({ Icon, t, lines }) => (
+          {cards.map(({ Icon, t, lines }) => (
             <div key={t}><span><Icon size={20} /></span><div><h4>{t}</h4>{lines.map((l) => <p key={l}>{l}</p>)}</div></div>
           ))}
         </div>

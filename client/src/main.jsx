@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { CatalogueProvider } from './data/catalogue.jsx';
+import { SettingsProvider } from './data/settings.jsx';
 import './styles/global.css';
 import './styles/clean.css';
 import './styles/fonts.css';
@@ -15,9 +16,11 @@ import './styles/mobile.css';
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
-      <CatalogueProvider>
-        <App />
-      </CatalogueProvider>
+      <SettingsProvider>
+        <CatalogueProvider>
+          <App />
+        </CatalogueProvider>
+      </SettingsProvider>
     </BrowserRouter>
   </React.StrictMode>
 );

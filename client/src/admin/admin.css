@@ -51,3 +51,9 @@
 .adm-drawer .fld input[type="color"]{padding:4px}
 .adm-drawer .fld input[type="file"]{height:auto;padding:10px}
 .adm-drawer .adm-size .btn,.adm-drawer form>.btn-outline{width:auto;margin-top:12px}
+.adm-section{margin-bottom:16px}
+.adm-section h3{margin-top:18px}
+.adm-section .btn{margin-top:12px}
+.adm-section>.btn-primary{width:100%}
+.adm-section .fld input[type="file"]{height:auto;padding:10px}
+.adm-nav{flex-wrap:wrap}

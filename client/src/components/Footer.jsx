@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { Chat, Clock, Facebook, Mail, Phone, Pin, Youtube } from './Icons.jsx';
 import { COMPANY } from '../data/products.js';
+import { useSettings } from '../data/settings.jsx';
 import { useProducts } from '../data/catalogue.jsx';
 
 export default function Footer() {
   const { products } = useProducts();
+  const { company } = useSettings();
   return (
     <footer className="cl-foot">
       <div className="cl-wrap cl-foot-top">
@@ -32,10 +34,10 @@ export default function Footer() {
         </nav>
         <div>
           <h4>Get in touch</h4>
-          <div className="cl-line"><Pin size={16} /><span>{COMPANY.name}<br />{COMPANY.address}</span></div>
-          <div className="cl-line"><Phone size={16} />{COMPANY.phone}</div>
-          <div className="cl-line"><Mail size={16} />{COMPANY.email}</div>
-          <div className="cl-line"><Clock size={16} />{COMPANY.hours}</div>
+          <div className="cl-line"><Pin size={16} /><span>{COMPANY.name}<br />{company.address}</span></div>
+          {company.phone && <div className="cl-line"><Phone size={16} />{company.phone}</div>}
+          {company.email && <div className="cl-line"><Mail size={16} />{company.email}</div>}
+          {company.hours && <div className="cl-line"><Clock size={16} />{company.hours}</div>}
         </div>
       </div>
       <div className="cl-wrap cl-foot-bot">

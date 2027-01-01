@@ -60,6 +60,9 @@ deleted from the app: mark them as spam.
 Products and prices are managed in `/admin` once migrations `0006` and `0007` have run. `products.js` stays as
 the fallback the site shows if the database cannot be reached. The seeded prices are samples.
 
+Contact details, About, founder, journey and certificates are edited in `/admin` → Company once migrations
+`0008` and `0009` have run. Empty contact fields are hidden on the site.
+
 The server needs `SUPABASE_SECRET_KEY`: set it in Netlify, and in `server/.env` for local runs.
 
 ## Before going live

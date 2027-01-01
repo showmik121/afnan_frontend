@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { adminFetch } from './api.js';
 import Inbox from './Inbox.jsx';
 import Products from './Products.jsx';
+import Company from './Company.jsx';
 
 // The protected admin layout.
 export default function Dashboard({ token, onExpired, onSignOut }) {
@@ -41,9 +42,11 @@ export default function Dashboard({ token, onExpired, onSignOut }) {
         {signOut}
       </div>
       <nav className="adm-nav" aria-label="Admin sections">
-        {['Inbox', 'Products'].map((name) => <button type="button" key={name} className="btn btn-outline" aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}
+        {['Inbox', 'Products', 'Company'].map((name) => <button type="button" key={name} className="btn btn-outline" aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}
       </nav>
-      {view === 'Inbox' ? <Inbox token={token} onExpired={onExpired} /> : <Products token={token} onExpired={onExpired} />}
+      {view === 'Inbox' && <Inbox token={token} onExpired={onExpired} />}
+      {view === 'Products' && <Products token={token} onExpired={onExpired} />}
+      {view === 'Company' && <Company token={token} onExpired={onExpired} />}
     </div>
   );
 }

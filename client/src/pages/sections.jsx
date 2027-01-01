@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Facebook, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck, Youtube } from '../components/Icons.jsx';
-import { ABOUT, COMPANY, FOUNDER, JOURNEY } from '../data/products.js';
+import { COMPANY } from '../data/products.js';
+import { useSettings } from '../data/settings.jsx';
 import { useProducts } from '../data/catalogue.jsx';
 
 /* ---------------- Section frame ---------------- */
@@ -31,12 +32,14 @@ export const useStats = () => [
 ];
 
 function FounderPhoto() {
+  const { founder } = useSettings();
   const [bad, setBad] = useState(false);
-  if (!FOUNDER.photo || bad) return <span className="ap-av" role="img" aria-label={FOUNDER.name}>{FOUNDER.initials}</span>;
-  return <img src={FOUNDER.photo} alt={`${FOUNDER.name}, ${FOUNDER.role}`} width="800" height="969" loading="lazy" onError={() => setBad(true)} />;
+  if (!founder.photo || bad) return <span className="ap-av" role="img" aria-label={founder.name}>{founder.initials}</span>;
+  return <img src={founder.photo} alt={`${founder.name}, ${founder.role}`} width="800" height="969" loading="lazy" onError={() => setBad(true)} />;
 }
 
 export function About() {
+  const { about, journey, founder } = useSettings();
   const stats = useStats();
   return (
     <>
@@ -66,7 +69,7 @@ export function About() {
 
           <div className="ap-facts reveal">
             <h3>Company details</h3>
-            <dl>{ABOUT.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <dl>{about.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </div>
         </div>
       </section>
@@ -75,18 +78,18 @@ export function About() {
         <div className="wrap">
           <header className="sx-head center reveal"><span className="sx-no"><span className="n">03 <i /></span>Our journey</span><h2>How we got here</h2></header>
           <ol className="ap-tl">
-            {JOURNEY.map(([y, t, d]) => <li key={y} className="reveal"><b>{y}</b><h3>{t}</h3><p>{d}</p></li>)}
+            {journey.map(([y, t, d]) => <li key={y} className="reveal"><b>{y}</b><h3>{t}</h3><p>{d}</p></li>)}
           </ol>
         </div>
       </section>
 
       <section className="ap-fd" id="founder">
         <div className="wrap">
-          <figure className="ap-fd-photo reveal"><FounderPhoto /></figure>
+          <figure className="ap-fd-photo reveal"><FounderPhoto key={founder.photo} /></figure>
           <div className="ap-fd-copy reveal">
             <span className="ap-kicker">Founder</span>
-            <blockquote>{FOUNDER.quote}</blockquote>
-            <p className="ap-fd-name"><b>{FOUNDER.name}</b><span>{FOUNDER.role}</span></p>
+            <blockquote>{founder.quote}</blockquote>
+            <p className="ap-fd-name"><b>{founder.name}</b><span>{founder.role}</span></p>
           </div>
         </div>
       </section>
@@ -282,12 +285,16 @@ export function Faq() {
 }
 
 /* ---------------- Contact ---------------- */
-const CARDS = [
-  { Icon: Pin, t: 'Visit us', lines: [COMPANY.name, COMPANY.address] },
-  { Icon: Phone, t: 'Call or WhatsApp', lines: [COMPANY.phone, `WhatsApp: ${COMPANY.whatsapp}`] },
-  { Icon: Mail, t: 'Email us', lines: [COMPANY.email, 'We reply within one working day'] },
-];
+const useCards = () => {
+  const { company } = useSettings();
+  return [
+    { Icon: Pin, t: 'Visit us', lines: [COMPANY.name, company.address].filter(Boolean) },
+    { Icon: Phone, t: 'Call or WhatsApp', lines: [company.phone, company.whatsapp && `WhatsApp: ${company.whatsapp}`].filter(Boolean) },
+    { Icon: Mail, t: 'Email us', lines: company.email ? [company.email, 'We reply within one working day'] : [] },
+  ].filter((c) => c.lines.length);
+};
 export function Contact({ hideHead }) {
+  const { company } = useSettings();
   return (
     <Sec id="contact" hideHead={hideHead} no="07" label="Contact" tone="sage" title="Let's talk" sub="Questions about our products, a dealership or an order? We're happy to help.">
       <div className="ct ct-v2">
@@ -296,12 +303,12 @@ export function Contact({ hideHead }) {
           <div className="ct-block">
             <h3>Head office &amp; factory</h3>
             <p className="ct-name">{COMPANY.name}</p>
-            <p>{COMPANY.address}</p>
+            <p>{company.address}</p>
             <ul>
-              <li><Phone size={18} /><span><b>Phone</b>{COMPANY.phone}</span></li>
-              <li><Chat size={18} /><span><b>WhatsApp</b>{COMPANY.whatsapp}</span></li>
-              <li><Mail size={18} /><span><b>Email</b>{COMPANY.email}</span></li>
-              <li><Clock size={18} /><span><b>Office hours</b>{COMPANY.hours}</span></li>
+              {company.phone && <li><Phone size={18} /><span><b>Phone</b>{company.phone}</span></li>}
+              {company.whatsapp && <li><Chat size={18} /><span><b>WhatsApp</b>{company.whatsapp}</span></li>}
+              {company.email && <li><Mail size={18} /><span><b>Email</b>{company.email}</span></li>}
+              {company.hours && <li><Clock size={18} /><span><b>Office hours</b>{company.hours}</span></li>}
             </ul>
           </div>
           <div className="ct-block">
@@ -318,4 +325,4 @@ export function Contact({ hideHead }) {
   );
 }
 
-export { BENEFITS, DSTEPS, CARDS };
+export { BENEFITS, DSTEPS, useCards };
