@@ -1,12 +1,16 @@
-import { saveEnquiry } from '../../src/enquiries.js';
-import { supabase } from '../../src/supabase.js';
+import { handleRequest, tooLarge, MAX_BODY_BYTES } from '../../src/router.js';
+import { getSupabase } from '../../src/supabase.js';
+
+const reply = ({ status, body }) => Response.json(body, { status });
 
 export default async (req) => {
-  if (req.method !== 'POST') return Response.json({ error: 'Method not allowed' }, { status: 405 });
-  const type = new URL(req.url).pathname.replace(/^\/api\//, '');
-  const body = await req.json().catch(() => null);
-  const result = await saveEnquiry(type, body, supabase);
-  return Response.json(result.body, { status: result.status });
+  if (Number(req.headers.get('content-length')) > MAX_BODY_BYTES) return reply(tooLarge());
+  const text = await req.text();
+  return reply(await handleRequest({ method: req.method, path: new URL(req.url).pathname, text }, getSupabase));
 };
 
-export const config = { path: '/api/:type' };
+// Netlify answers 429 by itself once one IP passes the limit.
+export const config = {
+  path: '/api/*',
+  rateLimit: { windowLimit: 5, windowSize: 60, aggregateBy: ['ip', 'domain'] },
+};

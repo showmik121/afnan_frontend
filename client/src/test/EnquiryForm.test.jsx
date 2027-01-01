@@ -60,4 +60,13 @@ describe('EnquiryForm', () => {
     await waitFor(() => expect(fetch).toHaveBeenCalled());
     expect(fetch.mock.calls[0][0]).toBe('/api/dealer');
   });
+
+  it('asks the visitor to wait when rate limited', async () => {
+    fetch.mockResolvedValueOnce({ ok: false, status: 429 });
+    render(<EnquiryForm />);
+    await userEvent.type(screen.getByLabelText('Your name'), 'Rahim');
+    await userEvent.type(screen.getByLabelText('Mobile number'), '01712345678');
+    await userEvent.click(screen.getByRole('button', { name: /send message/i }));
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/wait a minute/i));
+  });
 });

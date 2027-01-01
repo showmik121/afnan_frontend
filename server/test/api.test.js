@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createApp } from '../src/app.js';
+import handler, { config } from '../netlify/functions/api.js';
 
 const insert = vi.fn();
 const db = { from: vi.fn(() => ({ insert })) };
@@ -9,7 +10,7 @@ let base;
 beforeEach(async () => {
   db.from.mockClear();
   insert.mockReset().mockResolvedValue({ error: null });
-  server = createApp(db).listen(0);
+  server = createApp(() => db).listen(0);
   await new Promise((done) => server.once('listening', done));
   base = `http://localhost:${server.address().port}`;
 });
@@ -46,5 +47,59 @@ describe('API', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     insert.mockResolvedValue({ error: { message: 'down' } });
     expect((await post('/api/contact', { name: 'A', phone: '01712345678' })).status).toBe(502);
+  });
+
+  it('uses one error shape and names the field', async () => {
+    const res = await post('/api/contact', { name: 'A' });
+    expect(await res.json()).toEqual({ error: { code: 'validation_error', message: 'phone is required', field: 'phone' } });
+  });
+
+  it('rejects wrong methods, bad JSON and large bodies', async () => {
+    expect((await fetch(base + '/api/contact')).status).toBe(405);
+    expect((await fetch(base + '/api/contact', { method: 'POST', body: '{' })).status).toBe(400);
+    expect((await post('/api/contact', { msg: 'x'.repeat(30000) })).status).toBe(413);
+    expect(insert).not.toHaveBeenCalled();
+  });
+
+  it('pretends to accept a filled honeypot without saving', async () => {
+    const res = await post('/api/contact', { name: 'Bot', phone: '01712345678', hp_field: 'spam' });
+    expect(res.status).toBe(201);
+    expect(insert).not.toHaveBeenCalled();
+  });
+
+  it('never logs what the visitor typed', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    insert.mockResolvedValue({ error: { code: '23514', message: 'Rahim 01712345678 secret text' } });
+    await post('/api/contact', { name: 'Rahim', phone: '01712345678', msg: 'secret text' });
+    expect(log.mock.calls.flat().join(' ')).not.toMatch(/Rahim|01712345678|secret/);
+    log.mockRestore();
+  });
+});
+
+describe('Netlify function', () => {
+  const send = (path, body) => handler(new Request('http://site' + path, { method: 'POST', body: JSON.stringify(body) }));
+
+  it('covers every API path with a per-IP rate limit', () => {
+    expect(config.path).toBe('/api/*');
+    expect(config.rateLimit.aggregateBy).toContain('ip');
+  });
+
+  it('routes like Express does', async () => {
+    vi.stubEnv('SUPABASE_SECRET_KEY', 'test-key'); // both requests stop before any network call
+    expect((await send('/api/nothing/here', {})).status).toBe(404);
+    expect((await send('/api/contact', {})).status).toBe(400);
+    vi.unstubAllEnvs();
+  });
+
+  it('fails clearly without the secret key', async () => {
+    vi.resetModules(); // drop the client cached by the previous test
+    const { default: fresh } = await import('../netlify/functions/api.js');
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.stubEnv('SUPABASE_SECRET_KEY', '');
+    const res = await fresh(new Request('http://site/api/contact', { method: 'POST', body: JSON.stringify({ name: 'A', phone: '01712345678' }) }));
+    expect(res.status).toBe(500);
+    expect(log.mock.calls.flat().join(' ')).toMatch(/SUPABASE_SECRET_KEY is not set/);
+    vi.unstubAllEnvs();
+    log.mockRestore();
   });
 });

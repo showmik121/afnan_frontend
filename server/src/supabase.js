@@ -1,8 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 
-// The publishable key is safe to commit: Row Level Security only allows inserting messages.
-// Never put a secret / service_role key here; use an environment variable for that.
-const url = process.env.SUPABASE_URL || 'https://tlnyukovbhvpxfpucxnv.supabase.co';
-const key = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable__w8dnzMPWep4y-J8vDlsvw_r93kh57p';
+// Server only. The secret key bypasses Row Level Security: set it in the environment, never in code.
+const DEFAULT_URL = 'https://tlnyukovbhvpxfpucxnv.supabase.co';
+let client;
 
-export const supabase = createClient(url, key, { auth: { persistSession: false } });
+export function getSupabase() {
+  if (client) return client;
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!key) throw new Error('SUPABASE_SECRET_KEY is not set. Add it in Netlify environment variables, or in server/.env for local runs.');
+  client = createClient(process.env.SUPABASE_URL || DEFAULT_URL, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  return client;
+}

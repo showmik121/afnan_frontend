@@ -40,13 +40,16 @@ server/              # API
   src/app.js         # Express app
   src/index.js       # local / Node host entry point
   netlify/functions/ # production entry point on Netlify
-supabase/schema.sql  # database tables and security rules
+supabase/migrations/ # database changes, run in order in the Supabase SQL Editor
 netlify.toml         # build and hosting settings
 ```
 
 ## API
 
-`POST /api/contact` and `POST /api/dealer` take JSON and save it to Supabase.
+`POST /api/contact` and `POST /api/dealer` take JSON and save it to Supabase. Errors look like
+`{ "error": { "code", "message", "field" } }`. One IP may send 5 requests a minute (Netlify only).
+
+The server needs `SUPABASE_SECRET_KEY`: set it in Netlify, and in `server/.env` for local runs.
 
 ## Before going live
 

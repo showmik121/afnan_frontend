@@ -5,9 +5,9 @@ const PHONE_RE = /^01[3-9]\d{8}$/;
 
 // Shared enquiry form: dealer = wholesale fields, otherwise a general message form.
 export default function EnquiryForm({ dealer = false }) {
-  const [f, setF] = useState({ name: '', email: '', phone: '', topic: 'Others', subject: '', shop: '', area: '', biz: 'Tea stall', qty: 'Under 10 kg', msg: '' });
+  const [f, setF] = useState({ name: '', email: '', phone: '', topic: 'Others', subject: '', shop: '', area: '', biz: 'Tea stall', qty: 'Under 10 kg', msg: '', hp_field: '' });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | failed | limited
   const formName = dealer ? 'dealer' : 'contact';
   const id = (k) => `${formName}-${k}`;
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); setErrors({ ...errors, [k]: undefined }); if (status !== 'sending') setStatus('idle'); };
@@ -27,9 +27,11 @@ export default function EnquiryForm({ dealer = false }) {
     const keys = dealer ? ['name', 'phone', 'shop', 'area', 'biz', 'qty', 'msg'] : ['name', 'email', 'phone', 'topic', 'subject', 'msg'];
     const row = Object.fromEntries(keys.map((k) => [k, f[k].trim()]));
     row.phone = row.phone.replace(/\D/g, '');
+    row.hp_field = f.hp_field;
     setStatus('sending');
     try {
       const res = await fetch(`/api/${formName}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(row) });
+      if (res.status === 429) { setStatus('limited'); return; }
       if (!res.ok) throw new Error(res.status);
       setStatus('sent');
       setF({ ...f, name: '', email: '', phone: '', subject: '', shop: '', area: '', msg: '' });
@@ -47,6 +49,10 @@ export default function EnquiryForm({ dealer = false }) {
   return (
     <form className="panel" onSubmit={submit} noValidate>
       <h2>{dealer ? 'Dealer enquiry' : 'Send us a message'}</h2>
+      {/* Honeypot: off screen and skipped by keyboard and screen readers. Only bots fill it. */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: -10000, width: 1, height: 1, overflow: 'hidden' }}>
+        <input name="hp_field" tabIndex={-1} autoComplete="off" value={f.hp_field} onChange={set('hp_field')} />
+      </div>
       <div className="fgrid">
         {fld('name', 'Your name', <input id={id('name')} name="name" maxLength={100} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id('name')}-err` : undefined} placeholder="Full name" value={f.name} onChange={set('name')} />)}
         {fld('phone', 'Mobile number', <input id={id('phone')} name="phone" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${id('phone')}-err` : undefined} type="tel" inputMode="numeric" placeholder="01XXXXXXXXX" value={f.phone} onChange={set('phone')} />)}
@@ -70,8 +76,9 @@ export default function EnquiryForm({ dealer = false }) {
       <button className="btn btn-primary" type="submit" disabled={status === 'sending'} style={{ marginTop: 20, minHeight: 52 }}>
         {status === 'sending' ? 'Sending…' : dealer ? 'Request dealer price' : 'Send message'}
       </button>
-      <p className={`f-status ${status}`} role="status" aria-live="polite">
+      <p className={`f-status ${status === 'limited' ? 'failed' : status}`} role="status" aria-live="polite">
         {status === 'sent' && "Thanks! We got your message and will call you within one working day."}
+        {status === 'limited' && "Too many tries. Please wait a minute and send again."}
         {status === 'failed' && "Sorry, your message didn't go through. Check your connection and try again."}
       </p>
     </form>
