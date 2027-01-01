@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { PRODUCTS } from '../data/products.js';
-import { supabase } from '../lib/supabase.js';
 
 const PHONE_RE = /^01[3-9]\d{8}$/;
 
@@ -30,8 +29,8 @@ export default function EnquiryForm({ dealer = false }) {
     row.phone = row.phone.replace(/\D/g, '');
     setStatus('sending');
     try {
-      const { error } = await supabase.from(dealer ? 'dealer_enquiries' : 'contact_messages').insert(row);
-      if (error) throw error;
+      const res = await fetch(`/api/${formName}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(row) });
+      if (!res.ok) throw new Error(res.status);
       setStatus('sent');
       setF({ ...f, name: '', email: '', phone: '', subject: '', shop: '', area: '', msg: '' });
     } catch {
