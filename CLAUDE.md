@@ -8,3 +8,14 @@
   - From the Windows computer (D:\afnanf_frontend): `git pull` first, then
     `powershell -ExecutionPolicy Bypass -File scripts/push.ps1 "<short message>"`.
 - Keep the site responsive down to 390 px width.
+
+## Backend and admin work
+
+These rules override the "commit and push to `main`" step above.
+
+- Work on a feature branch. Push to `main` only after I confirm, because `main` deploys to the live Netlify site.
+- Every database change is a new numbered SQL file in `supabase/migrations/`. Never edit an applied one.
+- Secret keys live only in server environment variables. Never in client code, git or chat.
+- Every new table has Row Level Security enabled and explicit grants.
+- Every API route validates input and has tests, including unauthenticated and non-admin cases.
+- Do not invent business data (prices, phone numbers, certificates). Ask me.
