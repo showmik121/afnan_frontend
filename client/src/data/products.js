@@ -19,10 +19,8 @@ export const ABOUT = {
   facts: [
     ['Established', '2018'],
     ['Location', 'Tengra, Sreepur, Gazipur'],
-    ['Business', 'Manufacturer & marketer'],
     ['Products', 'Tea, coffee & fruit-drink premix'],
     ['Licence', 'BSTI approved (demo)'],
-    ['Team', '40+ people'],
   ],
 };
 /* Demo certificate details. Replace numbers, issuers and add `file` (image of the certificate) with the real documents. */
@@ -46,7 +44,9 @@ export const FOUNDER = {
   name: 'Md. Affan Rahman',
   role: 'Founder & Managing Director',
   initials: 'AR',
-  photo: 'https://images.unsplash.com/photo-1723990720514-65968a7d517b?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=800',
+  // No stock photo here: a borrowed face presented as the founder would be a lie.
+  // Put the real photograph in /public/img and point this at it.
+  photo: '',
   quote: 'We started with one idea: a good cup of tea should not need a kettle, a strainer or half an hour. Every sachet we pack is a promise that the taste will be the same on the first cup and the thousandth.',
 };
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Facebook, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck, Youtube } from '../components/Icons.jsx';
-import { ABOUT, COMPANY, FOUNDER, JOURNEY, PRODUCTS } from '../data/products.js';
+import { ABOUT, COMPANY, FOUNDER, JOURNEY, PRODUCTS, STORY } from '../data/products.js';
 
 /* ---------------- Section frame ---------------- */
 export function Sec({ id, no, label, title, sub, tone = 'paper', children, center, hideHead }) {
@@ -43,17 +43,16 @@ export function About() {
           <div className="ap-split">
             <div className="ap-copy reveal">
               <span className="ap-kicker">Our company</span>
-              <h1>Made in Gazipur, made for every cup.</h1>
-              <p className="ap-lead">{COMPANY.name} manufactures, packs and markets tea, coffee and fruit-drink premixes from Tengra, Sreepur, Gazipur.</p>
-              <p>Since 2018 our whole production line has stood in Tengra, close to the main road for easy transport and smooth distribution. Every sachet blends milk, tea, coffee and flavour, so anyone can make a creamy, consistent cup with just water, at home, in the office or at the tong stall.</p>
-              <p>Kara Milk Tea, Tension Kulfi Tea, Fu Coffee 3 in 1, C Orange and C Mango come in 12 g, 14 g and 20 g sachets, and Kara and Fu also in 1 kg packs for shops. As demand grows, the factory keeps improving its capacity.</p>
+              <h1>{STORY.title}</h1>
+              <p className="ap-lead">{COMPANY.name} blends, packs and sells tea, coffee and fruit-drink premixes from {COMPANY.address}.</p>
+              {STORY.body.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
               <div className="ap-links">
                 <Link to="/products" className="more">Our products <ArrowRight size={16} /></Link>
                 <Link to="/mission" className="ap-ghost">Mission &amp; vision</Link>
               </div>
             </div>
             <figure className="ap-photo reveal">
-              <img src="/img/factory.webp" alt="Aerial view of the Affan Food & Beverage factory beside the road and river in Tengra, Sreepur" width="1344" height="756" loading="lazy" />
+              <img src="/img/factory.webp" alt="The Affan Food & Beverage factory beside the road in Tengra, Sreepur" width="1344" height="756" loading="lazy" />
               <figcaption><Pin size={16} /> Our factory, Tengra, Sreepur</figcaption>
             </figure>
           </div>
@@ -71,7 +70,7 @@ export function About() {
 
       <section className="sx sx-white ap-jr" id="journey">
         <div className="wrap">
-          <header className="sx-head center reveal"><span className="sx-no"><span className="n">03 <i /></span>Our journey</span><h2>How we got here</h2></header>
+          <header className="sx-head center reveal"><span className="ap-kicker">Our journey</span><h2>How we got here</h2></header>
           <ol className="ap-tl">
             {JOURNEY.map(([y, t, d]) => <li key={y} className="reveal"><b>{y}</b><h3>{t}</h3><p>{d}</p></li>)}
           </ol>

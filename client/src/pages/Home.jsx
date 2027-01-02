@@ -42,23 +42,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sh-sec" id="story">
-        <div className="cl-wrap">
-          <div className="sh-story">
-            <figure><img src={STORY.photo} alt="The Affan Food & Beverage factory in Tengra, Sreepur" loading="lazy" /><figcaption>Our factory, Tengra, Sreepur</figcaption></figure>
-            <div>
-              <span className="sh-eyebrow">{STORY.eyebrow}</span>
-              <h2>{STORY.title}</h2>
-              {STORY.body.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
-              <dl className="sh-stats">
-                {STORY.stats.map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
-              </dl>
-              <Link to="/about" className="sh-more">Read our story</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="sh-sec" id="products">
         <div className="cl-wrap">
           <h2 className="sh-title">Our top picks</h2>

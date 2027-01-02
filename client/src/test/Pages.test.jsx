@@ -7,7 +7,7 @@ const at = (path) => render(<MemoryRouter initialEntries={[path]}><App /></Memor
 
 describe('Inner pages', () => {
   it.each([
-    ['/about', /made in gazipur/i], ['/products', /our products/i], ['/mission', /what drives us/i],
+    ['/about', /tea takes too long/i], ['/products', /our products/i], ['/mission', /what drives us/i],
     ['/wholesale', /sell affan/i], ['/quality', /licensed\. certified/i], ['/contact', /let.s talk/i],
   ])('%s has its own h1', (path, name) => {
     at(path);

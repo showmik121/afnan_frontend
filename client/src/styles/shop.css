@@ -287,3 +287,20 @@
   .sh-lines li img{width:44px}
   .sh-step output i{display:none}
 }
+
+/* ---- About page: balance the headline, copy and photo ---- */
+.ap-co .ap-split{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start}
+body .ap-co .ap-copy h1{font-size:clamp(32px,4.1vw,54px)!important;line-height:1.02!important;margin-bottom:16px}
+.ap-co .ap-copy .ap-lead{max-width:46ch}
+.ap-co .ap-copy p{max-width:54ch}
+.ap-co .ap-photo{position:sticky;top:112px}
+.ap-co .ap-photo img{aspect-ratio:5/4;object-fit:cover}
+.ap-co .ap-links{margin-top:22px}
+.ap-jr .sx-head{margin-bottom:clamp(20px,3vw,34px)}
+@media(max-width:1023px){
+  .ap-co .ap-split{grid-template-columns:minmax(0,1fr)}
+  .ap-co .ap-photo{position:relative;top:auto}
+  .ap-co .ap-photo img{aspect-ratio:16/10}
+}
+.ap-co .ap-facts dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+@media(max-width:899px){.ap-co .ap-facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
