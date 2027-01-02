@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Bag, Close } from './Icons.jsx';
-import { cardImg, imgFor, isCarton, sizeLabel, tk, unitLabel, unitNote, unitNoun, unitPrice } from '../data/products.js';
+import { CARTON, cardImg, imgFor, isCarton, sizeLabel, tk, unitLabel, unitNoun, unitPrice } from '../data/products.js';
 import { useCart } from '../context/Cart.jsx';
 
 export function Stepper({ n, onChange, label, unit }) {
@@ -33,6 +33,24 @@ export function BuyNow({ sku }) {
   return <button type="button" className="sh-buy" aria-label={`Buy one ${unitNoun(sku.s)} of ${sku.p.name} ${sizeLabel(sku.s)} now`} onClick={() => { if (!qtyOf(sku.key)) add(sku.key); go('/checkout'); }}>Buy now</button>;
 }
 
+/* The price a buyer pays, with the arithmetic that produced it right under it.
+   A shop owner should never have to work out what a carton costs. */
+export function PriceBlock({ s, big }) {
+  if (!isCarton(s)) {
+    return (
+      <div className={`sh-price${big ? ' big' : ''}`}>
+        <b>{tk(s.price)}</b><span>one {s.g / 1000} kg bag</span>
+      </div>
+    );
+  }
+  return (
+    <div className={`sh-price${big ? ' big' : ''}`}>
+      <b>{tk(unitPrice(s))}</b><span>{unitLabel(s)}</span>
+      <p className="sh-math"><i>{CARTON}</i> sachets <em>×</em> <i>{tk(s.price)}</i> each</p>
+    </div>
+  );
+}
+
 export function SkuCard({ sku }) {
   const { p, s } = sku;
   return (
@@ -40,8 +58,7 @@ export function SkuCard({ sku }) {
       <Link to={`/products/${p.id}?size=${s.g}`} className="sh-card-img"><img src={cardImg(p, s)} alt={`${p.name}, ${sizeLabel(s)}`} loading="lazy" /></Link>
       <h3><Link to={`/products/${p.id}?size=${s.g}`}>{p.name}</Link></h3>
       <p>{sizeLabel(s)}</p>
-      <b>{tk(unitPrice(s))}<em>{unitLabel(s)}</em></b>
-      <small className="sh-unit">{unitNote(s)}</small>
+      <PriceBlock s={s} />
       <AddButton sku={sku} />
     </article>
   );
@@ -55,8 +72,7 @@ export function WideCard({ sku, photo }) {
       <div>
         <h3><Link to={`/products/${p.id}?size=${s.g}`}>{p.name}</Link></h3>
         <p>{p.type}, {sizeLabel(s)}</p>
-        <b>{tk(unitPrice(s))}<em>{unitLabel(s)}</em></b>
-        <small className="sh-unit">{unitNote(s)}</small>
+        <PriceBlock s={s} />
         <div className="sh-acts"><AddButton sku={sku} /><BuyNow sku={sku} /></div>
       </div>
     </article>
@@ -93,7 +109,7 @@ export function CartLines() {
           <img src={imgFor(p, s)} alt="" />
           <div>
             <b>{p.name}</b>
-            <small>{isCarton(s) ? `${sizeLabel(s)} · ${unitLabel(s)}` : sizeLabel(s)}, {tk(unitPrice(s))} each</small>
+            <small>{isCarton(s) ? `${unitLabel(s)} · ${CARTON} × ${sizeLabel(s)} at ${tk(s.price)}` : sizeLabel(s)} — {tk(unitPrice(s))} each</small>
             <Stepper n={n} unit={unitNoun(s)} label={`${p.name} ${sizeLabel(s)}, ${unitNoun(s)}`} onChange={(v) => set(key, v)} />
           </div>
           <strong>{tk(unitPrice(s) * n)}</strong>

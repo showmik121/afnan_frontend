@@ -321,3 +321,47 @@ body .ap-co .ap-facts dd{margin:0;font:400 clamp(18px,1.9vw,23px)/1.25 var(--dis
 .ap-co{padding-bottom:clamp(40px,5vw,72px)!important}
 /* A cut-out pack photo shows whole, against the slide's own colour. */
 .sh-slide-ph.whole{object-fit:contain;object-position:50% 52%;padding:clamp(10px,1.6vw,22px) clamp(8px,1.4vw,20px)}
+
+/* ---- Price block: the figure, then the sum behind it ---- */
+.sh-price{margin-bottom:12px}
+.sh-price>b{display:block;font:600 22px/1 var(--head);color:var(--straw-x)}
+.sh-price>span{display:block;margin-top:3px;font:500 11.5px var(--head);letter-spacing:.1em;text-transform:uppercase;color:#8A7267}
+.sh-math{display:inline-flex;align-items:baseline;gap:5px;margin:8px 0 0;padding:5px 10px;border-radius:7px;
+  background:#F6E2D8;font:400 12.5px var(--body);color:#5C443A}
+.sh-math i{font:600 14px var(--head);font-style:normal;color:var(--ink)}
+.sh-math em{font-style:normal;color:#A48B80;padding:0 1px}
+.sh-price.big>b{font-size:clamp(34px,3.6vw,44px);font-family:var(--disp);font-weight:400}
+
+/* ---- Product page: what one carton costs ---- */
+.cl-sum{margin:0 0 18px;padding:clamp(16px,2vw,22px);border-radius:16px;background:#F9E7DE;border:1px solid #EDD2C6}
+.cl-sum-h{margin:0 0 14px;font:500 11.5px var(--head);letter-spacing:.16em;text-transform:uppercase;color:#8A7267}
+.cl-sum-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+.cl-sum-row>:is(span,strong){display:flex;flex-direction:column;gap:3px;font:400 12.5px var(--body);color:#6A544A}
+.cl-sum-row b{font:400 clamp(26px,3vw,34px)/1 var(--disp);color:var(--ink)}
+.cl-sum-row strong b{color:var(--straw-x)}
+.cl-sum-row i{font:400 22px var(--head);font-style:normal;color:#B59A8D}
+.cl-sum-note{margin:14px 0 0;font:400 14px/1.6 var(--body);color:#5C443A}
+.cl-sum-note a{color:var(--straw-x);border-bottom:1px solid currentColor}
+.cl-sizes button small{display:block;margin-top:2px;font:400 11.5px var(--body);color:#8A7267}
+.cl-sizes button.on small{color:inherit;opacity:.8}
+
+/* ---- Home: how a carton is priced ---- */
+.sh-carton{padding:clamp(22px,3vw,38px);border-radius:20px;background:#FBF3EE;border:1px solid #EFDCD3}
+.sh-carton-tx h2{font:400 clamp(26px,3vw,36px)/1.1 var(--disp);margin:0 0 10px}
+.sh-carton-tx p{margin:0 0 20px;max-width:62ch;font:400 16px/1.65 var(--body);color:#5C443A}
+.sh-carton-eq{display:flex;align-items:center;flex-wrap:wrap;gap:12px clamp(14px,2.4vw,30px)}
+.sh-carton-eq>div{display:flex;flex-direction:column;gap:4px;min-width:74px}
+.sh-carton-eq b{font:400 clamp(30px,4vw,48px)/1 var(--disp);color:var(--ink)}
+.sh-carton-eq span{font:500 11.5px var(--head);letter-spacing:.1em;text-transform:uppercase;color:#8A7267}
+.sh-carton-eq .tot b{color:var(--straw-x)}
+.sh-carton-eq i{font:400 clamp(22px,2.6vw,30px) var(--head);font-style:normal;color:#BFA294}
+.sh-carton-eg{margin:18px 0 0;font:400 13.5px/1.55 var(--body);color:#8A7267}
+
+@media(max-width:699px){
+  .sh-price>b{font-size:20px}
+  .sh-math{font-size:11.5px;padding:4px 8px;gap:4px}
+  .sh-math i{font-size:13px}
+  .sh-carton-eq{gap:10px 14px}
+  .sh-carton-eq>div{min-width:62px}
+}
+@media(max-width:380px){.sh-math{flex-wrap:wrap}}

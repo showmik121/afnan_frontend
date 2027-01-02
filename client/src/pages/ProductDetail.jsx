@@ -54,22 +54,31 @@ export default function ProductDetail() {
                 <div className="cl-sizes" role="radiogroup" aria-label="Choose pack size">
                   {p.sizes.map((z, i) => (
                     <button key={z.g} role="radio" aria-checked={i === si} className={i === si ? 'on' : ''} onClick={() => setSi(i)}>
-                      <b>{packLabel(z)}</b><span>{tk(unitPrice(z))}</span>
+                      <b>{packLabel(z)}</b><span>{tk(unitPrice(z))}</span><small>{isCarton(z) ? `${CARTON} × ${tk(z.price)}` : 'one bag'}</small>
                     </button>
                   ))}
                 </div>
               )}
-              <div className="cl-price">
-                <strong>{tk(unitPrice(s))}</strong>
-                <span>
-                  {unitLabel(s)}.{' '}
-                  {isCarton(s)
-                    ? `${CARTON} × ${s.g} g, ${tk(s.price)} each. One sachet makes a ${s.ml} ml cup.`
-                    : 'Bought one bag at a time. Makes about 50 to 83 cups.'}
-                </span>
-              </div>
-              {isCarton(s) && (
-                <p className="cl-sold">Sachets are sold by the carton, not one at a time. The 1 kg bags can be bought singly.</p>
+              {isCarton(s) ? (
+                <div className="cl-sum" aria-label="How the carton price is worked out">
+                  <p className="cl-sum-h">What one carton costs</p>
+                  <div className="cl-sum-row">
+                    <span><b>{CARTON}</b>sachets in the box</span>
+                    <i aria-hidden="true">×</i>
+                    <span><b>{tk(s.price)}</b>printed on each</span>
+                    <i aria-hidden="true">=</i>
+                    <strong><b>{tk(unitPrice(s))}</b>one carton</strong>
+                  </div>
+                  <p className="cl-sum-note">
+                    Sold by the carton, not one sachet at a time. Each {s.g} g sachet makes a {s.ml} ml cup, so a carton is {CARTON} cups.
+                    {' '}<Link to="/wholesale">Shops pay a lower dealer price</Link>.
+                  </p>
+                </div>
+              ) : (
+                <div className="cl-price">
+                  <strong>{tk(s.price)}</strong>
+                  <span>One 1 kg bag, bought on its own. Makes about 50 to 83 cups.</span>
+                </div>
               )}
               <div className="cl-pd-cta">
                 <AddButton sku={sku} /><BuyNow sku={sku} />
@@ -95,10 +104,15 @@ export default function ProductDetail() {
             <div className="cl-fact">
               <h2>Pack sizes</h2>
               <table className="cl-table">
-                <thead><tr><th>Pack</th><th>Sold as</th><th>Price</th></tr></thead>
+                <thead><tr><th>Pack</th><th>In a carton</th><th>Each</th><th>Carton price</th></tr></thead>
                 <tbody>
                   {p.sizes.map((z) => (
-                    <tr key={z.g}><td>{sizeLabel(z)}</td><td>{unitLabel(z)}</td><td>{tk(unitPrice(z))}</td></tr>
+                    <tr key={z.g}>
+                      <td>{sizeLabel(z)}</td>
+                      <td>{isCarton(z) ? `${CARTON} sachets` : 'sold singly'}</td>
+                      <td>{isCarton(z) ? tk(z.price) : '—'}</td>
+                      <td><b>{tk(unitPrice(z))}</b></td>
+                    </tr>
                   ))}
                 </tbody>
               </table>

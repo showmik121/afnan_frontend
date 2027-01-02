@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Banner from '../components/Banner.jsx';
 import { Row, SkuCard, WideCard } from '../components/Shop.jsx';
 import { Star } from '../components/Icons.jsx';
-import { CARTON, PRODUCTS, REVIEWS, REVIEWS_ARE_SAMPLES, SKUS, STORY, byId, skuOf } from '../data/products.js';
+import { CARTON, PRODUCTS, REVIEWS, REVIEWS_ARE_SAMPLES, SKUS, STORY, byId, sizeLabel, skuOf, tk, unitPrice } from '../data/products.js';
 import useReveal from '../hooks/useReveal.js';
 import { HowTo } from './sections.jsx';
 
@@ -16,6 +16,7 @@ const CATS = [
 ];
 const PICKS = ['tension-14', 'kara-14', 'fu-14', 'c-orange-10'];
 const BRANDS = [['tension', 'Tension'], ['kara', 'Kara'], ['fu', 'Fu'], ['c-orange', 'C']];
+const EG = skuOf('kara-14');
 const sachets = (...cats) => SKUS.filter(({ p, s }) => cats.includes(p.cat) && !s.bulk);
 
 function Stars({ n }) {
@@ -42,10 +43,28 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="sh-sec" id="carton">
+        <div className="cl-wrap">
+          <div className="sh-carton">
+            <div className="sh-carton-tx">
+              <h2>How a carton is priced</h2>
+              <p>Sachets are sold by the box, never one at a time. Count the sachets, multiply by the price printed on the pack, and that is what you pay.</p>
+            </div>
+            <div className="sh-carton-eq" aria-label={`One carton holds ${CARTON} sachets at ${tk(EG.s.price)} each, so it costs ${tk(unitPrice(EG.s))}`}>
+              <div><b>{CARTON}</b><span>sachets</span></div>
+              <i aria-hidden="true">&times;</i>
+              <div><b>{tk(EG.s.price)}</b><span>each</span></div>
+              <i aria-hidden="true">=</i>
+              <div className="tot"><b>{tk(unitPrice(EG.s))}</b><span>one carton</span></div>
+            </div>
+            <p className="sh-carton-eg">Shown for {EG.p.name}, {sizeLabel(EG.s)}. Every size works the same way; only the 1 kg bags are sold singly.</p>
+          </div>
+        </div>
+      </section>
+
       <section className="sh-sec" id="products">
         <div className="cl-wrap">
           <h2 className="sh-title">Our top picks</h2>
-          <p className="sh-sub">Sachets leave the factory by the carton &mdash; {CARTON} to a box, one price.</p>
           <div className="sh-wides">{PICKS.map((k) => <WideCard key={k} sku={skuOf(k)} photo={skuOf(k).p.scene} />)}</div>
         </div>
       </section>
