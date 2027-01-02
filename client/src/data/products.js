@@ -78,7 +78,7 @@ export const PRODUCTS = [
   {
     id: 'kara', brand: 'KARA', bnBrand: 'কড়া', name: 'Kara Milk Tea', bn: 'কড়া মিল্ক টি প্রিমিক্স',
     cat: 'tea', word: 'KARA', collection: 'Milk tea collection', type: 'Milk tea premix',
-    bg: '#ECEAE4', deep: '#2B2F33', accent: '#6B6F73', img: 'kara', decor: 'milk', scene: '/img/scene-kara.webp', scenePacks: true, sceneRatio: '864/1152',
+    bg: '#ECEAE4', deep: '#2B2F33', accent: '#6B6F73', img: 'kara', decor: 'milk', scene: '/img/scene-kara.webp', bulkPhoto: '/img/ph-kara-1kg.webp', scenePacks: true, sceneRatio: '864/1152',
     desc: 'Strong, milky, tong-stall style tea. The cup that starts every Bangladeshi morning.',
     about: 'Kara is everyday milk tea, made strong and creamy the way it is served at the tong stall. It comes in single-cup sachets for home and office, and in a 1 kg pack for shops and tea stalls.',
     chips: ['Skimmed milk', 'Instant tea', 'Creamy'],
@@ -90,7 +90,7 @@ export const PRODUCTS = [
   {
     id: 'fu', brand: 'FU', bnBrand: 'ফু', name: 'Fu Coffee 3 in 1', bn: 'ফু কফি প্রিমিক্স',
     cat: 'coffee', word: 'COFFEE', collection: 'Coffee collection', type: '3-in-1 coffee premix',
-    bg: '#F3D9D3', deep: '#8E1520', accent: '#C3242F', img: 'fu', scene: '/img/scene-fu.webp', scenePacks: true, sceneRatio: '864/1152', decor: 'coffee',
+    bg: '#F3D9D3', deep: '#8E1520', accent: '#C3242F', img: 'fu', scene: '/img/scene-fu.webp', bulkPhoto: '/img/ph-fu-1kg.webp', scenePacks: true, sceneRatio: '864/1152', decor: 'coffee',
     desc: 'Coffee, creamer and sugar, perfectly balanced. “Three in one”, ready in seconds.',
     about: 'Fu is a 3-in-1 coffee: instant coffee, creamer and sugar mixed in the right balance, so every cup tastes the same. As the pack says, একের ভিতরে তিন. Available in sachets and a 1 kg pack.',
     chips: ['Instant coffee', 'Creamer', '3 in 1'],
@@ -145,7 +145,7 @@ export const unitNote = (s) => (s.bulk ? `${s.g / 1000} kg bag` : `${CARTON} × 
 export const unitOf = (s, n) => `${n} ${unitNoun(s)}${n === 1 ? '' : 's'}`;
 
 // The photographed pack shot, used on cards and tiles.
-export const cardImg = (p, s) => (s && s.bulk ? `/img/${p.img}-1kg.webp` : p.scene || imgFor(p, s));
+export const cardImg = (p, s) => (s && s.bulk ? p.bulkPhoto || `/img/${p.img}-1kg.webp` : p.scene || imgFor(p, s));
 
 export const SKUS = PRODUCTS.flatMap((p) => p.sizes.map((s) => ({ p, s, key: `${p.id}-${s.g}` })));
 export const skuOf = (key) => SKUS.find((x) => x.key === key);

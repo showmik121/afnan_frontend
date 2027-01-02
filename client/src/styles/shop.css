@@ -319,3 +319,5 @@ body .ap-co .ap-facts dd{margin:0;font:400 clamp(18px,1.9vw,23px)/1.25 var(--dis
 .ap-fd.no-photo .ap-fd-copy{margin:0 auto}
 .ap-fd.no-photo blockquote{margin-inline:auto}
 .ap-co{padding-bottom:clamp(40px,5vw,72px)!important}
+/* A cut-out pack photo shows whole, against the slide's own colour. */
+.sh-slide-ph.whole{object-fit:contain;object-position:50% 52%;padding:clamp(10px,1.6vw,22px) clamp(8px,1.4vw,20px)}

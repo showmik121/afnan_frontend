@@ -79,7 +79,7 @@ export default function Home() {
         <div className="cl-wrap">
           <header className="sh-head"><h2>1 kg packs</h2><span><Link to="/products?cat=bulk">View all</Link></span></header>
           <p className="sh-sub left">The only packs you can buy one at a time.</p>
-          <div className="sh-wides">{SKUS.filter(({ s }) => s.bulk).map((k) => <WideCard key={k.key} sku={k} />)}</div>
+          <div className="sh-wides">{SKUS.filter(({ s }) => s.bulk).map((k) => <WideCard key={k.key} sku={k} photo={k.p.bulkPhoto} />)}</div>
         </div>
       </section>
 

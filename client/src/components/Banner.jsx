@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const SLIDES = [
-  { id: 'all', h: 'A happy cup in 30 seconds', p: 'Tea, coffee and fruit drinks in single sachets.', to: '/products', cta: 'Shop all products', packs: ['c-orange', 'kara', 'tension', 'fu', 'c-mango'] },
+  { id: 'all', h: 'A happy cup in 30 seconds', p: 'Tea, coffee and fruit drinks in single sachets.', to: '/products', cta: 'Shop all products', photo: '/img/hero-packs.webp', whole: true },
   { id: 'kulfi', h: 'Kulfi, in a cup of tea', p: 'Full-cream milk, strong tea and cardamom.', to: '/products/tension', cta: 'Shop Tension', photo: '/img/scene-tension-2.webp' },
-  { id: 'fruit', h: 'Orange or mango?', p: 'Fruit drinks with chia seeds and isabgol.', to: '/products?cat=drink', cta: 'Shop fruit drinks', packs: ['c-orange', 'c-mango'] },
+  { id: 'fruit', h: 'Orange or mango?', p: 'Fruit drinks with chia seeds and isabgol.', to: '/products?cat=drink', cta: 'Shop fruit drinks', photo: '/img/ph-c-both.webp' },
 ];
 const calm = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -26,9 +26,7 @@ export default function Banner() {
           return (
             <div key={s.id} className={`sh-slide ${s.id}${k === i ? ' on' : ''}`} {...(k === i ? {} : { inert: '', 'aria-hidden': true })}>
               <div className="sh-slide-tx"><T>{s.h}</T><p>{s.p}</p><Link to={s.to} className="cl-btn">{s.cta}</Link></div>
-              {s.photo
-                ? <img className="sh-slide-ph" src={s.photo} alt="" />
-                : <div className="sh-fan" data-n={s.packs.length}>{s.packs.map((f) => <img key={f} src={`/img/${f}.webp`} alt="" />)}</div>}
+              <img className={`sh-slide-ph${s.whole ? ' whole' : ''}`} src={s.photo} alt="" />
             </div>
           );
         })}
