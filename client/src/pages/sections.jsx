@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { ArrowRight, Box, Chat, Clock, Coin, Cup, Eye, Facebook, Label, Mail, Phone, Pin, Plus, Shield, Store, Target, Truck, Youtube } from '../components/Icons.jsx';
-import { ABOUT, COMPANY, FOUNDER, JOURNEY, PRODUCTS, STORY } from '../data/products.js';
+import { ABOUT, COMPANY, FOUNDER, PRODUCTS, STORY } from '../data/products.js';
 
 /* ---------------- Section frame ---------------- */
 export function Sec({ id, no, label, title, sub, tone = 'paper', children, center, hideHead }) {
@@ -22,13 +22,6 @@ export function Sec({ id, no, label, title, sub, tone = 'paper', children, cente
   );
 }
 
-export const STATS = [
-  { n: String(PRODUCTS.length), l: 'Premix products' },
-  { n: '3', l: 'Sachet sizes' },
-  { n: '1 kg', l: 'Packs for shops' },
-  { n: '1', l: 'Sachet, one cup' },
-];
-
 function FounderPhoto() {
   const [bad, setBad] = useState(false);
   if (!FOUNDER.photo || bad) return <span className="ap-av" role="img" aria-label={FOUNDER.name}>{FOUNDER.initials}</span>;
@@ -44,12 +37,7 @@ export function About() {
             <div className="ap-copy reveal">
               <span className="ap-kicker">Our company</span>
               <h1>{STORY.title}</h1>
-              <p className="ap-lead">{COMPANY.name} blends, packs and sells tea, coffee and fruit-drink premixes from {COMPANY.address}.</p>
               {STORY.body.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
-              <div className="ap-links">
-                <Link to="/products" className="more">Our products <ArrowRight size={16} /></Link>
-                <Link to="/mission" className="ap-ghost">Mission &amp; vision</Link>
-              </div>
             </div>
             <figure className="ap-photo reveal">
               <img src="/img/factory.webp" alt="The Affan Food & Beverage factory beside the road in Tengra, Sreepur" width="1344" height="756" loading="lazy" />
@@ -57,29 +45,15 @@ export function About() {
             </figure>
           </div>
 
-          <div className="ap-stats reveal">
-            {STATS.map((x) => <div key={x.l}><b>{x.n}</b><span>{x.l}</span></div>)}
-          </div>
-
-          <div className="ap-facts reveal">
-            <h3>Company details</h3>
-            <dl>{ABOUT.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          </div>
+          <dl className="ap-facts reveal">
+            {ABOUT.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
         </div>
       </section>
 
-      <section className="sx sx-white ap-jr" id="journey">
+      <section className={`ap-fd${FOUNDER.photo ? '' : ' no-photo'}`} id="founder">
         <div className="wrap">
-          <header className="sx-head center reveal"><span className="ap-kicker">Our journey</span><h2>How we got here</h2></header>
-          <ol className="ap-tl">
-            {JOURNEY.map(([y, t, d]) => <li key={y} className="reveal"><b>{y}</b><h3>{t}</h3><p>{d}</p></li>)}
-          </ol>
-        </div>
-      </section>
-
-      <section className="ap-fd" id="founder">
-        <div className="wrap">
-          <figure className="ap-fd-photo reveal"><FounderPhoto /></figure>
+          {FOUNDER.photo && <figure className="ap-fd-photo reveal"><FounderPhoto /></figure>}
           <div className="ap-fd-copy reveal">
             <span className="ap-kicker">Founder</span>
             <blockquote>{FOUNDER.quote}</blockquote>
@@ -91,10 +65,8 @@ export function About() {
       <section className="sx sx-paper ap-cta" id="join">
         <div className="wrap">
           <h2>Want Affan in your shop?</h2>
-          <p>Dealer prices on sachets and 1 kg packs, delivered to you.</p>
           <div className="ap-links">
             <Link to="/wholesale" className="more">Become a dealer <ArrowRight size={16} /></Link>
-            <Link to="/contact" className="ap-ghost">Talk to us</Link>
           </div>
         </div>
       </section>

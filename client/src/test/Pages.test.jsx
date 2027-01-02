@@ -14,9 +14,10 @@ describe('Inner pages', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(name);
   });
 
-  it('about page shows company details and the founder', () => {
+  it('about page shows the company facts and the founder', () => {
     at('/about');
-    expect(screen.getByText(/company details/i)).toBeInTheDocument();
+    expect(screen.getByText('Established')).toBeInTheDocument();
+    expect(screen.getByText('5 premix blends')).toBeInTheDocument();
     expect(screen.getAllByText(/founder/i).length).toBeGreaterThan(0);
   });
 

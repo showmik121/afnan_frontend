@@ -18,8 +18,8 @@ export const COMPANY = {
 export const ABOUT = {
   facts: [
     ['Established', '2018'],
-    ['Location', 'Tengra, Sreepur, Gazipur'],
-    ['Products', 'Tea, coffee & fruit-drink premix'],
+    ['Factory', 'Tengra, Sreepur, Gazipur'],
+    ['Range', '5 premix blends'],
     ['Licence', 'BSTI approved (demo)'],
   ],
 };
@@ -47,7 +47,7 @@ export const FOUNDER = {
   // No stock photo here: a borrowed face presented as the founder would be a lie.
   // Put the real photograph in /public/img and point this at it.
   photo: '',
-  quote: 'We started with one idea: a good cup of tea should not need a kettle, a strainer or half an hour. Every sachet we pack is a promise that the taste will be the same on the first cup and the thousandth.',
+  quote: 'Every sachet we pack is a promise that the taste will be the same on the first cup and the thousandth.',
 };
 
 export const DELIVERY = {
@@ -176,14 +176,11 @@ export const REVIEWS = [
 
 /* The story blocks on the home page. */
 export const STORY = {
-  eyebrow: 'Made in Gazipur',
   title: 'It started with one complaint: tea takes too long.',
   body: [
-    'In 2018, in a rented room in Tengra, Sreepur, a small team started blending milk tea powder by hand. The idea was simple — a tea stall should not lose a customer because the kettle is still on the stove.',
-    'Eight years later the same blends leave that road in sealed sachets. Kara for the morning cup, Tension for the ones who want kulfi in their tea, Fu for the office desk, and C for the afternoon when tea feels too heavy.',
+    'In 2018 a small team started blending milk tea powder by hand in a rented room in Tengra, Sreepur. The idea was simple — a tea stall should not lose a customer because the kettle is still on the stove.',
+    'The same blends now leave that road in sealed sachets: five of them, made for Bangladeshi taste and ready in about thirty seconds.',
   ],
-  stats: [['2018', 'Year we started'], ['5', 'Premix blends'], ['30s', 'From sachet to cup'], ['1 kg', 'Bags for shops']],
-  photo: '/img/factory.webp',
   moment: {
     photo: '/img/couple.webp',
     eyebrow: 'One carton, many cups',

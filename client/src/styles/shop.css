@@ -302,5 +302,20 @@ body .ap-co .ap-copy h1{font-size:clamp(32px,4.1vw,54px)!important;line-height:1
   .ap-co .ap-photo{position:relative;top:auto}
   .ap-co .ap-photo img{aspect-ratio:16/10}
 }
-.ap-co .ap-facts dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
-@media(max-width:899px){.ap-co .ap-facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* One plain strip of facts, no card, no second stats row. */
+body .ap-co .ap-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,3vw,44px);
+  margin-top:clamp(34px,5vw,60px);padding:0;background:none!important;border-radius:0}
+body .ap-co .ap-facts>div{display:flex;flex-direction:column;gap:5px;padding:18px 0 0;border-top:1px solid rgba(43,29,20,.22)}
+body .ap-co .ap-facts dt{font:500 12px/1.3 var(--head);letter-spacing:.16em;text-transform:uppercase;color:#8A7267}
+body .ap-co .ap-facts dd{margin:0;font:400 clamp(18px,1.9vw,23px)/1.25 var(--disp);color:var(--ink)}
+@media(max-width:699px){
+  body .ap-co .ap-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin-top:26px}
+  body .ap-co .ap-facts>div{padding-top:13px}
+  body .ap-co .ap-facts dd{font-size:17px}
+}
+
+/* Founder: with no photograph yet, the quote stands on its own. */
+.ap-fd.no-photo .wrap{grid-template-columns:minmax(0,1fr);max-width:760px;text-align:center}
+.ap-fd.no-photo .ap-fd-copy{margin:0 auto}
+.ap-fd.no-photo blockquote{margin-inline:auto}
+.ap-co{padding-bottom:clamp(40px,5vw,72px)!important}
