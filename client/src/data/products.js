@@ -132,6 +132,21 @@ export const imgFor = (p, s) =>
 export const sizeLabel = (s) => (s.bulk ? '1 kg pack' : `${s.g} g sachet`);
 export const tk = (n) => '৳' + Number(n).toLocaleString('en-IN');
 
+/* How the packs are sold.
+   Sachets leave the factory by the carton: one carton holds CARTON sachets and is
+   bought whole. Only the 1 kg bags are sold one at a time. The sachet price on a
+   pack (s.price) stays the printed MRP; the carton price is what the buyer pays. */
+export const CARTON = 60;
+export const isCarton = (s) => !s.bulk;
+export const unitPrice = (s) => (s.bulk ? s.price : s.price * CARTON);
+export const unitLabel = (s) => (s.bulk ? '1 kg pack' : `Carton of ${CARTON}`);
+export const unitNoun = (s) => (s.bulk ? 'pack' : 'carton');
+export const unitNote = (s) => (s.bulk ? `${s.g / 1000} kg bag` : `${CARTON} × ${s.g} g · ${tk(s.price)} each`);
+export const unitOf = (s, n) => `${n} ${unitNoun(s)}${n === 1 ? '' : 's'}`;
+
+// The photographed pack shot, used on cards and tiles.
+export const cardImg = (p, s) => (s && s.bulk ? `/img/${p.img}-1kg.webp` : p.scene || imgFor(p, s));
+
 export const SKUS = PRODUCTS.flatMap((p) => p.sizes.map((s) => ({ p, s, key: `${p.id}-${s.g}` })));
 export const skuOf = (key) => SKUS.find((x) => x.key === key);
 
@@ -145,3 +160,35 @@ export const findSkus = (q) => {
 };
 
 export const CATEGORY_LABEL = { tea: 'Tea', coffee: 'Coffee', drink: 'Flavoured drink' };
+
+
+/* SAMPLE reviews. These are written for the layout, not by real customers.
+   Replace every one of them with real feedback before the site is advertised. */
+export const REVIEWS_ARE_SAMPLES = true;
+export const REVIEWS = [
+  { id: 'r1', name: 'Mahmudul Hasan', place: 'Tea stall owner, Sreepur', stars: 5, text: 'I keep a carton of Kara behind the counter. One sachet, hot water, done — no kettle, no straining. Customers say the taste is the same every single cup.' },
+  { id: 'r2', name: 'Nusrat Jahan', place: 'Mirpur, Dhaka', stars: 5, text: 'Tension tastes like kulfi in a tea cup. My husband used to skip breakfast tea because it took too long. Now he makes it himself in half a minute.' },
+  { id: 'r3', name: 'Rakibul Islam', place: 'Grocery shop, Gazipur', stars: 4, text: 'The cartons move fast, especially the 14 g. Margin is fair and the packs do not tear in the box. Delivery to my shop came in two days.' },
+  { id: 'r4', name: 'Sadia Afrin', place: 'Chattogram', stars: 5, text: 'I bought C Orange for my daughter thinking she would not like it. She finished the carton in three weeks. The chia seeds settle nicely at the bottom.' },
+  { id: 'r5', name: 'Tanvir Ahmed', place: 'Office manager, Uttara', stars: 5, text: 'We used to buy instant coffee jars for the office. Fu 3 in 1 is cheaper per cup and nobody argues about sugar any more.' },
+  { id: 'r6', name: 'Shahana Begum', place: 'Narsingdi', stars: 4, text: 'The 1 kg Kara bag lasts our family almost two months. I wish the scoop came inside the bag, but the tea itself is strong and milky.' },
+];
+
+/* The story blocks on the home page. */
+export const STORY = {
+  eyebrow: 'Made in Gazipur',
+  title: 'It started with one complaint: tea takes too long.',
+  body: [
+    'In 2018, in a rented room in Tengra, Sreepur, a small team started blending milk tea powder by hand. The idea was simple — a tea stall should not lose a customer because the kettle is still on the stove.',
+    'Eight years later the same blends leave that road in sealed sachets. Kara for the morning cup, Tension for the ones who want kulfi in their tea, Fu for the office desk, and C for the afternoon when tea feels too heavy.',
+  ],
+  stats: [['2018', 'Year we started'], ['5', 'Premix blends'], ['30s', 'From sachet to cup'], ['1 kg', 'Bags for shops']],
+  photo: '/img/factory.webp',
+  moment: {
+    photo: '/img/couple.webp',
+    eyebrow: 'One carton, many cups',
+    title: 'The same cup at home, at the shop and at the desk.',
+    body: 'A carton of sixty sachets sits in the kitchen drawer, under the counter of a tong stall, or in an office pantry. Whoever tears it open gets the same measured blend — the first cup and the sixtieth taste alike.',
+    cta: ['See the cartons', '/products'],
+  },
+};

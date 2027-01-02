@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Bag, Close } from './Icons.jsx';
-import { imgFor, sizeLabel, tk } from '../data/products.js';
+import { cardImg, imgFor, isCarton, sizeLabel, tk, unitLabel, unitNote, unitNoun, unitPrice } from '../data/products.js';
 import { useCart } from '../context/Cart.jsx';
 
-export function Stepper({ n, onChange, label }) {
+export function Stepper({ n, onChange, label, unit }) {
   return (
     <span className="sh-step" role="group" aria-label={`Quantity, ${label}`}>
       <button type="button" aria-label={`One less ${label}`} onClick={() => onChange(n - 1)}>−</button>
-      <output>{n}</output>
+      <output>{n}{unit ? <i>{unit}{n === 1 ? '' : 's'}</i> : null}</output>
       <button type="button" aria-label={`One more ${label}`} onClick={() => onChange(n + 1)}>+</button>
     </span>
   );
@@ -17,25 +17,31 @@ export function Stepper({ n, onChange, label }) {
 export function AddButton({ sku }) {
   const { qtyOf, add, set } = useCart();
   const n = qtyOf(sku.key);
-  const label = `${sku.p.name} ${sizeLabel(sku.s)}`;
-  if (n) return <Stepper n={n} label={label} onChange={(v) => set(sku.key, v)} />;
-  return <button type="button" className="sh-add" aria-label={`Add ${label} to cart`} onClick={() => add(sku.key)}><Bag size={16} /> Add to cart</button>;
+  const carton = isCarton(sku.s);
+  const label = `${sku.p.name} ${sizeLabel(sku.s)}, ${unitNoun(sku.s)}`;
+  if (n) return <Stepper n={n} label={label} unit={unitNoun(sku.s)} onChange={(v) => set(sku.key, v)} />;
+  return (
+    <button type="button" className="sh-add" aria-label={`Add one ${label} to cart`} onClick={() => add(sku.key)}>
+      <Bag size={16} /> {carton ? 'Add carton' : 'Add to cart'}
+    </button>
+  );
 }
 
 export function BuyNow({ sku }) {
   const { qtyOf, add } = useCart();
   const go = useNavigate();
-  return <button type="button" className="sh-buy" aria-label={`Buy ${sku.p.name} ${sizeLabel(sku.s)} now`} onClick={() => { if (!qtyOf(sku.key)) add(sku.key); go('/checkout'); }}>Buy now</button>;
+  return <button type="button" className="sh-buy" aria-label={`Buy one ${unitNoun(sku.s)} of ${sku.p.name} ${sizeLabel(sku.s)} now`} onClick={() => { if (!qtyOf(sku.key)) add(sku.key); go('/checkout'); }}>Buy now</button>;
 }
 
 export function SkuCard({ sku }) {
   const { p, s } = sku;
   return (
     <article className="sh-card">
-      <Link to={`/products/${p.id}?size=${s.g}`} className="sh-card-img"><img src={imgFor(p, s)} alt={`${p.name}, ${sizeLabel(s)}`} loading="lazy" /></Link>
+      <Link to={`/products/${p.id}?size=${s.g}`} className="sh-card-img"><img src={cardImg(p, s)} alt={`${p.name}, ${sizeLabel(s)}`} loading="lazy" /></Link>
       <h3><Link to={`/products/${p.id}?size=${s.g}`}>{p.name}</Link></h3>
       <p>{sizeLabel(s)}</p>
-      <b>{tk(s.price)}</b>
+      <b>{tk(unitPrice(s))}<em>{unitLabel(s)}</em></b>
+      <small className="sh-unit">{unitNote(s)}</small>
       <AddButton sku={sku} />
     </article>
   );
@@ -45,11 +51,12 @@ export function WideCard({ sku, photo }) {
   const { p, s } = sku;
   return (
     <article className="sh-wide">
-      <Link to={`/products/${p.id}?size=${s.g}`} className={`sh-wide-img${photo ? '' : ' cut'}`}><img src={photo || imgFor(p, s)} alt={`${p.name}, ${sizeLabel(s)}`} loading="lazy" /></Link>
+      <Link to={`/products/${p.id}?size=${s.g}`} className={`sh-wide-img${photo ? '' : ' cut'}`}><img src={photo || cardImg(p, s)} alt={`${p.name}, ${sizeLabel(s)}`} loading="lazy" /></Link>
       <div>
         <h3><Link to={`/products/${p.id}?size=${s.g}`}>{p.name}</Link></h3>
         <p>{p.type}, {sizeLabel(s)}</p>
-        <b>{tk(s.price)}</b>
+        <b>{tk(unitPrice(s))}<em>{unitLabel(s)}</em></b>
+        <small className="sh-unit">{unitNote(s)}</small>
         <div className="sh-acts"><AddButton sku={sku} /><BuyNow sku={sku} /></div>
       </div>
     </article>
@@ -84,8 +91,12 @@ export function CartLines() {
       {items.map(({ p, s, key, n }) => (
         <li key={key}>
           <img src={imgFor(p, s)} alt="" />
-          <div><b>{p.name}</b><small>{sizeLabel(s)}, {tk(s.price)} each</small><Stepper n={n} label={`${p.name} ${sizeLabel(s)}`} onChange={(v) => set(key, v)} /></div>
-          <strong>{tk(s.price * n)}</strong>
+          <div>
+            <b>{p.name}</b>
+            <small>{isCarton(s) ? `${sizeLabel(s)} · ${unitLabel(s)}` : sizeLabel(s)}, {tk(unitPrice(s))} each</small>
+            <Stepper n={n} unit={unitNoun(s)} label={`${p.name} ${sizeLabel(s)}, ${unitNoun(s)}`} onChange={(v) => set(key, v)} />
+          </div>
+          <strong>{tk(unitPrice(s) * n)}</strong>
         </li>
       ))}
     </ul>
@@ -107,7 +118,7 @@ export function CartDrawer() {
 
   return (
     <>
-      <button type="button" className="sh-float" onClick={() => setOpen(true)} aria-label={`Open cart, ${count} items`}>
+      <button type="button" className="sh-float" onClick={() => setOpen(true)} aria-label={`Open cart, ${count} ${count === 1 ? 'item' : 'items'}`}>
         <Bag size={22} /><span>{count} {count === 1 ? 'item' : 'items'}</span><b>{tk(total)}</b>
       </button>
       {open && (

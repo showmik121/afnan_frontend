@@ -32,12 +32,12 @@ describe('Home page', () => {
     }
   });
 
-  it('adds a pack to the cart and sends the order', async () => {
+  it('adds cartons to the cart and sends the order', async () => {
     localStorage.clear();
     globalThis.fetch = vi.fn().mockResolvedValue({ ok: true });
     mount();
-    fireEvent.click(screen.getAllByRole('button', { name: 'Add Kara Milk Tea 12 g sachet to cart' })[0]);
-    fireEvent.click(screen.getAllByRole('button', { name: 'One more Kara Milk Tea 12 g sachet' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Add one Kara Milk Tea 12 g sachet, carton to cart' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'One more Kara Milk Tea 12 g sachet, carton' })[0]);
     fireEvent.click(screen.getByRole('button', { name: 'Open cart, 2 items' }));
     fireEvent.click(screen.getByRole('link', { name: 'Place order' }));
     fireEvent.click(screen.getByRole('button', { name: 'Place order' }));
@@ -49,8 +49,8 @@ describe('Home page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Place order' }));
     expect(await screen.findByRole('heading', { name: 'We got your order' })).toBeInTheDocument();
     const body = JSON.parse(fetch.mock.calls[0][1].body);
-    expect(body).toMatchObject({ name: 'Rahim', phone: '01712345678', topic: 'Website order', subject: '2 items, ৳20' });
-    expect(body.msg).toContain('2 x Kara Milk Tea (12 g sachet) = ৳20');
+    expect(body).toMatchObject({ name: 'Rahim', phone: '01712345678', topic: 'Website order', subject: '2 units, ৳1,200' });
+    expect(body.msg).toContain('2 cartons x Kara Milk Tea 12 g sachet (120 sachets) = ৳1,200');
     expect(localStorage.getItem('affan-cart')).toBe('{}');
   });
 

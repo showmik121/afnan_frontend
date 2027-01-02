@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { AddButton, BuyNow, SkuCard } from '../components/Shop.jsx';
-import { PRODUCTS, CATEGORY_LABEL, byId, skuOf, imgFor, sizeLabel, tk } from '../data/products.js';
+import { PRODUCTS, CARTON, CATEGORY_LABEL, byId, skuOf, imgFor, isCarton, sizeLabel, tk, unitLabel, unitPrice } from '../data/products.js';
 
 const packLabel = (z) => (z.bulk ? '1 kg' : `${z.g} g`);
 
@@ -54,19 +54,27 @@ export default function ProductDetail() {
                 <div className="cl-sizes" role="radiogroup" aria-label="Choose pack size">
                   {p.sizes.map((z, i) => (
                     <button key={z.g} role="radio" aria-checked={i === si} className={i === si ? 'on' : ''} onClick={() => setSi(i)}>
-                      <b>{packLabel(z)}</b><span>{tk(z.price)}</span>
+                      <b>{packLabel(z)}</b><span>{tk(unitPrice(z))}</span>
                     </button>
                   ))}
                 </div>
               )}
               <div className="cl-price">
-                <strong>{tk(s.price)}</strong>
-                <span>MRP, {sizeLabel(s)}. {s.bulk ? 'About 50 to 83 cups.' : `Makes 1 cup, ${s.ml} ml.`}</span>
+                <strong>{tk(unitPrice(s))}</strong>
+                <span>
+                  {unitLabel(s)}.{' '}
+                  {isCarton(s)
+                    ? `${CARTON} × ${s.g} g, ${tk(s.price)} each. One sachet makes a ${s.ml} ml cup.`
+                    : 'Bought one bag at a time. Makes about 50 to 83 cups.'}
+                </span>
               </div>
+              {isCarton(s) && (
+                <p className="cl-sold">Sachets are sold by the carton, not one at a time. The 1 kg bags can be bought singly.</p>
+              )}
               <div className="cl-pd-cta">
                 <AddButton sku={sku} /><BuyNow sku={sku} />
               </div>
-              <p className="cl-note">Sample prices. The final MRP is printed on every pack. <Link to="/wholesale">Buying for a shop?</Link></p>
+              <p className="cl-note">Sample prices. The MRP of a single sachet is printed on the pack. <Link to="/wholesale">Buying for a shop?</Link></p>
             </div>
           </div>
 
@@ -87,10 +95,10 @@ export default function ProductDetail() {
             <div className="cl-fact">
               <h2>Pack sizes</h2>
               <table className="cl-table">
-                <thead><tr><th>Pack</th><th>Makes</th><th>MRP</th></tr></thead>
+                <thead><tr><th>Pack</th><th>Sold as</th><th>Price</th></tr></thead>
                 <tbody>
                   {p.sizes.map((z) => (
-                    <tr key={z.g}><td>{sizeLabel(z)}</td><td>{z.bulk ? 'About 50 to 83 cups' : `1 cup, ${z.ml} ml`}</td><td>{tk(z.price)}</td></tr>
+                    <tr key={z.g}><td>{sizeLabel(z)}</td><td>{unitLabel(z)}</td><td>{tk(unitPrice(z))}</td></tr>
                   ))}
                 </tbody>
               </table>

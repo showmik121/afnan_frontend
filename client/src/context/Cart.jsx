@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { skuOf } from '../data/products.js';
+import { skuOf, unitPrice } from '../data/products.js';
 
 const KEY = 'affan-cart';
 const MAX = 99;
 const Ctx = createContext(null);
 
-// Saved as { "kara-12": 3 }. Unknown packs and bad numbers are dropped on load.
+// Saved as { "kara-12": 3 } — 3 cartons of the 12 g sachet. Unknown packs and bad numbers are dropped on load.
 function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY)) || {};
@@ -33,7 +33,7 @@ export function CartProvider({ children }) {
       add: (key, n = 1) => setQty((c) => ({ ...c, [key]: Math.min((c[key] || 0) + n, MAX) })),
       clear: () => setQty({}),
       count: items.reduce((t, i) => t + i.n, 0),
-      total: items.reduce((t, i) => t + i.n * i.s.price, 0),
+      total: items.reduce((t, i) => t + i.n * unitPrice(i.s), 0),
     };
   }, [qty, open]);
 
